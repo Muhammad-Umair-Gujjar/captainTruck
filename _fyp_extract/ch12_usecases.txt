@@ -1,0 +1,199 @@
+1660	Normal	The dashboard shall communicate only via API and authorized channels.
+1661	Normal	Phase I
+1662	Normal	UC_Admin_Ops_Panel
+1663	Normal	Non-Functional
+1664	Normal	Table 2.1.4: Requirement Traceability Matrix
+1665	Heading3	2.1.9. High Level Use Case Diagram:
+1666	Normal	[IMG] 
+1667	Normal	Figure 2.1.4: High-Level Use Case Diagram
+1668	Heading3	2.1.10. Analysis Level Use-Case Diagram
+1669	Normal	[IMG] 
+1670	Normal	Figure 2.1.5: Analysis Level Use Case Diagram
+1671	Normal	
+1672	Heading3	2.1.11. Use-case Description
+1673	Normal	Use-case Name: Customer Registration
+1674	Normal	Use-case Name: Customer Registration
+1675	Normal	Use-case ID: UI_1.1
+1676	Normal	Actor: Customer
+1677	Normal	Created By: Muhammad Umair, Muhammad Ali, Muhammad Shahzaib
+1678	Normal	Date: 17/11/2026
+1679	Normal	Description: Allows a new customer to create an account on Captain Truck. The role is fixed to CUSTOMER by the server.
+1680	Normal	Pre-Condition: Customer app is installed and online. Email is not already registered.
+1681	Normal	Basic Flow:
+1682	Normal	User
+1683	Normal	System
+1684	Normal	1. Opens Register and enters full name, email, password, optional phone.
+1685	Normal	2. Validates fields (email format, password rules, phone format).
+1686	Normal	3. Submits registration.
+1687	Normal	4. Rejects duplicate email/phone; otherwise hashes password and creates user with role CUSTOMER.
+1688	Normal	
+1689	Normal	5. Returns success; customer may login.
+1690	Normal	
+1691	Normal	Alternative Flow: If the email is already registered, the system shows an auth error. If validation fails, field errors are returned.
+1692	Normal	Post-Condition: A new customer account is created and stored in the system with a hashed password.
+1693	Normal	
+1694	Normal	
+1695	Normal	
+1696	Normal	
+1697	Normal	Use-case Name: User Login
+1698	Normal	Use-case Name: User Login
+1699	Normal	Use-case ID: UI_1.2
+1700	Normal	Actor: Customer, Driver, Administrator
+1701	Normal	Created By: Muhammad Umair, Muhammad Ali
+1702	Normal	Date: 17/11/2026
+1703	Normal	Description: Authenticates a user and issues JWT access + refresh tokens; applies lockout/rate limit on repeated failures.
+1704	Normal	Pre-Condition: User account exists. User is not disabled or blocked from login.
+1705	Normal	Basic Flow:
+1706	Normal	User
+1707	Normal	System
+1708	Normal	1. Enters email and password.
+1709	Normal	2. Verifies credentials and user status/role.
+1710	Normal	3. Client stores tokens securely.
+1711	Normal	4. Issues access JWT and refresh token; returns user summary.
+1712	Normal	
+1713	Normal	Alternative Flow: Bad password results in auth failure; after repeated failures, temporary lockout or rate limit is applied. Disabled/pending accounts are denied login.
+1714	Normal	Post-Condition: Valid session tokens issued for authorized API/Socket use.
+1715	Normal	
+1716	Normal	
+1717	Normal	
+1718	Normal	
+1719	Normal	
+1720	Normal	
+1721	Normal	
+1722	Normal	Use-case Name: Create Dispatch
+1723	Normal	Use-case Name: Create Dispatch
+1724	Normal	Use-case ID: UI_2.1
+1725	Normal	Actor: Customer
+1726	Normal	Created By: Muhammad Umair, Muhammad Shahzaib
+1727	Normal	Date: 17/11/2026
+1728	Normal	Description: Customer creates a dispatch request with pickup/drop, truck type/count; system locks applicable base rate version.
+1729	Normal	Pre-Condition: Customer is authenticated. At least one active truck type with a valid base rate exists.
+1730	Normal	Basic Flow:
+1731	Normal	User
+1732	Normal	System
+1733	Normal	1. Enters pickup/drop addresses, truck type, truck count, optional notes/pickup time.
+1734	Normal	2. Validates inputs (coords, not same points, truckCount cap, pickup not in past).
+1735	Normal	3. Submits create.
+1736	Normal	4. Snapshots locked base rate / rate version; sets status to AWAITING_ROUTE_SELECTION.
+1737	Normal	
+1738	Normal	5. Returns dispatch id and locked rate.
+1739	Normal	
+1740	Normal	Alternative Flow: Validation errors return 4xx codes. Unauthenticated requests return 401.
+1741	Normal	Post-Condition: Dispatch stored; rate locked; customer can proceed to route generation/selection.
+1742	Normal	
+1743	Normal	
+1744	Normal	
+1745	Normal	Use-case Name: Propose Fare
+1746	Normal	Use-case Name: Propose Fare
+1747	Normal	Use-case ID: UI_2.2
+1748	Normal	Actor: Customer
+1749	Normal	Created By: Muhammad Ali, Muhammad Umair
+1750	Normal	Date: 17/11/2026
+1751	Normal	Description: On-device AI estimate is combined with locked base rate and truck count; customer proposes fare within admin-configured band.
+1752	Normal	Pre-Condition: Route selected. Adjustment band configured by admin. AI model available on device.
+1753	Normal	Basic Flow:
+1754	Normal	User
+1755	Normal	System
+1756	Normal	1. Customer app runs TFLite estimate for selected route.
+1757	Normal	2. Computes bill breakdown using locked base and truckCount.
+1758	Normal	3. Customer enters proposed fare within ± band.
+1759	Normal	4. Validates proposal against estimate × band; records estimate, band, proposal, rate version.
+1760	Normal	5. Submits for admin review.
+1761	Normal	6. Moves request to PENDING_ADMIN; marks proposal awaiting admin decision.
+1762	Normal	
+1763	Normal	Alternative Flow: Proposal outside band is rejected with a clear error. Client total mismatches are overridden by server total. AI unavailable prompts a documented fallback.
+1764	Normal	Post-Condition: Estimate and proposal stored; not treated as approved fare until admin acceptance.
+1765	Normal	
+1766	Normal	Use-case Name: Admin Assign Driver
+1767	Normal	Use-case Name: Admin Assign Driver
+1768	Normal	Use-case ID: UI_3.1
+1769	Normal	Actor: Administrator, Driver
+1770	Normal	Created By: Muhammad Umair, Muhammad Shahzaib
+1771	Normal	Date: 17/11/2026
+1772	Normal	Description: After approval, admin asks candidate driver if willing; only after positive response does admin assign driver/truck and create the trip.
+1773	Normal	Pre-Condition: Admin authenticated. Dispatch approved or assignable. Candidate driver account active/available.
+1774	Normal	Basic Flow:
+1775	Normal	User
+1776	Normal	System
+1777	Normal	1. Admin selects candidate driver and sends willingness inquiry.
+1778	Normal	2. Notifies driver (in-app + FCM); records inquiry.
+1779	Normal	3. Driver accepts willingness.
+1780	Normal	4. Records positive response.
+1781	Normal	5. Admin confirms assign of driver/truck.
+1782	Normal	6. Atomically sets assigned status, creates Trip (ASSIGNED), locks approved fare, writes audit log, notifies parties.
+1783	Normal	
+1784	Normal	Alternative Flow: Driver declines allows admin to inquire another driver. Assign without positive willingness is forbidden. Driver unavailable results in error without partial assign.
+1785	Normal	Post-Condition: Trip exists; driver can see assignment; fare locked.
+1786	Normal	
+1787	Normal	
+1788	Normal	
+1789	Normal	Use-case Name: Update Trip Status
+1790	Normal	Use-case Name: Update Trip Status
+1791	Normal	Use-case ID: UI_4.1
+1792	Normal	Actor: Driver, Administrator
+1793	Normal	Created By: Muhammad Umair, Muhammad Ali
+1794	Normal	Date: 17/11/2026
+1795	Normal	Description: Advances trip along the allowed status machine with timestamps.
+1796	Normal	Pre-Condition: Actor is assigned driver or admin. Requested transition is legal from current status.
+1797	Normal	Basic Flow:
+1798	Normal	User
+1799	Normal	System
+1800	Normal	1. Selects next status (e.g., en route, arrived pickup, in transit, delivered).
+1801	Normal	2. Validates transition; updates trip and related dispatch status; records timestamp.
+1802	Normal	
+1803	Normal	3. Emits real-time/push events.
+1804	Normal	
+1805	Normal	Alternative Flow: Illegal transition returns an error. Idempotent response if already at target status.
+1806	Normal	Post-Condition: Trip reflects new status; clients updated.
+1807	Normal	
+1808	Normal	
+1809	Normal	
+1810	Normal	
+1811	Normal	
+1812	Normal	
+1813	Normal	
+1814	Normal	
+1815	Normal	Use-case Name: Pay Trip (Stripe / Cash)
+1816	Normal	Use-case Name: Pay Trip (Stripe / Cash)
+1817	Normal	Use-case ID: UI_5.1
+1818	Normal	Actor: Customer, Driver, Stripe
+1819	Normal	Created By: Muhammad Umair
+1820	Normal	Date: 17/11/2026
+1821	Normal	Description: Settles agreed fare via Cash-on-Pickup or Stripe Test Mode; redirect alone does not mark paid.
+1822	Normal	Pre-Condition: Agreed/approved fare known on server. Payment not already successfully completed.
+1823	Normal	Basic Flow (Stripe):
+1824	Normal	User
+1825	Normal	System
+1826	Normal	1. Chooses Stripe and starts payment.
+1827	Normal	2. Creates Payment Intent/Checkout with idempotency key for exact fare cents.
+1828	Normal	3. Completes Stripe Test payment.
+1829	Normal	4. Webhook verifies signature; marks PAID; records platform-collected fare leading to operator payable.
+1830	Normal	
+1831	Normal	Alternative Flow: Amount mismatch rejects. Stripe decline marks FAILED. Webhook replay is idempotent. Success redirect without webhook remains unpaid. Cash flow requires Driver confirmation of collection.
+1832	Normal	Post-Condition: Payment path recorded; enables completion policy / ledger entries as designed.
+1833	Normal	
+1834	Normal	
+1835	Normal	
+1836	Normal	
+1837	Normal	Use-case Name: In-App Chat
+1838	Normal	Use-case Name: In-App Chat
+1839	Normal	Use-case ID: UI_6.1
+1840	Normal	Actor: Customer, Driver, Administrator
+1841	Normal	Created By: Muhammad Ali, Muhammad Umair
+1842	Normal	Date: 17/11/2026
+1843	Normal	Description: Send/receive text, image, voice, or preset messages; optional on-device Smart Reply suggestions.
+1844	Normal	Pre-Condition: User is a thread participant. Trip chat not locked (not completed/cancelled), for writes.
+1845	Normal	Basic Flow:
+1846	Normal	User
+1847	Normal	System
+1848	Normal	1. Opens trip chat; optionally uploads media via Cloudinary signed flow.
+1849	Normal	2. Validates participant + media host allowlist.
+1850	Normal	3. Optionally taps a Smart Reply suggestion into the composer.
+1851	Normal	4. Does not send suggestions automatically.
+1852	Normal	5. Sends message (type + body/URL).
+1853	Normal	6. Persists message; emits Socket.IO event; optional FCM.
+1854	Normal	
+1855	Normal	Alternative Flow: Non-participant gets 403. Chat locked denies writes (read-only). Report message sets reported flag.
+1856	Normal	Post-Condition: Message stored; visible to participants; subject to 90-day TTL job.
+1857	Normal	
+1858	Normal	

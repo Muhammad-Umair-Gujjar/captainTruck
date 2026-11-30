@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <circle cx="36" cy="106" r="8" fill="#000"/>
+<line x1="44" y1="106" x2="70" y2="106" stroke="#000" stroke-width="1.4"/>
+    <polygon points="70,106 61.78219953718923,109.66984407753613 61.78219953718923,102.33015592246387" fill="#000" stroke="#000" stroke-width="1"/>
+<rect x="70" y="80" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="130" y="102" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">DRAFT</text>
+<rect x="230" y="80" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="290" y="102" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">AWAITING</text>
+<text x="290" y="117" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">ROUTE</text>
+<rect x="400" y="80" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="460" y="102" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">PENDING</text>
+<text x="460" y="117" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">ADMIN</text>
+<rect x="570" y="80" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="630" y="102" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">APPROVED</text>
+<text x="630" y="117" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">ASSIGNED</text>
+<rect x="760" y="80" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="820" y="102" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">IN</text>
+<text x="820" y="117" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">PROGRESS</text>
+<rect x="930" y="80" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="990" y="102" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">COMPLETED</text>
+<line x1="190" y1="98" x2="230" y2="98" stroke="#000" stroke-width="1.4"/>
+    <polygon points="230,98 222.69528847750152,101.26208362447656 222.69528847750152,94.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="350" y1="98" x2="400" y2="98" stroke="#000" stroke-width="1.4"/>
+    <polygon points="400,98 392.69528847750155,101.26208362447656 392.69528847750155,94.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="520" y1="98" x2="570" y2="98" stroke="#000" stroke-width="1.4"/>
+    <polygon points="570,98 562.6952884775015,101.26208362447656 562.6952884775015,94.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="690" y1="98" x2="760" y2="98" stroke="#000" stroke-width="1.4"/>
+    <polygon points="760,98 752.6952884775015,101.26208362447656 752.6952884775015,94.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="880" y1="98" x2="930" y2="98" stroke="#000" stroke-width="1.4"/>
+    <polygon points="930,98 922.6952884775015,101.26208362447656 922.6952884775015,94.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="1050" y1="98" x2="1070" y2="98" stroke="#000" stroke-width="1.4"/>
+    <polygon points="1070,98 1062.6952884775014,101.26208362447656 1062.6952884775014,94.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<circle cx="1082" cy="98" r="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1082" cy="98" r="5" fill="#000"/>
+<rect x="300" y="230" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="360" y="252" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">CANCELLED</text>
+<rect x="560" y="230" width="120" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="620" y="252" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">REJECTED</text>
+<line x1="130" y1="132" x2="340" y2="230" stroke="#000" stroke-width="1.4"/>
+    <polygon points="340,230 332.0011058242969,229.8669888504539 334.76008132726855,223.9548984869433" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="180" y="180" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">cancel</text>
+<line x1="460" y1="132" x2="380" y2="230" stroke="#000" stroke-width="1.4"/>
+    <polygon points="380,230 382.09231821691696,222.2784584130397 387.1463374479215,226.4041883975332" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="430" y="190" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">cancel</text>
+<line x1="630" y1="132" x2="620" y2="230" stroke="#000" stroke-width="1.4"/>
+    <polygon points="620,230 617.4962960411013,222.40187743674826 623.9867603719442,223.06416971540568" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="640" y="180" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">reject</text>
+<line x1="460" y1="132" x2="600" y2="230" stroke="#000" stroke-width="1.4"/>
+    <polygon points="600,230 592.1450650277844,228.48342603798386 595.8864292733875,223.13861997283658" fill="#000" stroke="#000" stroke-width="1"/>
+</svg>

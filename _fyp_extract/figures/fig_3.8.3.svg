@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="340" viewBox="0 0 980 340">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <circle cx="250" cy="46" r="7" fill="#000"/>
+<line x1="258" y1="46" x2="300" y2="46" stroke="#000" stroke-width="1.4"/>
+    <polygon points="300,46 292.69528847750155,49.26208362447656 292.69528847750155,42.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<rect x="300" y="24" width="160" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="380" y="52" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">PENDING</text>
+<rect x="560" y="24" width="180" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="650" y="52" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">REQUIRES ACTION</text>
+<rect x="820" y="24" width="120" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="880" y="52" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">PAID</text>
+<line x1="460" y1="46" x2="560" y2="46" stroke="#000" stroke-width="1.4"/>
+    <polygon points="560,46 552.6952884775015,49.26208362447656 552.6952884775015,42.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="475" y="38" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">needs action</text>
+<line x1="740" y1="46" x2="820" y2="46" stroke="#000" stroke-width="1.4"/>
+    <polygon points="820,46 812.6952884775015,49.26208362447656 812.6952884775015,42.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="748" y="38" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">webhook</text>
+<rect x="80" y="150" width="170" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="165" y="178" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">CASH PENDING</text>
+<rect x="310" y="150" width="150" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="385" y="178" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">CANCELLED</text>
+<rect x="580" y="150" width="140" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="650" y="178" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">FAILED</text>
+<line x1="340" y1="68" x2="165" y2="150" stroke="#000" stroke-width="1.4"/>
+    <polygon points="165,150 170.2304638601528,143.94671594854202 172.99867651070593,149.85448684911273" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="175" y="110" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">choose cash</text>
+<line x1="420" y1="68" x2="385" y2="150" stroke="#000" stroke-width="1.4"/>
+    <polygon points="385,150 384.86735834442106,142.00109968863185 390.86779270993605,144.5622606983029" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="400" y="110" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">cancel</text>
+<line x1="650" y1="68" x2="650" y2="150" stroke="#000" stroke-width="1.4"/>
+    <polygon points="650,150 646.7379163755235,142.69528847750152 653.2620836244765,142.69528847750152" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="656" y="110" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">decline</text>
+<rect x="70" y="260" width="190" height="44" rx="14" ry="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="165" y="288" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">CASH COLLECTED</text>
+<line x1="165" y1="194" x2="165" y2="260" stroke="#000" stroke-width="1.4"/>
+    <polygon points="165,260 161.73791637552344,252.69528847750152 168.26208362447656,252.69528847750152" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="172" y="230" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#000000">driver confirms</text>
+</svg>

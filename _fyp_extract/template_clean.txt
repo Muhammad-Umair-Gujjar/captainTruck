@@ -1,0 +1,2765 @@
+0000	Heading6	[IMG] 
+0001	BodyText	
+0002	BodyText	Department of Software Engineering
+0003	BodyText	[IMG] 
+0004	BodyText	University of Gujrat
+0005	Normal	
+0006	Normal	
+0007	Normal	
+0008	BodyText2	TITLE
+0009	Heading1	
+0010	Normal	LOGO
+0011	Heading7	
+0012	Heading7	
+0013	Heading7	
+0014	Heading7	Session : BSSE ____
+0015	Normal	
+0016	Normal	Project Advisor:XYZ
+0017	Normal	
+0018	Heading7	
+0019	BodyText3	Submitted By
+0020	Normal	
+0021	Heading5	XYZA
+0022	Heading5	1476147-0909
+0023	Heading5	XYZB
+0024	Heading5	141561-0976
+0025	Heading5	
+0026	Heading5	
+0027	Heading5	
+0028	Heading5	
+0029	Normal	[IMG] 
+0030	Normal	Department of Software Engineering
+0031	Normal	University of Gujrat
+0032	Title	
+0033	Title	STATEMENT OF SUBMISSION
+0034	Normal	
+0035	Normal	This is certify that _____________ Roll No. ____________ and _______________ Roll No. ______________ has successfully completed the final year project named as_____________ at the Department of Information Technology, University of Gujrat, to fulfill the requirement of the degree of _______ in Software Engineering.
+0036	Footer	
+0037	Footer	
+0038	Normal	______________________ _____________________
+0039	Normal	Project SupervisorProject Coordination Office
+0040	Normal	Faculty of C&IT -UOG
+0041	Normal	______________________
+0042	Normal	Head of the Department
+0043	Subtitle	
+0044	Subtitle	
+0045	Subtitle	
+0046	Subtitle	
+0047	Subtitle	
+0048	Heading2	
+0049	BodyText3	Acknowledgement
+0050	Normal	
+0051	BodyText	We truly acknowledge the cooperation and help make by ________________, Chairman, Department of Software Engineering, University of Gujrat. He has been a constant source of guidance throughout the course of this project. We would also like to thank _____________________ for his help and guidance throughout this project. We are also thankful to our friends and families whose silent support led us to complete our project.
+0052	Normal	
+0053	Normal	
+0054	Normal	Date:
+0055	Footer	
+0056	Normal	
+0057	Normal	
+0058	Normal	
+0059	Normal	
+0060	Normal	
+0061	Normal	
+0062	Normal	
+0063	Normal	
+0064	Normal	Abstract
+0065	Normal	
+0066	BodyText	Due to ever increasing demand of transporting huge amount of information generated from various sources such as voice, data, video, etc., modern telecommunication networks have been transformed into all digital and broadband. Depending on the characteristics of information sources and the availability of facility, the mode of transportation can be either constant bit rate (CBR) using circuit switched networks or variable bit rate (VBR) using packet switched networks. For efficient utilization of the network, all kinds of information can be transported using BISDN (Broadband Integrated Services Digital Network) and ATM (Asynchronous Transfer Mode) technology. One important research area in Network Technology is the design of high-speed digital network with good performance. The issues need to be investigated include modeling of Variable Bit Rate video traffic, efficient assignment of different traffic classes with diverse quality of services, optimal bandwidth allocation, routing and call admission control etc. This project not only relates to study of Digital Subscriber Line, which is a Broadband technology to provide high-speed data, voice and video but also addresses the above-mentioned issues. What are the provisions made in DSL implement QoS quality of service.
+0067	Normal	
+0068	Normal	
+0069	Normal	
+0070	Normal	
+0071	Normal	
+0072	Normal	
+0073	Normal	
+0074	Normal	
+0075	Normal	
+0076	Normal	
+0077	Normal	
+0078	Normal	
+0079	Normal	
+0080	Normal	
+0081	Normal	
+0082	Normal	
+0083	Normal	
+0084	Normal	
+0085	Normal	
+0086	Normal	
+0087	Normal	
+0088	Normal	
+0089	Normal	
+0090	Normal	
+0091	Normal	
+0092	Normal	
+0093	TOC1	Table of Contents
+0094	TOC1	Chapter 1: Project Feasibility Report8
+0095	TOC2	1.1. Introduction9
+0096	TOC2	1.2. Project/Product Feasibility Report9
+0097	TOC3	1.2.1. Technical Feasibility9
+0098	TOC3	1.2.2. Operational Feasibility9
+0099	TOC3	1.2.3. Economic Feasibility9
+0100	TOC3	1.2.4. Schedule Feasibility10
+0101	TOC3	1.2.5. Specification Feasibility10
+0102	TOC3	1.2.6. Information Feasibility10
+0103	TOC3	1.2.7. Motivational Feasibility10
+0104	TOC3	1.2.8. Legal & Ethical Feasibility10
+0105	TOC2	1.3. Project/Product Scope10
+0106	TOC2	1.4. Project/Product Costing10
+0107	TOC3	1.4.1. Project Cost Estimation By Function Point Analysis11
+0108	TOC3	1.4.2. Project Cost Estimation by using COCOMO’81 (Constructive Cost Model)13
+0109	TOC3	1.4.3. Activity Based Costing14
+0110	TOC2	1.5. Task Dependency Table14
+0111	TOC2	1.6. CPM - Critical Path Method15
+0112	TOC2	1.7. Gantt chart18
+0113	TOC2	1.8. Introduction to Team member and their skill set18
+0114	TOC2	1.9. Task and Member Assignment Table19
+0115	TOC2	1.10. Tools and Technology with reasoning22
+0116	TOC2	1.11. Vision Document22
+0117	TOC2	1.12. Risk List23
+0118	TOC2	1.13. Product Features/ Product Decomposition23
+0119	TOC1	Chapter 2: Software Requirement Specification (For Object Oriented Approach)24
+0120	TOC2	2.1 Introduction:25
+0121	TOC3	2.1.1 Systems Specifications26
+0122	TOC3	3.1.2. Identifying External Entities27
+0123	TOC3	2.1.3. Context Level Data Flow Diagram:27
+0124	TOC3	2.1.4. Capture "shall" Statements:27
+0125	TOC3	2.1.5. Allocate Requirements:27
+0126	TOC3	2.1.6. Prioritize Requirements:27
+0127	TOC3	2.1.7. Requirements Trace-ability Matrix:28
+0128	TOC2	2.2. Example:28
+0129	TOC3	2.2.1. Introduction28
+0130	TOC3	2.2.2. Existing System28
+0131	TOC3	2.2.3. Scope of the System29
+0132	TOC3	2.2.4. Summary of Requirements:(Initial Requirements)30
+0133	TOC3	2.2.5. Identifying External Entities:31
+0134	TOC3	2.2.6. Capture "shall" Statements:32
+0135	TOC3	3.2.7. Allocate Requirements:32
+0136	TOC3	2.2.8. Priorities Requirements:34
+0137	TOC3	2.2.9. Requirements Traceability Matrix:37
+0138	TOC3	2.2.10. High Level Usecase Diagram:39
+0139	TOC3	2.2.11. Analysis Level Usecase Diagram:41
+0140	TOC3	2.2.12. Usecase Description41
+0141	TOC1	Chapter 3: Design Document (For Object Oriented Approach)43
+0142	TOC2	3.1. Introduction:44
+0143	TOC2	3.2. Domain Model44
+0144	TOC2	3.3. System Sequence Diagram45
+0145	TOC2	3.4. Sequence Diagram45
+0146	TOC3	3.4.1. Defining a Sequence diagram46
+0147	TOC3	3.4.2. Basic Sequence Diagram Symbols and Notations46
+0148	TOC3	3.4.3. Example49
+0149	TOC3	3.4.4. Distributing Control Flow in Sequence Diagrams49
+0150	TOC2	3.5. Collaboration Diagram52
+0151	TOC3	3.5.1. Contents of Collaboration Diagrams53
+0152	TOC3	3.5.2. Constructs of Collaboration Diagram:54
+0153	TOC2	3.6. Operation Contracts55
+0154	TOC2	3.7. Design Class Diagram55
+0155	TOC3	3.7.1. Create Initial Design Classes56
+0156	TOC3	3.7.2. Designing Boundary Classes56
+0157	TOC3	3.7.3. Designing Entity Classes56
+0158	TOC3	3.7.4. Designing Control Classes56
+0159	TOC3	3.7.5. Identify Persistent Classes57
+0160	TOC3	3.7.6. Define Class Visibility58
+0161	TOC3	3.7.7. Design Class Relationships62
+0162	TOC2	3.8. State chart diagram66
+0163	TOC2	3.9. Data Model67
+0164	TOC1	Chapter 3: Software Requirement Specification and Design Document (For structured Approach)72
+0165	TOC2	3.1. Introduction:73
+0166	TOC2	3.2. Entity Relationship Diagram:73
+0167	TOC2	3.3. Data flow diagram (Functional Model)75
+0168	TOC2	3.4. State Transition Diagram79
+0169	TOC2	3.5. Architectural design80
+0170	TOC2	3.6. Component Level Design84
+0171	TOC1	Chapter 4: User Interface Design85
+0172	TOC2	4.1. Introduction86
+0173	TOC2	4.2. Site Maps86
+0174	TOC2	4.3. Story boards87
+0175	TOC1	S1: Microsoft Products88
+0176	TOC2	4.4. Navigational maps:88
+0177	TOC2	4.5 Trace-ability Matrix89
+0178	TOC1	Chapter 5: Software Testing90
+0179	TOC2	5.1 Introduction:91
+0180	TOC2	5.2. Test plan91
+0181	TOC3	7.2.1. Purpose91
+0182	TOC3	7.2.2. Outline91
+0183	TOC2	5.3. Test design specification95
+0184	TOC3	5.3.1. Purpose95
+0185	TOC3	5.3.2. Outline95
+0186	TOC2	5.4. Test Case Specification98
+0187	TOC3	5.4.1. Purpose98
+0188	TOC3	5.4.2. Outline98
+0189	TOC2	5.5. Test procedure specification100
+0190	TOC3	5.5.1. Purpose100
+0191	TOC3	5.5.2 Outline100
+0192	TOC2	5.6. Test item transmittal report102
+0193	TOC3	5.6.1. Purpose102
+0194	TOC3	5.6.2. Outline102
+0195	TOC2	5.7. Test log103
+0196	TOC3	5.7.1. Purpose103
+0197	TOC3	5.7.2. Outline103
+0198	TOC2	5.8. Test incident report104
+0199	TOC3	5.8.1. Purpose104
+0200	TOC3	5.8.2. Outline104
+0201	TOC2	5.9. Test summary report105
+0202	TOC3	5.9.1. Purpose105
+0203	TOC3	5.9.2. Outline105
+0204	TOC1	Appendixes:107
+0205	TOC1	Appendix 1: Final Documentation Format Guidelines108
+0206	Heading1	
+0207	Heading1	
+0208	Heading1	
+0209	Heading1	
+0210	Normal	
+0211	Normal	
+0212	Normal	
+0213	Heading1	
+0214	Heading1	
+0215	Normal	
+0216	Normal	
+0217	Normal	
+0218	Normal	
+0219	Normal	
+0220	Normal	
+0221	Normal	
+0222	Normal	
+0223	Normal	
+0224	Normal	
+0225	Normal	
+0226	Normal	
+0227	Normal	
+0228	Normal	
+0229	Normal	
+0230	Normal	
+0231	Normal	
+0232	Heading1	Chapter 1: Project Feasibility Report
+0233	Heading1	[IMG] 
+0234	Normal	
+0235	Normal	
+0236	Normal	
+0237	Normal	
+0238	Normal	
+0239	Normal	
+0240	Normal	
+0241	Normal	
+0242	Normal	
+0243	Normal	
+0244	Normal	
+0245	Normal	
+0246	Normal	
+0247	Normal	
+0248	Normal	
+0249	Normal	
+0250	Normal	
+0251	Normal	
+0252	Heading2	1.1. Introduction
+0253	Heading2	1.2. Project/Product Feasibility Report
+0254	Normal	When a project is started the first matter to establish is to assess the feasibility of a project or product. Feasibility means the extent to which appropriate data and information are readily available or can be obtained with available resources such as staff, expertise, time, and equipment. It is basically used as a measure of how practical or beneficial the development of a software system will be to you (or organization). This activity recurs throughout the life cycle.
+0255	Normal	There are many types of feasibilities:
+0256	Normal	
+0257	Normal	Technical
+0258	Normal	Operational
+0259	Normal	Economic
+0260	Normal	Schedule
+0261	Normal	Specification
+0262	Normal	Information
+0263	Normal	Motivational
+0264	Normal	Legal and Ethical
+0265	Normal	
+0266	Heading3	1.2.1. Technical Feasibility
+0267	Normal	Technical Feasibility deals with asking the question as to whether the system can be developed or not. It is one of the most important questions before starting the project because it is assessing the limits of theory or technology applicable to the project. Another important query to be answered is to evaluate whether you (the project members or organization) possess the technology and technical expertise.
+0268	Normal	
+0269	Heading3	1.2.2. Operational Feasibility
+0270	Normal	Evaluation of technical ability of the staff to operate the project is the main aim of operational feasibility. In this area the question arises as to whether the problem is worth solving and if the solution provided for the problem works or not. How do end users and managers feel about the problem or solution is another query to be answered.
+0271	Normal	
+0272	Heading3	1.2.3. Economic Feasibility
+0273	Normal	Justification for the benefit/cost analysis relative to the project is to be measured in economic feasibility. Therefore, economic feasibility can be divided into two parts; cost estimates and benefit estimates. Cost estimates can further be alienated into development or acquisition costs (one time) and maintenance and operation costs (ongoing). In order to find development costs, break the project into tasks and use the lifecycle cost models. Experienced costs gained from similar projects should then be used to make estimates. The function point metric should be calculated.
+0274	Normal	Benefit estimates enclose tangible benefits and intangible benefits. Tangible benefits would include reduced costs and increased revenues. However, information quality, job satisfaction, and external standing are examples of intangible benefits.
+0275	Normal	
+0276	Heading3	1.2.4. Schedule Feasibility
+0277	Normal	Time is an important factor. The assessment and evaluation of the completion of a project with the available staff and resources within time is very essential. Meeting deadlines and milestones should always be kept in mind.
+0278	Normal	
+0279	Heading3	1.2.5. Specification Feasibility
+0280	Normal	Requirements are the features that the system must have or a constraint that must be accepted for the customer. The question arises as to whether the requirements are clear and definite. The scope boundaries must also be assessed.
+0281	Normal	
+0282	Heading3	1.2.6. Information Feasibility
+0283	Normal	The feasibility of information must be assessed regarding its completion, reliability, and meaningfulness.
+0284	Normal	
+0285	Heading3	1.2.7. Motivational Feasibility
+0286	Normal	Evaluation of the client staff regarding the motivation to perform the necessary steps correctly and promptly must occur.
+0287	Normal	
+0288	Heading3	1.2.8. Legal & Ethical Feasibility
+0289	Normal	”Do any infringements or liabilities arise from this project? “ is the main focus of this feasibility.
+0290	Heading2	1.3. Project/Product Scope
+0291	Normal	Scope is a very dominant factor. Scope and context are both intertwined as both involve the boundaries of a system. Context would be referring to what holds outside the boundary the system. While scope would indicate whatever is inside the boundary of the system.
+0292	Normal	The scope of a project is defined by the set of requirements allocated to it. Managing project scope to fit the available resources (time, people, and money) is key to managing successful projects. Managing scope is a continuous activity that requires iterative or incremental development, which breaks project scope into smaller more manageable pieces.
+0293	Normal	Using requirement attributes, such as priority, effort, and risk, as the basis for negotiating the inclusion of a requirement is a particularly useful technique for managing scope. Focusing on the attributes rather than the requirements themselves helps desensitize negotiations that are otherwise contentious.
+0294	Heading2	1.4. Project/Product Costing
+0295	BodyText3	A metric is some measurement we can make of a product or process in the overall development process. Metrics are split into two broad categories:
+0296	Normal	Knowledge oriented metrics: these are oriented to tracking the process to evaluate, predict or monitor some part of the process.
+0297	Normal	Achievement oriented metrics: these are often oriented to measuring some product aspect, often related to some overall measure of quality of the product.
+0298	BodyText3	Most of the work in the cost estimation field has focused on algorithmic cost modeling. In this process costs are analyzed using mathematical formulas linking costs or inputs with metrics to produce an estimated output. The formulae used in a formal model arise from the analysis of historical data. The accuracy of the model can be improved by calibrating the model to your specific development environment, which basically involves adjusting the weightings of the metrics.
+0299	Heading3	1.4.1. Project Cost Estimation By Function Point Analysis
+0300	Normal	Function-oriented software metrics use a measure of the functionality delivered by the application as a normalization value. Since ‘functionality’ cannot be measured directly, it must be derived indirectly using other direct measures. Function-oriented metrics were first proposed by Albrecht, who suggested a measure called the function point. Function points are derived using an empirical relationship based on countable (direct) measures of software’s information domain and assessments of software complexity.
+0301	Normal	Function Point Analysis can provide a mechanism to track and monitor scope creep. Function Point counts at the end of requirements; analysis, design, code, testing and implementation can be compared. The function point count at the end of requirements and/or designs can be compared to function points actually delivered. If the project has grown, there has been scope creep. The amount of growth is an indication of how well requirements were gathered by and/or communicated to the project team. If the amount of growth of projects declines over time it is a natural assumption that communication with the user has improved.
+0302	Normal	Function points are computed by completing the table shown in the figure below. Five information domain characteristics are determined and counts are provided in the appropriate table location.
+0303	Normal	[IMG] 
+0304	Normal	
+0305	Normal	
+0306	Normal	Information domain values are defined in the following manner:
+0307	Normal	
+0308	Normal	Number of user inputs: Each user input that provides distinct application-oriented data to the software is counted. Inputs should be distinguished from inquiries, which are counted separately.
+0309	Normal	
+0310	Normal	Number of user outputs: Each user output that provides application-oriented information to the user is counted. In this context output refers to reports, screens, error messages, etc. Individual data items within a report are not counted separately.
+0311	Normal	
+0312	Normal	Number of user inquiries: An inquiry is defined ass an on-line input that results in the generation of some immediate software response in the form of an on-line output. Each distinct inquiry is counted.
+0313	Normal	
+0314	Normal	Number of files: Each logical master file (i.e. a logical grouping of data that may be one part of a large database or a separate file) is counted.
+0315	Normal	
+0316	Normal	Number of external interfaces: All the machine-readable interfaces (e.g., data files on storage media) that are used to transmit information to another system are counted.
+0317	Normal	
+0318	Normal	Once these data have been collected, a complexity value is associated with each count. Organizations that use function point methods develop criteria for determining whether a particular entry is simple, average, or complex. Nonetheless, the determination of complexity is somewhat subjective.
+0319	Normal	
+0320	Normal	To compute function points (FP), the following relationship is used:
+0321	Normal	
+0322	BodyText	FP est. = Count Total * [ 0.65 + 0.01 * (Fi)]
+0323	Normal	
+0324	Normal	Where count total is the sum of all FP entries obtained from above figure and (Fi) is value adjustment factor (VAF) is based on 14 general system characteristics (GSC's) that rate the general functionality of the application being counted. Each characteristic has associated descriptions that help determine the degrees of influence of the characteristics. The degrees of influence range on a scale of zero to five, from no influence to strong influence.
+0325	Normal	
+0326	Normal	
+0327	Normal	1.Data communications
+0328	Normal	2.Distributed data processing
+0329	Normal	3.Performance
+0330	Normal	4.Heavily used configuration
+0331	Normal	5.Transaction rate
+0332	Normal	6.On-Line data entry
+0333	Normal	7.End-user efficiency
+0334	Normal	8.On-Line update
+0335	Normal	9.Complex processing
+0336	Normal	10.Reusability
+0337	Normal	11.Installation ease
+0338	Normal	12.Operational ease
+0339	Normal	13.Multiple sites
+0340	Normal	14.Facilitate change
+0341	Normal	
+0342	Normal	
+0343	Normal	Finally, Total Project Cost and Total Project Effort are calculated given the average productivity parameter for the system.
+0344	Normal	
+0345	Normal	The formulae are given as follows:
+0346	Normal	
+0347	Normal	Cost / FP = labor rate / productivity parameter
+0348	Normal	
+0349	Normal	Total Project Cost = FP est. * (cost / FP)
+0350	Normal	
+0351	Normal	Total Estimated Effort = FP est. / productivity parameter
+0352	Normal	
+0353	Heading3	1.4.2. Project Cost Estimation by using COCOMO’81 (Constructive Cost Model)
+0354	Normal	Boehm's COCOMO model is one of the mostly used models commercially. The first version of the model delivered in 1981 and COCOMO II is available now. COCOMO 81 is a model that allows one to estimate the cost, effort, and schedule when planning a new software development activity, according to software development practices that were commonly used in the 1970s through the 1980s. It exists in three forms, each one offering greater detail and accuracy the further along one is in the project planning and design process. Listed by increasing fidelity, these forms are called Basic, Intermediate, and Detailed COCOMO. However, only the Intermediate form has been implemented by USC in a calibrated software tool.
+0355	Normal	Three levels:
+0356	Normal	
+0357	Normal	Basic: Is used mostly for rough, early estimates.
+0358	Normal	Intermediate: Is the most commonly used version, includes 15 different factors to account for the influence of various project attributes such as personnel capability, use of modern tools, hardware constraints, and so forth.
+0359	Normal	Detailed: Accounts for the influence of the different factors on individual project phases: design, coding/testing, and integration/testing. Detailed COCOMO is not used very often.
+0360	Normal	
+0361	Normal	Each level includes three software development types:
+0362	Normal	Organic: Relatively small software teams develop familiar types of software in an in-house environment. Most of the personnel have experience working with related systems.
+0363	Normal	Embedded: The project may require new technology, unfamiliar algorithms, or an innovative new method
+0364	Normal	Semi-detached: Is an intermediate stage between organic and embedded types.
+0365	Normal	
+0366	BodyText	Basic COCOMO
+0367	BodyText	Type EffortSchedule
+0368	BodyText	OrganicPM= 2.4 (KLOC)1.05TD= 2.5(PM)0.38
+0369	BodyText	Semi-Detached PM= 3.0 (KLOC)1.12TD= 2.5(PM)0.35
+0370	BodyText	Embedded PM= 2.4 (KLOC)1.20TD= 2.5(PM)0.32
+0371	BodyText	
+0372	Normal	PM= person-month (effort)
+0373	Normal	KLOC= lines of code, in thousands
+0374	Normal	TD= number of months estimated for software development (duration)
+0375	Normal	
+0376	BodyText	Intermediate COCOMO
+0377	BodyText	Type Effort
+0378	Normal	OrganicPM= 2.4 (KLOC)1.05 x M
+0379	Normal	Semi-DetachedPM= 3.0 (KLOC)1.12 x M
+0380	Normal	Embedded PM= 2.4 (KLOC)1.20 x M
+0381	Normal	
+0382	Normal	PM= person-month
+0383	Normal	KLOC= lines of code, in thousands
+0384	Normal	M.- reflects 15 predictor variables, called cost drivers
+0385	Normal	
+0386	Normal	The schedule is determined using the Basic COCOMO schedule equations.
+0387	Normal	
+0388	Normal	People Required = Effort / Duration
+0389	Normal	
+0390	Heading3	1.4.3. Activity Based Costing
+0391	Normal	Activity-based costing (ABC) is a methodology that measures the cost and performance of activities, resources, and cost objects. Resources are assigned to activities, then activities are assigned to cost objects based on their use. Activity-based costing recognizes the causal relationships of cost drivers to activities.
+0392	Normal	Activity-based costing is about:
+0393	Normal	Measuring business process performance, activity by activity.
+0394	Normal	Estimating the cost of business process outputs based on the cost of the resources used in producing the product.
+0395	Normal	Identifying opportunities to improve process efficiency and effectiveness.
+0396	Normal	Activity costs are used as the quantitative measurement. If activities have unusually high costs or vice versa, they become targets for re-engineering.
+0397	Normal	Activity-based management (ABM) is a broad discipline
+0398	Normal	
+0399	BodyText	Basic Cost Drivers:
+0400	Normal	For each activity state in an activity diagram, the basic cost drivers are:
+0401	Normal	Resources: determine what business workers and business entities are participating, and how many instances of each. The allocation of a resource to a workflow implies a certain cost.
+0402	Normal	Cost rate: each business worker or business entity instance may have a cost per time in use.
+0403	Normal	Duration: an activity occurs for a certain time, therefore a resource can either be allocated for the duration of the activity, or for a fixed amount of time.
+0404	Normal	Overhead: any fixed costs that the invocation of a workflow or an activity would incur.
+0405	Heading2	1.5. Task Dependency Table
+0406	Normal	The following are the steps to develop a task dependency table:
+0407	Normal	1. Brainstorm for all of the tasks necessary to complete your project, or take the output from a Tree Diagram that you have already produced.
+0408	Normal	
+0409	Normal	2. Write each task on a Post-It Note or job card.
+0410	Normal	
+0411	Normal	3. Establish which task is the first one that must be carried out and place its card on the left hand side of a large work surface.
+0412	Normal	
+0413	Normal	4. Determine whether there are any tasks that can be done at the same time, i.e. tasks that are not dependent on this first task finishing before they can be carried out. If there are, place their job cards vertically above or below the first job card.
+0414	TOC4	
+0415	Normal	5. Then decide which is the next task that must be carried out and place its card on the right of the first card. Determine whether there are any tasks that can be done at the same time as this task. If there are, place their job cards vertically above or below its job card.
+0416	Normal	
+0417	Normal	6. Repeat the process until all of the job cards have been arranged in sequence and in parallel.
+0418	Heading2	1.6. CPM - Critical Path Method
+0419	Normal	In 1957, DuPont developed a project management method designed to address the challenge of shutting down chemical plants for maintenance and then restarting the plants once the maintenance had been completed. Given the complexity of the process, they developed the Critical Path Method (CPM) for managing such projects.
+0420	Normal	CPM provides the following benefits:
+0421	Normal	
+0422	Normal	Provides a graphical view of the project.
+0423	Normal	Predicts the time required to complete the project.
+0424	Normal	Shows which activities are critical to maintaining the schedule and which are not.
+0425	Normal	
+0426	Normal	CPM models the activities and events of a project as a network. Activities are depicted as nodes on the network and events that signify the beginning or ending of activities are depicted as arcs or lines between the nodes. The following is an example of a CPM network diagram:
+0427	Normal	Steps in CPM Project Planning
+0428	Normal	
+0429	Normal	1.Specify the individual activities.
+0430	Normal	2.Determine the sequence of those activities.
+0431	Normal	3.Draw a network diagram.
+0432	Normal	4.Estimate the completion time for each activity.
+0433	Normal	5.Identify the critical path (longest path through the network)
+0434	Normal	6.Update the CPM diagram as the project progresses.
+0435	Normal	1. Specify the Individual Activities
+0436	Normal	From the work breakdown structure, a listing can be made of all the activities in the project. This listing can be used as the basis for adding sequence and duration information in later steps.
+0437	Normal	
+0438	Normal	2. Determine the Sequence of the Activities
+0439	Normal	Some activities are dependent on the completion of others. A listing of the immediate predecessors of each activity is useful for constructing the CPM network diagram.
+0440	Normal	
+0441	Normal	3. Draw the Network Diagram
+0442	Normal	Once the activities and their sequencing have been defined, the CPM diagram can be drawn. CPM originally was developed as an activity on node (AON) network, but some project planners prefer to specify the activities on the arcs.
+0443	Normal	
+0444	Normal	4. Estimate Activity Completion Time
+0445	Normal	The time required to complete each activity can be estimated using past experience or the estimates of knowledgeable persons. CPM is a deterministic model that does not take into account variation in the completion time, so only one number is used for an activity's time estimate.
+0446	Normal	
+0447	Normal	5. Identify the Critical Path
+0448	Normal	The critical path is the longest-duration path through the network. The significance of the critical path is that the activities that lie on it cannot be delayed without delaying the project. Because of its impact on the entire project, critical path analysis is an important aspect of project planning.
+0449	Normal	
+0450	Normal	Determining the following six parameters for each activity which can identify the critical path:
+0451	Normal	
+0452	Normal	ES: earliest start time: the earliest time at which the activity can start given that its precedent activities must be completed first.
+0453	Normal	ES (K)= max [EF(J) : J is an immediate predecessor of K]
+0454	Normal	
+0455	Normal	EF: earliest finish time: equal to the earliest start time for the activity plus the time required to complete the activity.
+0456	Normal	EF (K)= ES (K) + Dur (K)
+0457	Normal	
+0458	Normal	LF: latest finish time: the latest time at which the activity can be completed without delaying the project.
+0459	Normal	LF (K)= min [LS(J) : J is a successor of K]
+0460	Normal	
+0461	Normal	LS: latest start time: equal to the latest finish time minus the time required to complete the activity.
+0462	Normal	LS (K)= LF(K) – Dur (K)
+0463	Normal	
+0464	Normal	TS: Total Slack: the time that the completion of an activity can be delayed without delaying the end of the project
+0465	Normal	TS (K)= LS(K) – ES(K)
+0466	Normal	
+0467	Normal	FS: Free Slack: the time that an activity can be delayed without delaying both the start of any succeeding activity and the end of the project.
+0468	Normal	FS (K)= min [ES(J) : J is successor of K] – EF(K)
+0469	Normal	
+0470	Normal	The slack time for an activity is the time between its earliest and latest start time, or between its earliest and latest finish time. Slack is the amount of time that an activity can be delayed past its earliest start or earliest finish without delaying the project.
+0471	Normal	The critical path is the path through the project network in which none of the activities have slack, that is, the path for which ES=LS and EF=LF for all activities in the path. A delay in the critical path delays the project. Similarly, to accelerate the project it is necessary to reduce the total time required for the activities in the critical path.
+0472	Normal	
+0473	Normal	6. Update CPM Diagram
+0474	Normal	As the project progresses, the actual task completion times will be known and the network diagram can be updated to include this information. A new critical path may emerge, and structural changes may be made in the network if project requirements change.
+0475	Normal	Example:
+0476	Normal	
+0477	Normal	
+0478	Normal	Activity
+0479	Normal	Immediate Predecessor
+0480	Normal	Duration (Weeks)
+0481	Normal	A
+0482	Normal	None
+0483	Normal	5
+0484	Normal	B
+0485	Normal	None
+0486	Normal	3
+0487	Normal	C
+0488	Normal	A
+0489	Normal	8
+0490	Normal	D
+0491	Normal	A, B
+0492	Normal	7
+0493	Normal	E
+0494	Normal	None
+0495	Normal	7
+0496	Normal	F
+0497	Normal	C, D, E
+0498	Normal	4
+0499	Normal	G
+0500	Normal	F
+0501	Normal	5
+0502	Normal	
+0503	Normal	[IMG] D
+0504	Normal	E
+0505	Normal	B
+0506	Normal	A
+0507	Normal	C
+0508	Normal	F
+0509	Normal	G
+0510	Normal	End
+0511	Normal	Start
+0512	Normal	
+0513	Normal	
+0514	Normal	
+0515	Normal	
+0516	Normal	
+0517	Normal	
+0518	Normal	
+0519	Normal	
+0520	Normal	
+0521	Normal	
+0522	Normal	
+0523	Normal	
+0524	Normal	
+0525	Normal	
+0526	Normal	Network Diagram for the above-mentioned activities
+0527	Normal	
+0528	Normal	
+0529	Normal	
+0530	Normal	
+0531	Normal	Activity
+0532	Normal	Duration
+0533	Normal	ES
+0534	Normal	EF
+0535	Normal	LS
+0536	Normal	LF
+0537	Normal	TS
+0538	Normal	FS
+0539	Normal	A
+0540	Normal	5
+0541	Normal	0
+0542	Normal	5
+0543	Normal	0
+0544	Normal	5
+0545	Normal	0
+0546	Normal	0
+0547	Normal	B
+0548	Normal	3
+0549	Normal	0
+0550	Normal	3
+0551	Normal	3
+0552	Normal	6
+0553	Normal	3
+0554	Normal	2
+0555	Normal	C
+0556	Normal	8
+0557	Normal	5
+0558	Normal	13
+0559	Normal	5
+0560	Normal	13
+0561	Normal	0
+0562	Normal	0
+0563	Normal	D
+0564	Normal	7
+0565	Normal	5
+0566	Normal	12
+0567	Normal	6
+0568	Normal	13
+0569	Normal	1
+0570	Normal	1
+0571	Normal	E
+0572	Normal	7
+0573	Normal	0
+0574	Normal	7
+0575	Normal	6
+0576	Normal	13
+0577	Normal	6
+0578	Normal	6
+0579	Normal	F
+0580	Normal	4
+0581	Normal	13
+0582	Normal	17
+0583	Normal	13
+0584	Normal	17
+0585	Normal	0
+0586	Normal	0
+0587	Normal	G
+0588	Normal	5
+0589	Normal	17
+0590	Normal	22
+0591	Normal	17
+0592	Normal	13
+0593	Normal	0
+0594	Normal	0
+0595	Normal	
+0596	Normal	The parameters and slacks are calculated as follows:
+0597	Normal	
+0598	Normal	The critical path is:
+0599	Normal	A, C, F, G
+0600	Heading2	1.7. Gantt chart
+0601	Normal	The Gantt chart enumerates the activities to be performed on the vertical axis and their corresponding duration on the horizontal axis. It is possible to schedule activities by either early start or late start logic. In the early start approach, each activity is initiated as early as possible without violating the precedence relations. In the late start approach, each activity is delayed as much as possible as long as the earliest finish time of the project is not compromised.
+0602	Normal	Based on the Work Breakdown Structure (WBS), a timeline or Gantt chart showing the allocation of time to the project phases or iterations should be developed. This Gantt chart would identify major milestones with their achievement criteria. It must contain duration estimation of all the necessary activities to be carried out during the project development along with the human resources responsible for the respective tasks. Activity dependencies are also required to be mentioned in it.
+0603	Heading2	1.8. Introduction to Team member and their skill set
+0604	BodyText3	A brief but a concise introduction of the team members should be provided signifying their skill set. This skill set would especially be representative of the tasks and activities assigned to him.
+0605	Heading2	1.9. Task and Member Assignment Table
+0606	Normal	A table should be formed which consists of a list of tasks and correspondingly allocation of members to that task. The basic aim of this table would be an indication of the amount of work the members would be performing.
+0607	Normal	
+0608	Normal	Example for Task Durations and Dependencies, Activity Network Diagram, Gantt chart, and Allocation of People to Activities
+0609	Normal	
+0610	BodyText	Task
+0611	BodyText	Duration (days)
+0612	BodyText	Dependencies
+0613	BodyText	T1
+0614	BodyText	8
+0615	BodyText	
+0616	BodyText	T2
+0617	BodyText	15
+0618	BodyText	
+0619	BodyText	T3
+0620	BodyText	15
+0621	BodyText	T1(M1)
+0622	BodyText	T4
+0623	BodyText	10
+0624	BodyText	
+0625	BodyText	T5
+0626	BodyText	10
+0627	BodyText	T2, T4(M2)
+0628	BodyText	T6
+0629	BodyText	5
+0630	BodyText	T1, T2 (M3)
+0631	BodyText	T7
+0632	BodyText	20
+0633	BodyText	T1 (M1)
+0634	BodyText	T8
+0635	BodyText	25
+0636	BodyText	T4 (M5)
+0637	BodyText	T9
+0638	BodyText	15
+0639	BodyText	T3, T6 (M4)
+0640	BodyText	T10
+0641	BodyText	15
+0642	BodyText	T5, T7 (M7)
+0643	BodyText	T11
+0644	BodyText	7
+0645	BodyText	T9 (M6)
+0646	BodyText	T12
+0647	BodyText	10
+0648	BodyText	T11 (M8)
+0649	Normal	
+0650	Normal	Consider the set of activities shown in figure. This table shows activities, their duration, and activity interdependencies. From figure, you can see that Task T3 is dependent on Task T1. This means that T1 must be completed before T3 starts. For example, T1 might be the preparation of a component design and T3, the implementation of that design. Before implementation starts, the design should be complete.
+0651	Normal	
+0652	Normal	[IMG] 
+0653	Normal	
+0654	Normal	
+0655	Normal	
+0656	Normal	
+0657	Normal	
+0658	Normal	
+0659	Normal	
+0660	Normal	
+0661	Normal	
+0662	Normal	
+0663	Normal	
+0664	BodyText	Task durations and dependencies
+0665	Normal	
+0666	Normal	Given dependency and estimated duration of activities, and activity network that shows activity sequences may be generated. It shows which activities can be carried out in parallel and which must be executed in sequence because of a dependency on an earlier activity. Activities are represented as rectangles. Milestones and project deliverables are shown with rounded corners. Dates in this diagram show the start date of the activity and are written in British style where the day precedes the month. You should read the network from left to right and from top to bottom.
+0667	Normal	In the project management tool used to produce this chart, all activities must end in milestones. An activity may start when its preceding milestone (which may depend on several activities) has been reached. Therefore, in the third column in figure the corresponding milestone (e.g. M5) has been shown which is reached when the tasks in that column finish.
+0668	Normal	Before progress can be made form one milestone to another, all paths leading to it must be complete. For example, task T9, shown in the activity network below cannot be started until tasks T3 and T are finished. The arrival at milestone M4 shows that these tasks have been completed.
+0669	Normal	The minimum required to finish the project can be estimated be considering the longest part in the activity graph (the critical path). In this case, it is 11 weeks of elapsed time or 55 working days. In the activity network diagram the critical path is shown as a sequence of emboldened boxes. The overall schedule of the project depends on the critical path. Any slippage in the completion of any critical activity causes project delays.
+0670	Normal	Delays in activities, which do not lie on the critical path, however, need not cause an overall schedule slippage. So long as the delays do not extend these activities so much that the total time exceeds the critical path the project schedule will not be affected. For example, if T8 is delayed, it may not affect the final completion date of the project, as it does not lie on the critical path.
+0671	Normal	Managers also use activity networks when allocating project work. They can provide insights into activity dependencies, which are not intuitively obvious. It may be possible to modify the system design so that the critical path is shortened. The project schedule may be shortened because of the reduced amount of time spent waiting for activities to finish.
+0672	Normal	
+0673	Normal	
+0674	Normal	[IMG] 
+0675	Normal	
+0676	Normal	
+0677	Normal	
+0678	Normal	
+0679	Normal	
+0680	Normal	
+0681	Normal	
+0682	Normal	
+0683	Normal	
+0684	Normal	
+0685	Normal	
+0686	Normal	
+0687	Normal	Activity Bar Chart
+0688	Normal	
+0689	Normal	Figure with the gantt cart is an alternative way of representing project schedule information. It is a bar chart (sometimes called a Gantt chart, after its inventor) showing a project calendar and the start and finish dates of activities.
+0690	Normal	Some of the activities in the Gantt chart are followed by a shaded bar whose length is computed by the scheduling tool. This shows that there is some flexibility in the completion date of these activities. If an activity does not complete on time, the critical path will not be affected until the end of the period marked by the shaded bar. Activities, which lie on the critical path, have no margin of error and they can be identified because they have no associated shaded bar.
+0691	Normal	As well as considering schedules, project managers must also consider resource allocation and, in particular, the allocation of staff to project activities. Below is a figure showing the allocation of people to activities.
+0692	Normal	Project management support tools can also process the figure and a bar chart generated which shows the time periods where staff is employed on the project. Staff doesn’t have to be assigned to a project at all time. During intervening periods they may be on holiday, working on other projects, attending training courses or some other activity.
+0693	Normal	Large organizations usually employ a number of specialists who work on a project as required. This can cause scheduling problems. If one project is delayed while a specialist is working on it, this may have a knock-on effect on other projects. They may also be delayed because the specialist is not available.
+0694	Normal	
+0695	Normal	Allocation of People to Activities:
+0696	Normal	
+0697	BodyText	Task
+0698	BodyText	Engineer
+0699	BodyText	T1
+0700	BodyText	Jane
+0701	BodyText	T2
+0702	BodyText	Anne
+0703	BodyText	T3
+0704	BodyText	Jane
+0705	BodyText	T4
+0706	BodyText	Fred
+0707	BodyText	T5
+0708	BodyText	Mary
+0709	BodyText	T6
+0710	BodyText	Anne
+0711	BodyText	T7
+0712	BodyText	Jim
+0713	BodyText	T8
+0714	BodyText	Fred
+0715	BodyText	T9
+0716	BodyText	Jane
+0717	BodyText	T10
+0718	BodyText	Anne
+0719	BodyText	T11
+0720	BodyText	Fred
+0721	BodyText	T12
+0722	BodyText	Fred
+0723	Normal	Staff Allocation:
+0724	Normal	
+0725	Normal	[IMG] 
+0726	Normal	
+0727	Normal	
+0728	Normal	
+0729	Normal	
+0730	Normal	
+0731	Heading2	1.10. Tools and Technology with reasoning
+0732	Normal	The application tools, which are to be used on front and back end of the system to be developed, should be listed. The reasons for these tools should also be described.
+0733	Normal	Identify what the needs for tool support are, and what the constraints are, by looking at the following:
+0734	Normal	The development process. What tool support is required to effectively work? For example, if the organization decide to employ an iterative development process, it is necessary to automate the tests, since you will be testing several times during the project.
+0735	Normal	Host (or development) platform(s).
+0736	Normal	Target platform(s).
+0737	Normal	The programming language(s) to be used.
+0738	Normal	Existing tools. Evaluate any existing and proven tools and decide whether they can continue to be used.
+0739	Normal	The distribution of the development organization. Is the organization physically distributed? Development tools generally support a physically distributed organization differently.
+0740	Normal	The size of the development effort. Tools support large organizations more or less well.
+0741	Normal	Budget and time constraints
+0742	Heading2	1.11. Vision Document
+0743	Normal	The Vision defines the stockholder’s view of the product to be developed, specified in terms of the stockholder’s key needs and features. Containing an outline of the envisioned core requirements, it provides the contractual basis for the more detailed technical requirements.
+0744	Normal	A Vision Document is the starting point for most software projects. It is the primary deliverable and is therefore the first document produced in the planning process. The main purpose of this document is to move the project forward into detailed project planning and ultimately into development.
+0745	Normal	The Vision Document is designed to make sure that key decision makers on both sides have a clear, shared vision of the objectives and scope of the project. It identifies alternatives and risks associated with the project. Finally, it presents a budget for the detailed planning phase for the stakeholders to approve.
+0746	Normal	The Vision document provides a high-level for the more detailed technical requirements. There can also be a formal requirements specification. The Vision captures very high-level requirements and design constraints to give the reader an understanding of the system to be developed. It provides input to the project-approval process and is, therefore, intimately related to the Business Case. It communicates the fundamental "whys and what's" related to the project and is a gauge against which all future decisions should be validated.
+0747	Normal	A project vision is meant to be changeable as the understanding of requirements, architecture, plans, and technology evolves. However, it should be changing slowly and normally throughout the earlier portion of the lifecycle.
+0748	Normal	It is important to express the vision in terms of its use cases and primary scenarios as these are developed, so that you can see how the vision is realized by the use cases. The use cases also provide an effective basis for evolving a test case suite.
+0749	Normal	Another name used for this document is the Product Requirement Document. There are certain checkpoints that help to verify that the vision document is fulfilled.
+0750	Normal	Checkpoints:
+0751	Normal	Have you fully explored what the "problem behind the problem" is?
+0752	Normal	Is the problem statement correctly formulated?
+0753	Normal	Is the list of stakeholders complete and correct?
+0754	Normal	Does everyone agree on the definition of the system boundaries?
+0755	Normal	If system boundaries have been expressed using actors, have all actors been defined and correctly described?
+0756	Normal	Have you sufficiently explored constraints to be put on the system?
+0757	Normal	Have you covered all kinds of constraints - for example political, economic, and environmental?
+0758	Normal	Have all key features of the system been identified and defined?
+0759	Normal	Will the features solve the problems that are identified?
+0760	Normal	Are the features consistent with constraints that are identified?
+0761	Heading2	1.12. Risk List
+0762	BodyText3	The possibility of suffering harm or loss in terms of danger is called risk. Regarding the importance of risks a list is to be maintained. Risk list is a sorted list of known, open risks to the project, sorted in decreasing order of importance, associated with specific mitigation or contingency actions.
+0763	Normal	Purpose
+0764	BodyText3	The Risk List is designed to capture the perceived risks to the success of the project. It identifies, in decreasing order of priority, the events that could lead to a significant negative outcome. It serves as a focal point for project activities and is the basis around which iterations are organized
+0765	Normal	The Risk List is maintained throughout the project. It is created early in the Inception phase, and is continually updated as new risks are uncovered and existing risks are mitigated or retired. At a minimum, it is revisited at the end of each iteration, as the iteration is assessed.
+0766	Heading2	1.13. Product Features/ Product Decomposition
+0767	Normal	Functional requirements capture the intended behavior of the system. This behavior may be expressed as services, tasks or functions the system is required to perform.
+0768	Normal	
+0769	Normal	
+0770	Normal	
+0771	Normal	
+0772	Normal	
+0773	Normal	
+0774	Normal	
+0775	Normal	
+0776	Normal	
+0777	Normal	
+0778	Normal	
+0779	Normal	
+0780	Normal	
+0781	Normal	
+0782	Normal	
+0783	Normal	
+0784	Normal	
+0785	Normal	
+0786	Normal	
+0787	Heading1	
+0788	Heading1	
+0789	Heading1	
+0790	Heading1	Chapter 2: Software Requirement Specification (For Object Oriented Approach)
+0791	Normal	[IMG] 
+0792	Normal	
+0793	Normal	
+0794	Normal	
+0795	Normal	
+0796	Normal	
+0797	Normal	
+0798	Normal	
+0799	Normal	
+0800	Normal	
+0801	Normal	
+0802	Normal	
+0803	Normal	
+0804	Normal	
+0805	Normal	
+0806	Normal	
+0807	Normal	
+0808	Normal	
+0809	Normal	
+0810	Normal	
+0811	Normal	
+0812	Normal	
+0813	Normal	
+0814	Normal	
+0815	Heading2	2.1 Introduction:
+0816	Normal	Requirements engineering process provides the appropriate mechanism for understanding what the customer wants, analyzing need, assessing feasibility, negotiating a reasonable solution, specifying the solution unambiguously, validating the specification and managing the requirements as they are transformed into an operational system. The task of capturing, structuring, and accurately representing the user's requirements so that they can be correctly embodied in systems which meet those requirements (i.e. are of good quality).
+0817	Normal	
+0818	Normal	Requirements elicitation
+0819	Normal	Requirements analysis and negotiation
+0820	Normal	Requirements specification
+0821	Normal	System modeling
+0822	Normal	Requirements validation
+0823	Normal	Requirements management
+0824	Normal	
+0825	Normal	[IMG] 
+0826	Normal	
+0827	Normal	
+0828	Normal	
+0829	Normal	Here, requirements specification is to be discussed. Requirements specification would lead to the following four steps:
+0830	Normal	Identify external interfaces
+0831	Normal	Development of context diagram
+0832	Normal	Capture “shall statements
+0833	Normal	Allocate requirements
+0834	Normal	Prioritize requirements
+0835	Normal	Development of requirements traceability matrix
+0836	Heading3	2.1.1 Systems Specifications
+0837	Normal	The following are the clauses that must be included while describing the system specifications.
+0838	Normal	Introduction
+0839	Normal	This clause should contain brief “Introduction” of the system under discussion domain knowledge. It can also contain company, its location, its historical background and its current status in the market. The most important part of this clause is to give an overview of the major business areas of the company. This overview must be very brief so that one can get a bird’s eye view of the organization under study.
+0840	Normal	Existing System
+0841	Normal	This clause must be focusing on providing a comprehensive detail of main business areas of the organizations that we have just mentioned in the previous clause. But here the discussion should be more elaborative.
+0842	Normal	Organizational Chart
+0843	Normal	Organizational chart will be very much supportive to get a better overview of the organization’s business areas and their decomposition into different departments.
+0844	Normal	Scope of the System
+0845	Normal	The Scope may include the boundaries of the system under study. To what domain you want to restrict your project must be clearly mentioned in this clause.
+0846	Normal	Summary of Requirements: (Initial Requirements)
+0847	Normal	An abstract is necessary at this stage to give an understanding of the initial requirements of the system. This will show what high level requirements the proposed system must address. This abstract will act as a foundation for the future analysis of the system.
+0848	Heading3	3.1.2. Identifying External Entities
+0849	Normal	The identification of the external entities will be based on the information contained in your Abstract. This identification is done after two phases. We will map the “Green wood” case study to make things more comprehensible.
+0850	Normal	
+0851	Normal	The Identification of External Entities is done in two phases.
+0852	Normal	
+0853	Normal	a. Over Specify Entities from Abstract:
+0854	Normal	On the basis of the Abstract, one might identify the entities from the problem.
+0855	Normal	b. Perform Refinement:
+0856	Normal	After over specifying the entities, you have to refine them on the basis of your business logic. For example, in this example we found the following entities more related to our business logic;
+0857	Heading3	2.1.3. Context Level Data Flow Diagram:
+0858	Normal	Context level data flow diagram contains only one process, representing the entire system. The process is given the number zero and all external entities are shown on the context diagram as well as major data flow to and from them. The diagram does not contain any data stores.
+0859	Normal	
+0860	Heading3	2.1.4. Capture "shall" Statements:
+0861	Normal	Identify “shall” statements, as they would be all functional requirements.
+0862	Normal	
+0863	Heading3	2.1.5. Allocate Requirements:
+0864	Normal	Allocate the requirements in the use cases.
+0865	Normal	
+0866	Heading3	2.1.6. Prioritize Requirements:
+0867	Normal	Requirements must be prioritized as this will help achieve tasks easily. Rank them as “highest, medium, and lowest”.
+0868	Normal	
+0869	Heading3	2.1.7. Requirements Trace-ability Matrix:
+0870	Normal	The requirements trace-ability matrix is a table used to trace project life cycle activities and work products to the project requirements. The matrix establishes a thread that traces requirements from identification through implementation.
+0871	Heading2	2.2. Example:
+0872	Normal	Here is an example to explain all the above. We are taking the system of Green Wood Company.
+0873	Normal	
+0874	Heading3	2.2.1. Introduction
+0875	Normal	Green Wood (GW) is a multinational company, which deals in manufacturing, delivery and selling of sports goods and sports ware throughput the world. GW deals in almost all types of support goods and has its manufacturing set-up in Sialkot, Pakistan. They have their own products selling outlets and showrooms throughout the world. They also supply their goods to other dealers on wholesale ordering basis. Currently GW is managing their operations manually. GW management has decided to completely automate the whole business processes of the company. Also in order to increase their sales, GW wants to have fully automated system, which can support online 24x7 electronic buying and selling.
+0876	Normal	
+0877	Heading3	2.2.2. Existing System
+0878	Normal	Business Organization
+0879	Normal	GW deals in following three main business areas:
+0880	Normal	
+0881	Normal	Sport goods manufacturing
+0882	Normal	Sport goods ordering and supply
+0883	Normal	Consumer Outlets & Showrooms
+0884	Normal	
+0885	Normal	Following departments/offices facilitates above mentioned business services:
+0886	Normal	
+0887	Heading8	Sport Goods Manufacturing Department
+0888	Normal	Deals in manufacturing of sport goods.
+0889	Normal	
+0890	Heading8	GW Supplier Office
+0891	Normal	It deals in supply of sport goods to their own selling outlets or to other dealers. It also processes orders from the dealers. Following are some business processes, which are handled in this department.
+0892	Normal	
+0893	Normal	Order Management
+0894	Normal	Customer Account Maintenance
+0895	Normal	Order Processing
+0896	Normal	Shipping Department
+0897	Normal	Product Inventory
+0898	Normal	Accounts & Administration
+0899	Normal	CRM
+0900	Normal	MIS
+0901	Normal	HRM & Pay Roll
+0902	Normal	Sales & Marketing
+0903	Normal	
+0904	Heading8	GW Consumer Outlets & Showrooms
+0905	Normal	They directly deals with buying and selling of goods to customers
+0906	Normal	Shopping Centre
+0907	Normal	Stock Maintenance
+0908	Normal	Business Organization Chart
+0909	Normal	
+0910	Normal	[IMG] 
+0911	Heading3	
+0912	Heading3	2.2.3. Scope of the System
+0913	Normal	The GW System is divided in to three phases.
+0914	Normal	
+0915	Heading4	Phase I
+0916	Normal	Phase I includes following business areas:
+0917	Normal	Customer Account Maintenance
+0918	Normal	Order Processing
+0919	Normal	Product Inventory
+0920	Normal	
+0921	Heading4	Phase II
+0922	Normal	Phase II involves complete automation of the Supplier Department. Phase II includes following business areas:
+0923	Normal	Accounts and Administration
+0924	Normal	CRM
+0925	Normal	MIS
+0926	Normal	HRM and Payroll
+0927	Normal	Sales and Marketing
+0928	Normal	
+0929	Heading4	Phase III
+0930	Normal	Phase III covers a complete solution for Green Wood. Phase III includes remaining business areas which are not developed in previous phases.
+0931	Normal	This document scope is limited to Phase I only.
+0932	Normal	
+0933	Heading3	2.2.4. Summary of Requirements:(Initial Requirements)
+0934	BodyText3	The purposed system must fulfill following requirements as follow:
+0935	Heading4	
+0936	Heading4	2.2.4.1. Supplier Department Requirements
+0937	Normal	
+0938	Normal	Order Management
+0939	Normal	
+0940	BodyText3	1. Only registered customer could place order for goods. So a customer must be able to register himself to the system by requesting for registration. There should have to be two types of registration process, normal and privileged. Customer should provide his personal, organizational, authorizer and payment details in the registration request process. All the requests are to be viewed by the customer account administrator (CA). CA could accept, reject and temporarily waive the requests on the basis of credentials provided. If admin accept the registration request, a login information (Password, Id & role) should be assigned and mailed to the corresponding customer. Similarly customer could also request for the updating of his record. He could request for different types of updating e.g. updating of his personal/shipping details, or upgrading of his status from registered to privileged customer, or updating of his payment methodology. Customer could also view his details for verification purposes and similarly CA could search any customer detail and could also view the whole list of currently registered customers.
+0941	Normal	
+0942	Normal	2. Both registered and privileged customers could order for goods. Customer places an order by providing his ID and other order related details A complete order must contain personal details of the customer, shipping information, product list along with product quantity and payment details. Customer could make payment either through cash or through a credit card. Accordingly invoice should be generated, and user should be given the option to finally place the order and in the end confirmation receipt must be given to the customer. Invoice contains the list of complete product along with their pricing details. It also contains discounts, sales tax and total pricing details. User could also view the status of their orders by providing the Order Number. Privileged customers could also place the request for the updating of their orders if the orders are not shipped. They could place request for the updating of shipping address and product quantity only. Similarly the privileged customer could also place the request for the cancellation of the order. But all these updating and cancellation requests are to be viewed by the Order Administrator in order to accept, reject, or waive them.
+0943	Normal	
+0944	Normal	3.Action List mechanism should be adopted for better notification/messaging services, business interaction and control. An action event should be generated for a corresponding administrator when a request is placed for updating of orders or customer details etc. These actions could be generated by the Order Operator or through the updating process. Similarly on the other hand corresponding administrator could view his Action List containing different actions, and correspondingly process these pending actions. Similarly when the action processing is completed or if the action is just a notification message then administrator could delete these actions from the action list. Actions List configuration should be done by System Admin, who could add new action events and delete any current event from the system.
+0945	Normal	
+0946	Normal	4. Shipping Department ships the corresponding orders.
+0947	Normal	
+0948	Heading4	2.4.2.2. Product Inventory
+0949	Normal	
+0950	Normal	Deals with addition, searching, updating of products and their stocks. Whenever a product stock arrives, the Inventory Administrator updates the stocks of the products. He could add new product in the inventory. He could also view, search and modify the product details. The Admin could view the whole product list and their product summaries.
+0951	Normal	
+0952	Heading4	2.4.2.3. Consumer Dealing Department Requirements
+0953	Normal	Deals with front office customer dealing related to goods sales and marketing.
+0954	Normal	
+0955	Heading8	Shopping Centre
+0956	Normal	Deals with customer registration and saver card administration
+0957	Normal	Also deals with customer buying and returning of goods
+0958	Normal	
+0959	Heading4	2.4.2.3. Product Stock Maintenance
+0960	Normal	Deals with addition, searching, updating of products and their stocks.
+0961	Normal	
+0962	Heading3	2.2.5. Identifying External Entities:
+0963	Normal	The identification of the external entities will be based on the information contained in your Abstract. This identification is done after two phases. We will map the “Green wood” case study to make things more comprehensible.
+0964	Normal	
+0965	Normal	The Identification of External Interfaces is done in two phases.
+0966	Normal	
+0967	Normal	Over Specify Entities from Abstract:
+0968	Normal	On the basis of the Abstract, one might identify the following entities from the Green Wood case study.
+0969	Normal	
+0970	Normal	Customer
+0971	Normal	Order
+0972	Normal	Order Product
+0973	Normal	Shipment
+0974	Normal	Invoice
+0975	Normal	Product
+0976	Normal	Payment
+0977	Normal	Account
+0978	Normal	Credit Card
+0979	Normal	Cheque
+0980	Normal	Request
+0981	Normal	
+0982	Normal	
+0983	Normal	Perform Refinement:
+0984	Normal	After over specifying the entities, you have to refine them on the basis of your Business Logic. For example, in this example we found the following entities more related to our Business Logic;
+0985	Normal	
+0986	Normal	Customer
+0987	Normal	Inventory
+0988	Normal	Shipment
+0989	Normal	Account
+0990	Normal	
+0991	Heading3	2.2.6. Capture "shall" Statements:
+0992	Normal	
+0993	Normal	Para #
+0994	Normal	Initial Requirements
+0995	Normal	1.0
+0996	Normal	A customer “shall” place order for goods
+0997	Normal	1.0
+0998	Normal	A customer “shall” register himself to the system
+0999	Normal	1.0
+1000	Normal	The system “shall” provide two types of registration process, normal and privileged
+1001	Normal	1.0
+1002	Normal	CA “shall” accept, reject and temporarily waive the requests on the basis of credentials provided.
+1003	Normal	1.0
+1004	Normal	A customer “shall” login to the system and can change his password
+1005	Normal	1.0
+1006	Normal	System “shall” update the customers Request
+1007	Normal	1.0
+1008	Normal	System “shall” process different types of updating e.g. updating of his personal/shipping details, or upgrading of his status from registered to privileged customer, or updating of his payment methodology
+1009	Normal	1.0
+1010	Normal	A customer “shall” view his details for verification purposes
+1011	Normal	1.0
+1012	Normal	CA “shall”accept, reject and temporarily waive the requests on the basis of credentials provided.
+1013	Normal	1.0
+1014	Normal	System “shall” search any customer details
+1015	Normal	2.0
+1016	Normal	Both registered and privileged customers “will”order for goods.
+1017	Normal	2.0
+1018	Normal	Customer “shall” make payment; either through cash or through a credit card
+1019	Normal	2.0
+1020	Normal	System “shall” generate invoice, confirmation receipt and finally will place order
+1021	Normal	2.0
+1022	Normal	User “shall” view the status of their orders by providing the Order Number
+1023	Normal	2.0
+1024	Normal	Privileged customers “shall”place the request for the updating of their orders if the orders are not shipped.
+1025	Normal	2.0
+1026	Normal	Privileged customer “shall” place the request for the cancellation of the order. But all these updating and cancellation requests are to be viewed by the Order Administrator in order to accept, reject, or waive them.
+1027	Normal	3.0
+1028	Normal	An action event "shall" be generated for a corresponding administrator when a request is placed for updating of orders or customer details etc
+1029	Normal	3.0
+1030	Normal	Corresponding administrator "shall" view his Action List containing different actions, and correspondingly process these pending actions
+1031	Normal	3.0
+1032	Normal	When the action processing is completed or if the action is just a notification message then administrator "shall" delete these actions from the action list
+1033	Normal	
+1034	Heading3	3.2.7. Allocate Requirements:
+1035	Normal	
+1036	Normal	Para #
+1037	Normal	Initial Requirements
+1038	Normal	Use Case Name
+1039	Normal	1.0
+1040	Normal	A customer “will” place order for goods
+1041	Normal	UC_Place_Order
+1042	Normal	
+1043	Normal	1.0
+1044	Normal	A customer “shall” register himself to the system
+1045	Normal	UC_Registration_Request
+1046	Normal	
+1047	Normal	1.0
+1048	Normal	The system “shall” provide two types of registration process, normal and privileged
+1049	Normal	UC_Place_Order_Request
+1050	Normal	
+1051	Normal	1.0
+1052	Normal	CA “shall”accept, reject and temporarily waive the requests on the basis of credentials provided.
+1053	Normal	UC_Process_Customer_Request
+1054	Normal	
+1055	Normal	1.0
+1056	Normal	A customer “shall” login to the system and can change his password
+1057	Normal	UC_Login
+1058	Normal	
+1059	Normal	1.0
+1060	Normal	System “shall” update the customers Request
+1061	Normal	UC_Update_Request
+1062	Normal	1.0
+1063	Normal	System “shall” process different types of updating e.g. updating of his personal/shipping details, or upgrading of his status from registered to privileged customer, or updating of his payment methodology
+1064	Normal	UC_Change_Status
+1065	Normal	1.0
+1066	Normal	A customer “shall” view his details for verification purposes
+1067	Normal	UC_View_Customer_Details
+1068	Normal	1.0
+1069	Normal	System “shall” search any customer details
+1070	Normal	UC_Search_Customer
+1071	Normal	1.0
+1072	Normal	CA “shall”accept, reject and temporarily waive the requests on the basis of credentials provided.
+1073	NormalWeb	
+1074	Normal	UC_Accept_Customer_Request
+1075	Normal	UC_Reject_Customer_Request
+1076	Normal	UC_View_Customer_Request
+1077	Normal	
+1078	Normal	
+1079	Normal	
+1080	Normal	2.0
+1081	Normal	Both registered and privileged customers “will”order for goods.
+1082	Normal	UC_Place_Order_Privleged
+1083	Normal	2.0
+1084	Normal	Customer “will” make payment; either through cash or through a credit card
+1085	Normal	UC_Pay_For_Order
+1086	Normal	
+1087	Normal	2.0
+1088	Normal	System “will” generate invoice, confirmation receipt and finally will place order
+1089	Normal	UC_Invoice_Generation,
+1090	Normal	
+1091	Normal	2.0
+1092	Normal	User “shall” view the status of their orders by providing the Order Number
+1093	Normal	UC_Serach_Orders
+1094	Normal	2.0
+1095	Normal	Privileged customers “shall”place the request for the updating of their orders if the orders are not shipped.
+1096	Normal	UC_Update_Request
+1097	Normal	2.0
+1098	Normal	Privileged customer “shall” place the request for the cancellation of the order. But all these updating and cancellation requests are to be viewed by the Order Administrator in order to accept, reject, or waive them.
+1099	Normal	UC_Change_Payment_Details,
+1100	Normal	UC_Change_Status,
+1101	Normal	UC_Change_Personal_Details
+1102	Normal	
+1103	Normal	3.0
+1104	Normal	The System “shall” generate an action event for a corresponding administrator when a request is placed for updating of orders or customer details etc
+1105	Normal	UC_Create_Action,
+1106	Normal	3.0
+1107	Normal	Corresponding administrator “shall ” view his Action List containing different actions, and correspondingly process these pending actions
+1108	Normal	UC_View_Action,
+1109	Heading3	
+1110	Heading3	2.2.8. Priorities Requirements:
+1111	Normal	
+1112	Heading8	Para #
+1113	Normal	Rank
+1114	Normal	Initial Requirements
+1115	Normal	Use Case ID
+1116	Normal	Use Case Name
+1117	Normal	1.0
+1118	Normal	Highest
+1119	Normal	A customer “will” place order for goods
+1120	Normal	UC_1
+1121	Normal	UC_PlaceOrder
+1122	Normal	1.0
+1123	Normal	Highest
+1124	Normal	A customer “shall” register himself to the system
+1125	Normal	UC_2
+1126	Normal	UC_Registration_Request
+1127	Normal	2.0
+1128	Normal	Highest
+1129	Normal	Customer “will” make payment either through cash or through a credit card
+1130	Normal	UC_3
+1131	Normal	UC_Pay_For_Order
+1132	Normal	
+1133	Normal	2.0
+1134	Normal	Highest
+1135	Normal	System “will” generate invoice, confirmation receipt and finally will place order
+1136	Normal	UC_4
+1137	Normal	UC_Invoice_Generation,
+1138	Normal	2.0
+1139	Normal	Medium
+1140	Normal	Both registered and privileged customers “will”order for goods.
+1141	Normal	UC_5
+1142	Normal	UC_Place_Order_Privleged
+1143	Normal	1.0
+1144	Normal	Medium
+1145	Normal	The system “shall” provide two types of registration process, normal and privileged
+1146	Normal	UC_6
+1147	Normal	UC_Place_Order_Request
+1148	Normal	
+1149	Normal	3.0
+1150	Normal	Medium
+1151	Normal	The System “shall” generate an action event for a corresponding administrator when a request is placed for updating of orders or customer details etc
+1152	Normal	UC_7
+1153	Normal	UC_Create_Action
+1154	Normal	1.0
+1155	Normal	Medium
+1156	Normal	CA “shall”accept, reject and temporarily waive the requests on the basis of credentials provided.
+1157	Normal	UC_8
+1158	Normal	UC_9
+1159	Normal	UC_10
+1160	Normal	UC_Accept_Customer_Request
+1161	Normal	UC_Reject_Customer_Request
+1162	Normal	UC_View_Customer_Request
+1163	Normal	1.0
+1164	Normal	Medium
+1165	Normal	System “shall” update the customers Request
+1166	Normal	UC_11
+1167	Normal	UC_Update_Request
+1168	Normal	1.0
+1169	Normal	Medium
+1170	Normal	System “shall” process different types of updating e.g. updating of his personal/shipping details, or upgrading of his status from registered to privileged customer, or updating of his payment methodology
+1171	Normal	UC_12
+1172	Normal	UC_13
+1173	Normal	UC_14
+1174	Normal	UC_Change_Payment_Details,
+1175	Normal	UC_Change_Status,
+1176	Normal	UC_Change_Personal_Details
+1177	Normal	1.0
+1178	Normal	Medium
+1179	Normal	A customer “shall” view his details for verification purposes
+1180	Normal	UC_15
+1181	Normal	UC_View_Customer_Details
+1182	Normal	1.0
+1183	Normal	Medium
+1184	Normal	System “shall” search any customer details
+1185	Normal	UC_16
+1186	Normal	UC_Search_Customer
+1187	Normal	2.0
+1188	Normal	Medium
+1189	Normal	User “shall” view the status of their orders by providing the Order Number
+1190	Normal	UC_17
+1191	Normal	UC_Serach_Orders
+1192	Normal	2.0
+1193	Normal	Medium
+1194	Normal	Privileged customers “shall”place the request for the updating of their orders if the orders are not shipped.
+1195	Normal	UC_18
+1196	Normal	UC_Update_Request
+1197	Normal	2.0
+1198	Normal	Medium
+1199	Normal	Privileged customer “shall” place the request for the cancellation of the order. But all these updating and cancellation requests are to be viewed by the Order Administrator in order to accept, reject, or waive them.
+1200	Normal	UC_19
+1201	Normal	UC_20
+1202	Normal	UC_21
+1203	Normal	UC_View_All_Orders
+1204	Normal	UC_Manage_Order
+1205	Normal	
+1206	Normal	
+1207	Normal	1.0
+1208	Normal	Lowest
+1209	Normal	A customer “shall” login to the system and can change his password
+1210	Normal	UC_22
+1211	Normal	UC_23
+1212	Normal	UC_Login,
+1213	Normal	
+1214	Normal	3.0
+1215	Normal	Lowest
+1216	Normal	Corresponding administrator “shall ” view his Action List containing different actions, and correspondingly process these pending actions
+1217	Normal	UC_24
+1218	Normal	UC_View_Action,
+1219	Normal	3.0
+1220	Normal	Lowest
+1221	Normal	When the action processing is completed or if the action is just a notification message then administrator “shall” delete these actions from the action list
+1222	Normal	UC_25
+1223	Normal	UC_Delete_Action
+1224	Normal	
+1225	Normal	
+1226	Heading3	2.2.9. Requirements Traceability Matrix:
+1227	Normal	
+1228	Normal	Sr#
+1229	Normal	Para #
+1230	Normal	System Specification Text
+1231	Normal	Build
+1232	Normal	Use Case Name
+1233	Normal	Category
+1234	Normal	1
+1235	Normal	1.0
+1236	Normal	A customer “will” place order for goods
+1237	Normal	B1
+1238	Normal	UC_Place_Order
+1239	Normal	Business
+1240	Normal	2
+1241	Normal	1.0
+1242	Normal	A customer “shall” register himself to the system
+1243	Normal	B1
+1244	Normal	UC_Registration_Request
+1245	Normal	Business
+1246	Normal	3
+1247	Normal	1.0
+1248	Normal	The system “shall” provide two types of registration process, normal and privileged
+1249	Normal	B1
+1250	Normal	UC_PlaceOrderRequest,
+1251	Normal	UC_PlaceCustomerRequest
+1252	Normal	Business
+1253	Normal	4
+1254	Normal	1.0
+1255	Normal	CA “shall”accept, reject and temporarily waive the requests on the basis of credentials provided.
+1256	Normal	B1
+1257	Normal	UC_Accept_Customer_Request
+1258	Normal	UC_Reject_Customer_Request
+1259	Normal	UC_View_Customer_Request
+1260	Normal	Business
+1261	Normal	5
+1262	Normal	1.0
+1263	Normal	A customer “shall” login to the system and can change his password
+1264	Normal	B1
+1265	Normal	UC_Login,
+1266	Normal	Business
+1267	Normal	6
+1268	Normal	1.0
+1269	Normal	System “shall” update the customers Request
+1270	Normal	B1
+1271	Normal	UC_Update_Request
+1272	Normal	Business
+1273	Normal	7
+1274	Normal	1.0
+1275	Normal	System “shall” process different types of updating e.g. updating of his personal/shipping details, or upgrading of his status from registered to privileged customer, or updating of his payment methodology
+1276	Normal	B1
+1277	Normal	UC_Change_Payment_Details,
+1278	Normal	UC_Change_Status,
+1279	Normal	UC_Change_Personal_Details
+1280	Normal	
+1281	Normal	Business
+1282	Normal	8
+1283	Normal	1.0
+1284	Normal	A customer “shall” view his details for verification purposes
+1285	Normal	B1
+1286	Normal	UC_View_Customer_Details
+1287	Normal	Business
+1288	Normal	9
+1289	Normal	1.0
+1290	Normal	System “shall” search any customer details
+1291	Normal	B1
+1292	Normal	UC_SearchCustomer
+1293	Normal	Business
+1294	Normal	10
+1295	Normal	2.0
+1296	Normal	Both registered and privileged customers “will”order for goods.
+1297	Normal	B1
+1298	Normal	UC_Place_Order_Privellged
+1299	Normal	Business
+1300	Normal	11
+1301	Normal	2.0
+1302	Normal	Customer “will” make payment; either through cash or through a credit card
+1303	Normal	B1
+1304	Normal	UC_Pay_For_Order
+1305	Normal	Business
+1306	Normal	12
+1307	Normal	2.0
+1308	Normal	System “will” generate invoice, confirmation receipt and finally will place order
+1309	Normal	B1
+1310	Normal	UC_Invoice_Generation
+1311	Normal	Business
+1312	Normal	
+1313	Heading3	2.2.10. High Level Usecase Diagram:
+1314	Normal	A use case scenario is a visual description, typically written in structured English or point form, of a potential business situation that a system may or may not be able to handle.
+1315	Normal	A use case defines a goal-oriented set of interactions between external actors and the system under consideration.
+1316	BodyText3	A use case is initiated by a user with a particular goal in mind, and completes successfully when that goal is satisfied. It describes the sequence of interactions between actors and the system necessary to deliver the service that satisfies the goal. It also includes possible variants of this sequence, e.g., alternative sequences that may also satisfy the goal, as well as sequences that may lead to failure to complete the service because of exceptional behavior, error handling, etc. The system is treated as a “black box”, and the interactions with system, including system responses, are as perceived from outside the system.
+1317	Normal	Thus, use cases capture who (actor) does what (interaction) with the system, for what purpose (goal), without dealing with system internals. A complete set of use cases specifies all the different ways to use the system, and therefore defines all behavior required of the system, bounding the scope of the system.
+1318	Normal	Generally, use case steps are written in an easy-to-understand structured narrative using the vocabulary of the domain. This is engaging for users who can easily follow and validate the use cases, and the accessibility encourages users to be actively involved in defining the requirements.
+1319	Normal	
+1320	Normal	
+1321	Normal	[IMG] Example:
+1322	Normal	
+1323	Normal	
+1324	Normal	
+1325	Normal	
+1326	Heading3	2.2.11. Analysis Level Usecase Diagram:
+1327	Normal	Analysis level usecase diagram is actually the explanation of high level usecas diagram. In this diagram high level usecases are expanded in a way that exhibit how high level usecases will reach to their functionality. Two types of relationships are used in this diagram. Which are:
+1328	Normal	Extend
+1329	Normal	Include
+1330	Normal	
+1331	Normal	[IMG] 
+1332	Normal	
+1333	Normal	
+1334	Normal	
+1335	Normal	
+1336	Heading3	2.2.12. Usecase Description
+1337	Normal	While technically not part of UML, use case documents are closely related to UML use cases. A use case document is text that captures the detailed functionality of a use case. Such documents typically contain the following parts:
+1338	Normal	
+1339	Heading4	Brief description
+1340	Normal	Used to describe the overall intent of the use case. Typically, the brief description is only a few paragraphs, but it can be longer or shorter as needed. It describes what is considered the happy path—the functionality that occurs when the use case executes without errors. It can include critical variations on the happy path, if needed.
+1341	Heading4	Preconditions
+1342	BodyText3	Conditionals that must be true before the use case can begin to execute. Note that this means the author of the use case document does not need to check these conditions during the basic flow, as they must be true for the basic flow to begin.
+1343	Normal	
+1344	Heading4	Basic flow
+1345	Normal	Used to capture the normal flow of execution through the use case. The basic flow is often represented as a numbered list that describes the interaction between an actor and the system. Decision points in the basic flow branch off to alternate flows. Use case extension points and inclusions are typically documented in the basic flow.
+1346	Normal	
+1347	Heading4	Alternate flows
+1348	Normal	Used to capture variations to the basic flows, such as user decisions or error conditions. There are typically multiple alternate flows in a single use case. Some alternate flows rejoin the basic flow at a specified point, while others terminate the use case.
+1349	Normal	
+1350	Heading4	Post conditions
+1351	Normal	Conditions that must be true for the use case to completed. Post conditions are typically used by the testers to verify that the realization of the use case is implemented correctly.
+1352	Normal	
+1353	Normal	
+1354	Normal	
+1355	Normal	
+1356	Normal	
+1357	Normal	
+1358	Normal	
+1359	Normal	
+1360	Normal	
+1361	Normal	
+1362	Normal	
+1363	Normal	
+1364	Normal	
+1365	Normal	
+1366	Normal	
+1367	Normal	
+1368	Normal	
+1369	Normal	
+1370	Normal	
+1371	Normal	
+1372	Normal	
+1373	Normal	
+1374	Normal	
+1375	Normal	
+1376	Normal	
+1377	Normal	
+1378	Normal	
+1379	Normal	
+1380	Normal	
+1381	Normal	
+1382	Normal	
+1383	Normal	
+1384	Normal	
+1385	Normal	
+1386	Normal	
+1387	Normal	
+1388	Normal	
+1389	Normal	
+1390	Normal	
+1391	Heading1	
+1392	Heading1	
+1393	Heading1	
+1394	Heading1	Chapter 3: Design Document (For Object Oriented Approach)
+1395	Heading1	[IMG] 
+1396	Normal	
+1397	Normal	
+1398	Normal	
+1399	Normal	
+1400	Normal	
+1401	Normal	
+1402	Normal	
+1403	Normal	
+1404	Normal	
+1405	Normal	
+1406	Normal	
+1407	Normal	
+1408	Normal	
+1409	Normal	
+1410	Normal	
+1411	Normal	
+1412	Normal	
+1413	Normal	
+1414	Normal	
+1415	Heading2	3.1. Introduction:
+1416	Normal	Third deliverable is all about the software design. In the previous deliverable, analysis of the system is completed. So we understand the current situation of the problem domain. Now we are ready to strive for a solution for the problem domain by using object-oriented approach. Following artifacts must be included in the 3rd deliverable.
+1417	Normal	
+1418	Normal	Domain Model
+1419	Normal	System Sequence Diagram
+1420	Normal	Sequence Diagram
+1421	Normal	Collaboration Diagram
+1422	Normal	Operation Contracts
+1423	Normal	Design Class Diagram
+1424	Normal	State Transition Diagram
+1425	Normal	Data Model
+1426	Normal	
+1427	Normal	Now we discuss these artifacts one by one as follows:
+1428	Heading2	3.2. Domain Model
+1429	Normal	Domain models represent the set of requirements that are common to systems within a product line. There may be many domains, or areas of expertise, represented in a single product line and a single domain may span multiple product lines. The requirements represented in a domain model include:
+1430	Normal	
+1431	Normal	Definition of scope for the domain
+1432	Normal	Information or objects
+1433	Normal	Features or use cases, including factors that lead to variation
+1434	Normal	Operational/behavioral characteristics
+1435	Normal	
+1436	Normal	A product line definition will describe the domains necessary to build systems in the product line.
+1437	Normal	
+1438	Heading8	What is domain modeling?
+1439	Normal	According to Rational Unified Process,® or RUP,® a domain model is a business object model that focuses on "product, deliverables, or events that are important to the business domain." A domain model is an "incomplete" business model, in that it omits individual worker responsibilities. The point of domain modeling is to provide "the big picture" of the interrelationships among business entities in a complex organization. The domain model typically shows the major business entities, and the relationships among the entities. A model that typically does not include the responsibilities people carry is often referred to as a domain model.
+1440	Normal	It also provides a high-level description of the data that each entity provides. Domain modeling plays a central role in understanding the current environment and planning for the future.
+1441	Normal	
+1442	Normal	The typical steps involved in domain modeling are:
+1443	Normal	Illustrate meaningful conceptual classes in a real-world problem domain
+1444	Normal	Identify conceptual classes or domain objects
+1445	Normal	Show associations between them
+1446	Normal	Indicate their attributes when appropriate
+1447	Normal	Purposely incomplete
+1448	Heading2	3.3. System Sequence Diagram
+1449	Normal	
+1450	Normal	The UML system sequence diagram (SSD) illustrates events sequentially input from an external source to the system. The SSD will define the system events and operations. System sequence diagrams are a timeline drawing of an expanded use case. Events are related by time with the top events occurring first. System events are the important items. These are events that cause a system response.
+1451	Normal	
+1452	Normal	Use case text may be placed on the left side of the system sequence diagram if desired. If this is done it is best if the use case information lines up with the events in the system sequence diagram.
+1453	Normal	There may be more than one actor to the system. An actor may be an external automated system that the system may communicate with. Automated actors or robots are shown as actors with a line horizontally through the head.
+1454	Normal	
+1455	Normal	[IMG] 
+1456	Heading2	3.4. Sequence Diagram
+1457	Normal	
+1458	Normal	A Sequence diagram depicts the sequence of actions that occur in a system. The invocation of methods in each object, and the order in which the invocation occurs is captured in a Sequence diagram. This makes the Sequence diagram a very useful tool to easily represent the dynamic behavior of a system.
+1459	Normal	A Sequence diagram is two-dimensional in nature. On the horizontal axis, it shows the life of the object that it represents, while on the vertical axis, it shows the sequence of the creation or invocation of these objects.
+1460	Normal	Because it uses class name and object name references, the Sequence diagram is very useful in elaborating and detailing the dynamic design and the sequence and origin of invocation of objects. Hence, the Sequence diagram is one of the most widely used dynamic diagrams in UML.
+1461	Normal	
+1462	Heading3	3.4.1. Defining a Sequence diagram
+1463	Normal	A sequence diagram is made up of objects and messages. Objects are represented exactly how they have been represented in all UML diagrams—as rectangles with the underlined class name within the rectangle.
+1464	Normal	Sequence diagrams describe interactions among classes in terms of an exchange of messages over time.
+1465	Normal	
+1466	Heading3	3.4.2. Basic Sequence Diagram Symbols and Notations
+1467	Normal	
+1468	Normal	Class roles
+1469	Normal	Class roles describe the way an object will behave in context. Use the UML object symbol to illustrate class roles, but don't list object attributes.
+1470	Normal	
+1471	Normal	[IMG] 
+1472	BodyText	Activation
+1473	BodyText3	Activation boxes represent the time an object needs to complete a task.
+1474	Normal	
+1475	Caption	Messages
+1476	BodyText3	Messages are arrows that represent communication between objects. Use half-arrowed lines to represent asynchronous messages. Asynchronous messages are sent from an object that will not wait for a response from the receiver before continuing its tasks.
+1477	BodyText3	
+1478	Normal	[IMG] 
+1479	BodyText	Lifelines
+1480	Normal	Lifelines are vertical dashed lines that indicate the object's presence over time.
+1481	Normal	
+1482	Normal	[IMG] 
+1483	BodyText	Destroying Objects
+1484	Normal	Objects can be terminated early using an arrow labeled "< < destroy > >" .
+1485	Normal	[IMG] 
+1486	Normal	
+1487	Normal	
+1488	Normal	
+1489	Normal	
+1490	Normal	
+1491	Normal	
+1492	Normal	
+1493	Normal	
+1494	Normal	
+1495	BodyText	Loops
+1496	Normal	A repetition or loop within a sequence diagram is depicted as a rectangle. Place the condition for exiting the loop at the bottom left corner in square brackets [ ].
+1497	Normal	
+1498	Normal	[IMG] 
+1499	Normal	
+1500	BodyText	Objects
+1501	Normal	An object is shown as a vertical dashed line called the "lifeline". The lifeline represents the existence of the object at a particular time. An object symbol is drawn at the head of the lifeline, and shows the name of the object and its class underlined, and separated by a colon:
+1502	Normal	objectname : classname
+1503	Normal	
+1504	Normal	You can use objects in sequence diagrams in the following ways:
+1505	Normal	
+1506	Normal	A lifeline can represent an object or its class. Thus, you can use a lifeline to model both class and object behavior. Usually, however, a lifeline represents all the objects of a certain class.
+1507	Normal	An object's class can be unspecified. Normally you create a sequence diagram with objects first, and specify their classes later.
+1508	Normal	The objects can be unnamed, but you should name them if you want to discriminate different objects of the same class.
+1509	Normal	Several lifelines in the same diagram can represent different objects of the same class; but, as stated previously, the objects should be named that so you can discriminate between the two objects.
+1510	Normal	A lifeline that represents a class can exist in parallel with lifelines that represent objects of that class. The object name of the lifeline that represents the class can be set to the name of the class.
+1511	BodyText	
+1512	BodyText	Actors
+1513	Normal	Normally an actor instance is represented by the first (left-most) lifeline in the sequence diagram, as the invoker of the interaction. If you have several actor instances in the same diagram, try keeping them either at the left-most, or the right-most lifelines.
+1514	Normal	
+1515	BodyText	Messages
+1516	Normal	A message is a communication between objects that conveys information with the expectation that activity will ensue; in sequence diagrams, a message is shown as a horizontal solid arrow from the lifeline of one object to the lifeline of another object. In the case of a message from an object to itself, the arrow may start and finish on the same lifeline. The arrow is labeled with the name of the message, and its parameters. The arrow may also be labeled with a sequence number to show the sequence of the message in the overall interaction. Sequence numbers are often omitted in sequence diagrams, in which the physical location of the arrow shows the relative sequence.
+1517	Normal	A message can be unassigned, meaning that its name is a temporary string that describes the overall meaning of the message and is not the name of an operation of the receiving object. You can later assign the message by specifying the operation of the message's destination object. The specified operation will then replace the name of the message.
+1518	Normal	
+1519	BodyText	Scripts
+1520	Normal	Scripts describe the flow of events textually in a sequence diagram.
+1521	BodyText3	You should position the scripts to the left of the lifelines so that you can read the complete flow from top to bottom (see figure above). You can attach scripts to a certain message, thus ensuring that the script moves with the message.
+1522	BodyText3	
+1523	Heading3	3.4.3. Example
+1524	Normal	[IMG] A sequence diagram that describes part of the flow of events of the use case Place Local Call in a simple Phone Switch.
+1525	Normal	
+1526	Heading3	3.4.4. Distributing Control Flow in Sequence Diagrams
+1527	Normal	
+1528	Normal	Centralized control of a flow of events or part of the flow of events means that a few objects steer the flow by sending messages to, and receiving messages from other objects. These controlling objects decide the order in which other objects will be activated in the use case. Interaction among the rest of the objects is very minor or does not exist.
+1529	Normal	
+1530	BodyText	Example
+1531	BodyText3	In the Recycling-Machine System, the use case Print Daily Report keeps track of - among other things - the number and type of returned objects, and writes the tally on a receipt. The Report Generator control object decides the order in which the sums will be extracted and written.
+1532	Normal	
+1533	Normal	[IMG] 
+1534	Normal	
+1535	Header	
+1536	Normal	The behavior structure of the use case Print Daily Report is centralized in the Report Generator control object.
+1537	BodyText3	This is an example of centralized behavior. The control structure is centralized primarily because the different sub-event phases of the flow of events are not dependent on each other. The main advantage of this approach is that each object does not have to keep track of the next object's tally. To change the order of the sub-event phases, you merely make the change in the control object. You can also easily add still another sub-event phase if, for example, a new type of return item is included. Another advantage to this structure is that you can easily reuse the various sub-event phases in other use cases because the order of behavior is not built into the objects.
+1538	Normal	
+1539	Normal	Decentralized control arises when the participating objects communicate directly with one another, not through one or more controlling objects.
+1540	Normal	
+1541	BodyText	Example
+1542	BodyText3	In the use case Send Letter someone mails a letter to another country through a post office. The letter is first sent to the country of the addressee. In the country, the letter is sent to a specific city. The city, in turn, sends the letter to the home of the addressee.
+1543	Normal	The behavior structure of the use case Send Letter is decentralized.
+1544	Normal	The use case behavior is a decentralized flow of events. The sub-event phases belong together. The sender of the letter speaks of "sending a letter to someone." He neither needs nor wants to know the details of how letters are forwarded in countries or cities. (Probably, if someone were mailing a letter within the same country, not all these actions would occur.)
+1545	Normal	The type of control used depends on the application. In general, you should try to achieve independent objects, that is, to delegate various tasks to the objects most naturally suited to perform them.
+1546	Normal	A flow of events with centralized control will have a "fork-shaped" sequence diagram. On the other hand, a "stairway-shaped" sequence diagram illustrates that the control-structure is decentralized for the participating objects.
+1547	Normal	A centralized control structure in a flow of events produces a "fork-shaped" sequence diagram. A decentralized control structure produces a "stairway-shaped" sequence diagram.
+1548	Normal	The behavior structure of a use-case realization most often consists of a mix of centralized and decentralized behavior.
+1549	BodyText3	
+1550	Normal	
+1551	Normal	[IMG] 
+1552	Normal	
+1553	Normal	
+1554	Normal	A decentralized structure is appropriate:
+1555	Normal	If the sub-event phases are tightly coupled. This will be the case if the participating objects:
+1556	Normal	Form a part-of or consists-of hierarchy, such as Country - State - City;
+1557	Normal	Form an information hierarchy, such as CEO - Division Manager - Section Manager;
+1558	Normal	Represent a fixed chronological progression (the sequence of sub-event phases will always be performed in the same order), such as Advertisement - Order - Invoice -Delivery - Payment; or
+1559	Normal	Form a conceptual inheritance hierarchy, such as Animal - Mammal - Cat.
+1560	Normal	If you want to encapsulate, and thereby make abstractions of, functionality. This is good for someone who always wants to use the whole functionality, because the functionality can become unnecessarily hard to grasp if the behavior structure is centralized.
+1561	Normal	A centralized structure is appropriate:
+1562	Normal	If the order in which the sub-event phases will be performed is likely to change.
+1563	Normal	If you expect to insert new sub-event phases.
+1564	Normal	If you want to keep parts of the functionality reusable as separate pieces.
+1565	Normal	
+1566	Normal	
+1567	Normal	[IMG] 
+1568	Header	
+1569	Heading2	3.5. Collaboration Diagram
+1570	Normal	A collaboration diagram describes a pattern of interaction among objects; it shows the objects participating in the interaction by their links to each other and the messages that they send to each other.
+1571	Normal	Collaboration diagrams are used to show how objects interact to perform the behavior of a particular use case, or a part of a use case. Along with sequence diagrams, collaborations are used by designers to define and clarify the roles of the objects that perform a particular flow of events of a use case. They are the primary source of information used to determining class responsibilities and interfaces.
+1572	Normal	Unlike a sequence diagram, a collaboration diagram shows the relationships among the objects. Sequence diagrams and collaboration diagrams express similar information, but show it in different ways. Collaboration diagrams show the relationships among objects and are better for understanding all the effects on a given object and for procedural design.
+1573	Normal	Because of the format of the collaboration diagram, they tend to better suited for analysis activities. Specifically, they tend to be better suited to depicting simpler interactions of smaller numbers of objects. As the number of objects and messages grows, the diagram becomes increasingly hard to read. In addition, it is difficult to show additional descriptive information such as timing, decision points, or other unstructured information that can be easily added to the notes in a sequence diagram.
+1574	Normal	
+1575	Heading3	3.5.1. Contents of Collaboration Diagrams
+1576	Normal	You can have objects and actor instances in collaboration diagrams, together with links and messages describing how they are related and how they interact. The diagram describes what takes place in the participating objects, in terms of how the objects communicate by sending messages to one another. You can make a collaboration diagram for each variant of a use case's flow of events.
+1577	Normal	
+1578	Normal	[IMG] 
+1579	Normal	A collaboration diagram that describes part of the flow of events of the use case Receive Deposit Item in the Recycling-Machine System.
+1580	Heading3	3.5.2. Constructs of Collaboration Diagram:
+1581	BodyText3	Objects
+1582	Normal	An object is represented by an object symbol showing the name of the object and its class underlined, separated by a colon:
+1583	Normal	objectname : classname
+1584	Normal	You can use objects in collaboration diagrams in the following ways:
+1585	Normal	An object's class can be unspecified. Normally you create a collaboration diagram with objects first and specify their classes later.
+1586	Normal	The objects can be unnamed, but you should name them if you want to discriminate different objects of the same class.
+1587	Normal	An object's class can itself be represented in a collaboration diagram, if it actively participates in the collaboration.
+1588	Normal	
+1589	BodyText3	Actors
+1590	Normal	Normally an actor instance occurs in the collaboration diagram, as the invoker of the interaction. If you have several actor instances in the same diagram, try keeping them in the periphery of the diagram.
+1591	Normal	
+1592	BodyText3	Links
+1593	Normal	Links are defined as follows:
+1594	Normal	A link is a relationship among objects across which messages can be sent. In collaboration diagrams, a link is shown as a solid line between two objects.
+1595	Normal	An object interacts with, or navigates to, other objects through its links to these objects.
+1596	Normal	A link can be an instance of an association, or it can be anonymous, meaning that its association is unspecified.
+1597	Normal	Message flows are attached to links.
+1598	BodyText3	Messages
+1599	Normal	A message is a communication between objects that conveys information with the expectation that activity will ensue. In collaboration diagrams, a message is shown as a labeled arrow placed near a link. This means that the link is used to transport, or otherwise implement the delivery of the message to the target object. The arrow points along the link in the direction of the target object (the one that receives the message). The arrow is labeled with the name of the message, and its parameters. The arrow may also be labeled with a sequence number to show the sequence of the message in the overall interaction. Sequence numbers are often used in collaboration diagrams, because they are the only way of describing the relative sequencing of messages.
+1600	Normal	A message can be unassigned, meaning that its name is a temporary string that describes the overall meaning of the message. You can later assign the message by specifying the operation of the message's destination object. The specified operation will then replace the name of the message.
+1601	Normal	
+1602	Normal	
+1603	Normal	
+1604	Heading2	3.6. Operation Contracts
+1605	Normal	A UML Operation contract identifies system state changes when an operation happens. Effectively, it will define what each system operation does. An operation is taken from a system sequence diagram. It is a single event from that diagram. A domain model can be used to help generate an operation contract.
+1606	BodyText3	Operation Contract Syntax
+1607	Normal	Name: appropriateName
+1608	Normal	Responsibilities: Perform a function
+1609	Normal	Cross References: System functions and Use Cases
+1610	Normal	Exceptions: none
+1611	Normal	Preconditions: Something or some relationship exists
+1612	Normal	Postconditions: An association was formed
+1613	Normal	When making an operation contract, think of the state of the system before the action (snapshot) and the state of the system after the action (a second snapshot). The conditions both before and after the action should be described in the operation contract. Do not describe how the action or state changes were done. The pre and post conditions describe state, not actions.
+1614	Normal	Typical postcondion changes:
+1615	Normal	Object attributes were changed.
+1616	Normal	An instance of an object was created.
+1617	Normal	An association was formed or broken.
+1618	Normal	Postconditions are described in the past tense. They declare state changes to the system. Fill in the name, then responsibilities, then postconditions.
+1619	Heading2	3.7. Design Class Diagram
+1620	Normal	Classes are the work-horses of the design effort—they actually perform the real work of the system. The other design elements—subsystems, packages and collaborations simply describe how classes are grouped or how they interoperate.
+1621	Normal	Capsules are also stereotyped classes, used to represent concurrent threads of execution in real-time systems. In such cases, other design classes are 'passive' classes, used within the execution context provided by the 'active' capsules. When the software architect and designer choose not to use a design approach based on capsules, it is still possible to model concurrent behavior using 'active' classes.
+1622	Normal	Active classes are design classes, which coordinate and drive the behavior of the passive classes - an active class is a class whose instances are active objects, owning their own thread of control.
+1623	Heading3	3.7.1. Create Initial Design Classes
+1624	Normal	Start by identifying one or several (initial) design classes from the domain model, and assign trace dependencies. The design classes created in this step will be refined, adjusted, split and/or merged in the subsequent steps when assigned various "design" properties, such as operations, methods, and a state machine, describing how the analysis class is designed.
+1625	Normal	Depending on the type of the analysis class (boundary, entity, or control) that is to be designed, there are specific strategies that can be used to create initial design classes.
+1626	Normal	
+1627	Heading3	3.7.2. Designing Boundary Classes
+1628	Normal	The general rule in analysis is that there will be one boundary class for each window, or one for each form, in the user interface. The consequence of this is that the responsibilities of the boundary classes can be on a fairly high level, and need then be refined and detailed in this step.
+1629	Normal	The design of boundary classes depends on the user interface (or GUI) development tools available to the project. Using current technology, it is quite common that the user interface is visually constructed directly in the development tool, thereby automatically creating user interface classes that need to be related to the design of control and/or entity classes. If the GUI development environment automatically creates the supporting classes it needs to implement the user interface, there is no need to consider them in design - only design what the development environment does not create for you.
+1630	Normal	Additional input to this work are sketches, or screen dumps from an executable user-interface prototype, that may have been created to further specify the requirements made on the boundary classes.
+1631	Normal	Boundary classes which represent the interfaces to existing systems are typically modeled as subsystems, since they often have complex internal behavior. If the interface behavior is simple (perhaps acting as only a pass-through to an existing API to the external system) one may choose to represent the interface with one or more design classes. If this route is chosen, use a single design class per protocol, interface, or API, and note special requirements about used standards and so on in the special requirements of the class.
+1632	Normal	
+1633	Heading3	3.7.3. Designing Entity Classes
+1634	Normal	During analysis, entity classes represent manipulated units of information; entity objects are often passive and persistent. In analysis, these entity classes may have been identified and associated with the analysis mechanism for persistence. Performance considerations may force some re-factoring of persistent classes, causing changes to the Design Model, which are discussed jointly between the Database Designer and the Designer.
+1635	Normal	
+1636	Heading3	3.7.4. Designing Control Classes
+1637	Normal	A control object is responsible for managing the flow of a use case and thus coordinates most of its actions; control objects encapsulate logic that is not particularly related to user interface issues (boundary objects), or to data engineering issues (entity objects). This logic is sometimes called application logic, or business logic.
+1638	Normal	Given this, at least the following issues need to be taken into consideration when control classes are designed:
+1639	BodyText3	
+1640	BodyText3	Complexity:
+1641	Normal	Simple controlling or coordinating behavior can be handled by boundary and/or entity classes. As the complexity of the application grows, however, significant drawbacks to this approach surface:
+1642	Normal	The use case coordinating behavior becomes imbedded in the UI, making it more difficult to change the system.
+1643	Normal	The same UI cannot be used in different use case realizations without difficulty.
+1644	Normal	The UI becomes burdened with additional functionality, degrading its performance.
+1645	Normal	The entity objects may become burdened with use-case specific behavior, reducing their generality.
+1646	Normal	To avoid these problems, control classes are introduced to provide behavior related to coordinating flows-of-events
+1647	Normal	
+1648	BodyText3	Change probability
+1649	Normal	If the probability of changing flows of events is low, or the cost is negligible, the extra expense and complexity of additional control classes may not be justified.
+1650	Normal	
+1651	BodyText3	Distribution and performance
+1652	Normal	The need to run parts of the application on different nodes or in different process spaces introduces the need for specialization of design model elements. This specialization is often accomplished by adding control objects and distributing behavior from the boundary and entity classes onto the control classes. In doing this, the boundary classes migrate toward providing purely UI services, and the entity classes toward providing purely data services, with the control classes providing the rest.
+1653	Normal	
+1654	BodyText3	Transaction management:
+1655	Normal	Managing transactions is a classic coordination activity. Absent a framework to handle transaction management, one would have one or more transaction manager classes which would interact to ensure that the integrity of transactions is maintained.
+1656	Normal	Note that in the latter two cases, if the control class represents a separate thread of control it may be more appropriate to use an active class to model the thread of control.
+1657	Normal	
+1658	Heading3	3.7.5. Identify Persistent Classes
+1659	Normal	Classes which need to be able to store their state on a permanent medium are referred to as 'persistent'. The need to store their state may be for permanent recording of class information, for back-up in case of system failure, or for exchange of information. A persistent class may have both persistent and transient instances; labeling a class 'persistent' means merely that some instances of the class may need to be persistent.
+1660	Normal	Identifying persistent classes serves to notify the Database Designer that the class requires special attention to its physical storage characteristics. It also notifies the Software Architect that the class needs to be persistent, and the Designer responsible for the persistence mechanism that instances of the class need to be made persistent.
+1661	Normal	Because of the need for a coordinated persistence strategy, the Database Designer is responsible for mapping persistent classes into the database, using a persistence framework. If the project is developing a persistence framework, the framework developer will also be responsible for understanding the persistence requirements of design classes. To provide these people with the information they need, it is sufficient at this point to simply indicate that the class (or more precisely, instances of the class) are persistent. Also incorporate any design mechanisms corresponding to persistency mechanisms found during analysis.
+1662	Normal	
+1663	BodyText3	Example
+1664	Normal	The analysis mechanism for persistency might be realized by one of the following design mechanisms:
+1665	Normal	
+1666	Normal	In-memory storage
+1667	Normal	Flash card
+1668	Normal	Binary file
+1669	Normal	Database Management System (DBMS)
+1670	Normal	
+1671	Normal	depending on what is required by the class.
+1672	Normal	Note that persistent objects may not only be derived from entity classes; persistent objects may also be needed to handle non-functional requirements in general. Examples are persistent objects needed to maintain information relevant to process control, or to maintain state information between transactions.
+1673	Normal	
+1674	Heading3	3.7.6. Define Class Visibility
+1675	Normal	For each class, determine the class visibility within the package in which it resides. A 'public' class may be referenced outside the containing package. A 'private' class (or one whose visibility is 'implementation') may only be referenced by classes within the same package.
+1676	Normal	Define Operations
+1677	Normal	Identify Operations
+1678	Normal	Name and Describe the Operations
+1679	Normal	Define Operation Visibility
+1680	Normal	Define Class Operations
+1681	Normal	
+1682	BodyText3	Identify Operations
+1683	Normal	To identify Operations on design classes:
+1684	Normal	Study the responsibilities of each corresponding analysis class, creating an operation for each responsibility. Use the description of the responsibility as the initial description of the operation.
+1685	Normal	Study the use-case realizations in the class participates to see how the operations are used by the use-case realizations. Extend the operations, one use-case realization at the time, refining the operations, their descriptions, return types and parameters. Each use-case realization's requirements as regards classes are textually described in the Flow of Events of the use-case realization.
+1686	Normal	Study the use case Special Requirements, to make sure that you do not miss implicit requirements on the operation that might be stated there.
+1687	Normal	
+1688	Normal	Operations are required to support the messages that appear on sequence diagrams because scripts; messages (temporary message specifications) which have not yet been assigned to operations describe the behavior the class is expected to perform. An example sequence diagram is shown below:
+1689	Normal	
+1690	Normal	[IMG] 
+1691	Normal	Messages form the basis for identifying operations.
+1692	Normal	Do not define operations, which merely get and set the values of public attributes. These are generally generated by code generation facilities and do not need to be explicitly defined.
+1693	BodyText3	Name and Describe the Operations
+1694	Normal	The naming conventions of the implementation language should be used when naming operations, return types, and parameters and their types.
+1695	Normal	For each operation, you should define the following:
+1696	Normal	
+1697	Normal	Operation name:
+1698	Normal	The name should be short and descriptive of the result the operation achieves.
+1699	Normal	The names of operations should follow the syntax of the implementation language. Example: find_location would be acceptable for C++ or Visual Basic, but not for Smalltalk (in which underscores are not used); a better name for all would be findLocation.
+1700	Normal	Avoid names that imply how the operation is performed (example: Employee.wages() is better than Employee.calculateWages(), since the latter implies a calculation is performed. The operation may simply return a value in a database).
+1701	Normal	The name of an operation should clearly show its purpose. Avoid unspecific names, such as getData, that are not descriptive about the result they return. Use a name that shows exactly what is expected, such as getAddress. Better yet, simply let the operation name be the name of the property which is returned or set; if it has a parameter, it sets the property, if it has no parameter it gets the property. Example: the operation address returns the address of a Customer, while address(aString) sets or changes the address of the Customer. The 'get' and 'set' nature of the operation are implicit from the signature of the operation.
+1702	Normal	Operations that are conceptually the same should have the same name even if different classes define them, they are implemented in entirely different ways, or they have a different number of parameters. An operation that creates an object, for example, should have the same name in all classes.
+1703	Normal	If operations in several classes have the same signature, the operation must return the same kind of result, appropriate for the receiver object. This is an example of the concept of polymorphism, which says that different objects should respond to the same message in similar ways. Example: the operation name should return the name of the object, regardless how the name is stored or derived. Following this principle makes the model easier to understand.
+1704	Normal	
+1705	Normal	The return type:
+1706	Normal	The return type should be the class of object that is returned by the operation.
+1707	Normal	
+1708	Normal	A short description:
+1709	Normal	As meaningful as we try to make it, the name of the operation is often only vaguely useful in trying to understand what the operation does. Give the operation a short description consisting of a couple of sentences, written from the operation user's perspective.
+1710	Normal	The parameters. For each parameter, create a short descriptive name, decide on its class, and give it a brief description. As you specify parameters, remember that fewer parameters mean better reusability. A small number of parameters makes the operation easier to understand and hence there is a higher likelihood of finding similar operations. You may need to divide an operation with many parameters into several operations. The operation must be understandable to those who want to use it. The brief description should include the following:
+1711	Normal	
+1712	Normal	The meaning of the parameters (if not apparent from their names).
+1713	Normal	Whether the parameter is passed by value or by reference
+1714	Normal	Parameters which must have values supplied
+1715	Normal	Parameters which can be optional, and their default values if no value is provided
+1716	Normal	Valid ranges for parameters (if applicable)
+1717	Normal	What is done in the operation.
+1718	Normal	Which by reference parameters are changed by the operation.
+1719	Normal	
+1720	Normal	Once you have defined the operations, complete the sequence diagrams with information about which operations are invoked for each message.
+1721	BodyText3	
+1722	BodyText3	Define Operation Visibility
+1723	Normal	For each operation, identify the export visibility of the operation. The following choices exist:
+1724	Normal	Public: the operation is visible to model elements other than the class itself.
+1725	Normal	Implementation: the operation is visible only within to the class itself.
+1726	Normal	Protected: the operation is visible only to the class itself, to its subclasses, or to friends of the class (language dependent)
+1727	Normal	Private: the operation is only visible to the class itself and to friends of the class
+1728	Normal	
+1729	Normal	Choose the most restricted visibility possible which can still accomplish the objectives of the operation. In order to do this, look at the sequence diagrams, and for each message determine whether the message is coming from a class outside the receiver's package (requires public visibility), from inside the package (requires implementation visibility), from a subclass (requires protected visibility) or from the class itself or a friend (requires private visibility).
+1730	Normal	
+1731	BodyText3	Define Class Operations
+1732	Normal	For the most part, operations are 'instance' operations, that is, they are performed on instances of the class. In some cases, however, an operation applies to all instances of the class, and thus is a class-scope operation. The 'class' operation receiver is actually an instance of a metaclass, the description of the class itself, rather than any specific instance of the class. Examples of class operations include messages, which create (instantiate) new instances, which return all instances of a class, and so on.
+1733	Normal	To denote a class-scope operation, the operation string is underlined.
+1734	Normal	
+1735	Normal	A method specifies the implementation of an operation. In many cases, methods are implemented directly in the programming language, in cases where the behavior required by the operation is sufficiently defined by the operation name, description and parameters. Where the implementation of an operation requires use of a specific algorithm, or requires more information than is presented in the operation's description, a separate method description is required. The method describes how the operation works, not just what it does.
+1736	Normal	
+1737	Normal	The method, if described, should discuss:
+1738	Normal	How operations are to be implemented.
+1739	Normal	How attributes are to be implemented and used to implement operations.
+1740	Normal	How relationships are to be implemented and used to implement operations.
+1741	Normal	
+1742	Normal	The requirements will naturally vary from case to case. However, the method specifications for a class should always state:
+1743	Normal	
+1744	Normal	What is to be done according to the requirements?
+1745	Normal	What other objects and their operations are to be used?
+1746	Normal	More specific requirements may concern:
+1747	Normal	How parameters are to be implemented.
+1748	Normal	Any special algorithms to be used.
+1749	Normal	Sequence diagrams are an important source for this. From these it is clear what operations are used in other objects when an operation is performed. A specification of what operations are to be used in other objects is necessary for the full implementation of an operation. The production of a complete method specification thus requires that you identify the operations for the objects involved and inspect the corresponding sequence diagrams.
+1750	Normal	
+1751	Heading3	3.7.7. Design Class Relationships
+1752	BodyText3	Composition Relationship
+1753	Normal	Each instance of type Circle seems to contain an instance of type Point. This is a relationship known as composition. It can be depicted in UML using a class relationship. Figure shows the composition relationship.
+1754	Normal	
+1755	Normal	[IMG] 
+1756	Normal	
+1757	Normal	The black diamond represents composition. It is placed on the Circle class because it is the Circle that is composed of a Point. The arrowhead on the other end of the relationship denotes that the relationship is navigable in only one direction. That is, Point does not know about Circle. In UML relationships are presumed to be bidirectional unless the arrowhead is present to restrict them. Had I omitted the arrowhead, it would have meant that Point knew about Circle. At the code level, this would imply a #include “circle.h” within point.h. For this reason, I tend to use a lot of arrowheads.Composition relationships are a strong form of containment or aggregation. Aggregation is a whole/part relationship. In this case, Circle is the whole, and Point is part of Circle. How-ever, composition is more than just aggregation. Composition also indicates that the lifetime of Point is dependent upon Circle. This means that if Circle is destroyed, Point will be destroyed with it. For those of you who are familiar with the Booch-94 notation, this is the Has-by-value relationship.
+1758	Normal	In C++ we would represent this as shown in Listing 1.In this case we have represented the composition relationship as a member variable. We could also have used a pointer so long as the destructor of Circle deleted the pointer.
+1759	Normal	
+1760	Normal	[IMG] 
+1761	Normal	
+1762	Normal	Inheritance Relationship
+1763	Normal	A peculiar triangular arrowhead depicts the inheritance relationship in UML. This arrowhead, that looks rather like a slice of pizza, points to the base class. One or more lines proceed from the base of the arrowhead connecting it to the derived classes. Figure shows the form of the inheritance relationship. In this diagram we see that Circle and
+1764	Normal	Square both derive from Shape. Note that the name of class Shape is shown in italics. This indicates that Shape is an abstract class. Note also that the operations, Draw () and Erase () are also shown in italics. This indicates that they are pure virtual.
+1765	Normal	[IMG] 
+1766	Normal	
+1767	Normal	Italics are not always very easy to see. Therefore, as shown in Figure, an abstract class can also be marked with the {abstract} property. What’s more, though it is not a standard part of UML, I will often write Draw()=0 in the operations compartment to denote a pure virtual function.
+1768	Normal	
+1769	Normal	Aggregation / Association
+1770	Normal	The weak form of aggregation is denoted with an open diamond. This relationship denotes that the aggregate class (the class with the white diamond touching it) is in some way the “whole”, and the other class in the relationship is somehow “part” of that whole.
+1771	Normal	Figure shows an aggregation relationship. In this case, the Window class contains many
+1772	Normal	Shape instances. In UML the ends of a relationship are referred to as its “roles”. Notice that the role at the Shape end of the aggregation is marked with a “ *”. This indicates that the Window contains many Shape instances. Notice also that the role has been named. This is the name that Window knows its Shape instances by. i.e. it is the name of the instance variable within Window that holds all the Shapes.
+1773	Normal	
+1774	Normal	
+1775	Normal	
+1776	Normal	[IMG] 
+1777	Normal	
+1778	Normal	Above figure might be implemented in C++ code as under:
+1779	Normal	[IMG] 
+1780	Normal	There are other forms of containment that do not have whole / part implications. For example, each window refers back to its parent Frame. This is not aggregation since it is not reasonable to consider a parent Frame to be part of a child Window. We use the association relationship to depict this.
+1781	Normal	
+1782	Normal	[IMG] 
+1783	Normal	
+1784	Normal	Figure shows how we draw an association. An association is nothing but a line drawn between the participating classes. In Figure 6 the association has an arrowhead to denote that Frame does not know anything about Window. Once again note the name on the role. This relationship will almost certainly be implemented with a pointer of some kind.
+1785	Normal	What is the difference between an aggregation and an association? The difference is one of implication. Aggregation denotes whole/part relationships whereas associations do not. However, there is not likely to be much difference in the way that the two relationships are implemented. That is, it would be very difficult to look at the code and determine whether a particular relationship ought to be aggregation or association. For this reason, it is pretty safe to ignore the aggregation relationship altogether. As the amigos said in the UML 0.8 document: “...if you don’t understand [aggregation] don’t use it.” Aggregation and Association both correspond to the Has-by-reference relationship from the Booch-94 notation.
+1786	BodyText3	
+1787	BodyText3	Dependency
+1788	Normal	Sometimes the relationship between a two classes is very weak. They are not implemented with member variables at all. Rather they might be implemented as member function arguments. Consider, for example, the Draw function of the Shape class. Suppose that this function takes an argument of type Drawing Context.
+1789	Normal	
+1790	Normal	[IMG] 
+1791	Normal	
+1792	Normal	Figure shows a dashed arrow between the Shape class and the DrawingContext class. This is the dependency relationship. In Booch94 this was called a ‘using’ relationship. This relationship simply means that Shape somehow depends upon DrawingContext. In C++ this almost always results in a #include.
+1793	Normal	
+1794	Normal	Interfaces
+1795	Normal	There are classes that have nothing but pure virtual functions. In Java such entities are not classes at all; they are a special language element called an interface. UML has followed the Java example and has created some special syntactic elements for such entities. The primary icon for an interface is just like a class except that it has a special denotation called a stereotype. Figure shows this icon. Note the «type» string at the top of the class. The two surrounding characters “«»” are called guillemots (pronounced Gee-may). A word or phrase surrounded by guillemots is called a “stereotype”. Stereotypes are one of the mechanisms that can be used to extend UML. When a stereotype is used above the name of a class it indicates that this class is a special kind of class that conforms to a rather rigid specification. The «type» stereotype indicates that the class is an interface. This means that it has no member variables, and that all of its member functions are pure virtual. UML supplies a shortcut for «type» classes. Figure 9 shows how the “lollypop” notation can be used to represent an interface. Notice that the dependency between Shape and DrawingContext is shown as usual. The class WindowsDC is derived from, or conforms to, the Drawingcontext interface. This is a shorthand notation for an inheritance relationship between
+1796	Normal	
+1797	Normal	[IMG] 
+1798	Normal	[IMG] 
+1799	Heading2	
+1800	Heading2	3.8. State chart diagram
+1801	Normal	For some operations, the behavior of the operation depends upon the state the receiver object is in. A state machine is a tool for describing the states the object can assume and the events that cause the object to move from one state to another. State machines are most useful for describing active classes. The use of state machines is particularly important for defining the behavior. An example of a simple state machine is shown below:
+1802	Normal	
+1803	Normal	
+1804	Normal	
+1805	Normal	[IMG] 
+1806	Normal	
+1807	Normal	Each state transition event can be associated with an operation. Depending on the object's state, the operation may have a different behavior; the transition events describe how this occurs.
+1808	Normal	The method description for the associated operation should be updated with the state-specific information, indicating, for each relevant state, what the operation should do. States are often represented using attributes; the statechart diagrams serve as input into the attribute identification step.
+1809	Heading2	3.9. Data Model
+1810	Normal	The data model is a subset of the implementation model, which describes the logical and physical representation of persistent data in the system.
+1811	Normal	The Relational Data Model
+1812	Normal	The relational model is composed of entities and relations. An entity may be a physical table or a logical projection of several tables also known as a view. The figure below illustrates LINEITEM and PRODUCT tables and the various relationships between them.
+1813	Normal	[IMG] 
+1814	Normal	
+1815	Normal	
+1816	Normal	
+1817	Normal	
+1818	Normal	
+1819	Normal	
+1820	Normal	
+1821	Normal	
+1822	Normal	
+1823	Normal	A relational model has the following elements:
+1824	Normal	An entity has columns. A name and a type identify each column. In the figure above, the LINEITEM entity has the columns LineItem_Id (the primary key), Description, Price, Quantity, Product_Id and Order_Id (the latter two are foreign keys that link the LINEITEM entity to the ORDER and PRODUCT entities).
+1825	Normal	An entity has records or rows. Each row represents a unique set of information, which typically represents an object's persistent data. Each entity has one or more primary keys. The primary keys uniquely identify each record (for example, Id is the primary key for LINEITEM table).
+1826	Normal	Support for relations is vendor specific. The example illustrates the logical model and the relation between the PRODUCT and LINEITEM tables. In the physical model relations are typically implemented using foreign key / primary key references. If one entity relates to another, it will contain columns, which are foreign keys. Foreign key columns contain data, which can relate specific records in the entity to the related entity.
+1827	Normal	Relations have multiplicity (also known as cardinality). Common cardinalities are one to one (1:1), one to many (1:m), many to one (m:1), and many to many (m:n). In the example, LINEITEM has a 1:1 relationship with PRODUCT and PRODUCT has a 0:m relationship with LINEITEM.
+1828	Normal	
+1829	BodyText3	Example
+1830	Normal	A company has several departments. Each department has a supervisor and at least one employee. Employees must be assigned to at least one, but possibly more departments. At least one employee is assigned to a project, but an employee may be on vacation and not assigned to any projects. The important data fields are the names of the departments, projects, supervisors and employees, as well as the supervisor and employee number and a unique project number.
+1831	Normal	1. Identify Entities
+1832	Normal	The entities in this system are Department, Employee, Supervisor and Project. One is tempted to make Company an entity, but it is a false entity because it has only one instance in this problem. True entities must have more than one instance.
+1833	Normal	2. Find Relationships
+1834	Normal	We construct the following Entity Relationship Matrix:
+1835	Normal	
+1836	Normal	
+1837	Normal	Department
+1838	Normal	Employee
+1839	Normal	Supervisor
+1840	Normal	Project
+1841	Normal	Department
+1842	Normal	
+1843	Normal	is assigned
+1844	Normal	run by
+1845	Normal	
+1846	Normal	Employee
+1847	Normal	belongs to
+1848	Normal	
+1849	Normal	
+1850	Normal	works on
+1851	Normal	Supervisor
+1852	Normal	runs
+1853	Normal	
+1854	Normal	
+1855	Normal	
+1856	Normal	Project
+1857	Normal	
+1858	Normal	uses
+1859	Normal	
+1860	Normal	
+1861	Normal	
+1862	Normal	3. Draw Rough ERD
+1863	Normal	We connect the entities whenever a relationship is shown in the entity Relationship Matrix.
+1864	Header	
+1865	Header	
+1866	Header	
+1867	Header	[IMG] 
+1868	Normal	4. Fill in Cardinality
+1869	Normal	From the description of the problem we see that:
+1870	Normal	Each department has exactly one supervisor.
+1871	Normal	A supervisor is in charge of one and only one department.
+1872	Normal	Each department is assigned at least one employee.
+1873	Normal	Each employee works for at least one department.
+1874	Normal	Each project has at least one employee working on it.
+1875	Normal	An employee is assigned to 0 or more projects.
+1876	Normal	
+1877	Normal	[IMG] 
+1878	Normal	5. Define Primary Keys
+1879	Normal	The primary keys are Department Name, Supervisor Number, Employee Number, Project Number.
+1880	Normal	
+1881	Normal	6. Draw Key-Based ERD
+1882	Normal	There are two many-to-many relationships in the rough ERD above, between Department and Employee and between Employee and Project. Thus we need the associative entities Department-Employee and Employee-Project. The primary key for Department-Employee is the concatenated key Department Name and Employee Number. The primary key for Employee-Project is the concatenated key Employee Number and Project Number.
+1883	Normal	
+1884	Normal	[IMG] 
+1885	Normal	7. Identify Attributes
+1886	Normal	The only attributes indicated are the names of the departments, projects, supervisors and employees, as well as the supervisor and employee NUMBER and a unique project number.
+1887	Normal	8. Map Attributes
+1888	Normal	Attribute
+1889	Normal	Entity
+1890	Normal	Attribute
+1891	Normal	Entity
+1892	Normal	Department Name
+1893	Normal	Department
+1894	Normal	Supervisor Number
+1895	Normal	Supervisor
+1896	Normal	Employee Number
+1897	Normal	Employee
+1898	Normal	Supervisor Name
+1899	Normal	Supervisor
+1900	Normal	Employee Name
+1901	Normal	Employee
+1902	Normal	Project Name
+1903	Normal	Project
+1904	Normal	
+1905	Normal	
+1906	Normal	Project Number
+1907	Normal	Project
+1908	Normal	9. Draw Fully Attributed ERD
+1909	Normal	[IMG] 
+1910	Normal	
+1911	Normal	
+1912	Normal	
+1913	Normal	
+1914	Normal	
+1915	Normal	
+1916	Normal	
+1917	Normal	
+1918	Normal	
+1919	Normal	
+1920	Normal	
+1921	Normal	
+1922	Normal	
+1923	Normal	
+1924	Normal	
+1925	Normal	
+1926	Normal	
+1927	Normal	
+1928	Normal	
+1929	Normal	
+1930	Normal	
+1931	Normal	
+1932	Normal	
+1933	Normal	
+1934	Heading1	
+1935	Heading1	
+1936	Heading1	
+1937	Heading1	
+1938	Heading1	
+1939	Heading1	
+1940	Heading1	Chapter 3: Software Requirement Specification and Design Document (For structured Approach)
+1941	Normal	[IMG] 
+1942	Normal	[IMG] 
+1943	Normal	
+1944	Normal	
+1945	Normal	
+1946	Normal	
+1947	Normal	
+1948	Normal	
+1949	Normal	
+1950	Normal	
+1951	Normal	
+1952	Normal	
+1953	Normal	
+1954	Normal	
+1955	Normal	
+1956	Normal	
+1957	Normal	
+1958	Normal	
+1959	Normal	
+1960	Normal	
+1961	Normal	
+1962	Normal	
+1963	Heading2	3.1. Introduction:
+1964	Normal	Analysis & Design Model for structured approach must contain following artifacts:
+1965	Normal	
+1966	Normal	Entity Relationship Diagram
+1967	Normal	Data Flow Diagram (Functional Model)
+1968	Normal	State Transition Diagram (Behavioral Model)
+1969	Normal	Architecture Design
+1970	Normal	Component Level Design
+1971	Heading2	3.2. Entity Relationship Diagram:
+1972	Normal	In the analysis model, Entity Relationship Diagram is used to understand the system under consideration with respect to entities involved and their relationships. Each entity is documented by extracted its attributes, cardinality, and modality.
+1973	Normal	
+1974	Normal	Example:
+1975	Normal	
+1976	Normal	[IMG] 
+1977	Normal	
+1978	Heading4	Cardinality
+1979	Normal	From the description of the problem we see that:
+1980	Normal	Each department has exactly one supervisor.
+1981	Normal	A supervisor is in charge of one and only one department.
+1982	Normal	Each department is assigned at least one employee.
+1983	Normal	Each employee works for at least one department.
+1984	Normal	Each project has at least one employee working on it.
+1985	Normal	An employee is assigned to 0 or more projects.
+1986	Heading4	Identify Attributes
+1987	Normal	The only attributes indicated are the names of the departments, projects, supervisors and employees, as well as the supervisor and employee NUMBER and a unique project number.
+1988	Normal	
+1989	Heading4	Fully Dressed ERD
+1990	Normal	[IMG] 
+1991	Heading2	3.3. Data flow diagram (Functional Model)
+1992	Normal	DFD is all about to identify the major processes in your system and develop Data Flow Diagram up to required level.
+1993	Normal	
+1994	Normal	DFD Constructs:
+1995	Normal	[IMG] 
+1996	Normal	
+1997	BodyText3	Context Level DFD
+1998	Normal	A context diagram shows the context into which the business process fits. It also shows the overall business process as just one process and shows all the outside entities that receive information from or contribute information to the system.
+1999	Normal	
+2000	BodyText3	Level 1 Diagram
+2001	Normal	This diagram shows all the processes that comprise the overall system and how information moves from and to each process. Data stores are added to it.
+2002	Normal	
+2003	BodyText3	Level 2 Diagram
+2004	Normal	This diagram shows all the processes that comprise a single process on the level 1 diagram and how information moves from and to each of these processes. It also shows in more detail the content of higher-level process. Level 2 diagrams may not be needed for all level 1 processes.
+2005	Normal	
+2006	BodyText3	Level 3 Diagram
+2007	Normal	This diagram shows all processes that comprise a single process on the level 2 diagram and how information moves from and to each of these processes. Level 3 diagrams may not be needed for all level 2 processes. Correctly numbering each process helps the user understand where the process fits into the overall system.
+2008	Normal	
+2009	BodyText3	Integrating Scenario Descriptions
+2010	Normal	DFDs generally integrate scenario descriptions
+2011	Normal	Names of use cases become processes
+2012	Normal	Names of inputs and outputs become data flows
+2013	Normal	Combining “small” data inputs and outputs into a single flow
+2014	Normal	
+2015	BodyText3	Steps in Building DFDs
+2016	BodyText3	
+2017	Normal	Build the context level DFD
+2018	Normal	Create DFD fragments for each scenario
+2019	Header	Organize DFD fragments into level 1
+2020	Normal	Decompose level 1 DFDs as needed
+2021	Normal	Validate DFDs with user
+2022	Normal	
+2023	BodyText3	DFD Fragment Tips
+2024	Normal	All process names must be verb phrases
+2025	Normal	Maintain organization’s viewpoint in naming processes
+2026	Normal	Layouts often place
+2027	Normal	Processes in the center
+2028	Normal	Inputs from the left
+2029	Normal	Outputs to the right
+2030	Normal	Stores beneath the processes
+2031	Normal	
+2032	BodyText3	
+2033	BodyText3	
+2034	BodyText3	A DFD Fragment Example
+2035	BodyText3	
+2036	BodyText3	
+2037	Normal	[IMG] 
+2038	Header	
+2039	Normal	Context Level DFD
+2040	Normal	
+2041	Normal	
+2042	Normal	
+2043	Normal	
+2044	Normal	Context Level DFD
+2045	Normal	[IMG] 
+2046	Normal	Context Level DFD
+2047	Normal	
+2048	BodyText3	
+2049	BodyText3	
+2050	BodyText3	
+2051	BodyText3	
+2052	BodyText3	
+2053	BodyText3	
+2054	BodyText3	
+2055	BodyText3	
+2056	BodyText3	Level 1 DFD
+2057	BodyText3	
+2058	BodyText3	
+2059	BodyText3	Illegal Data Flows:
+2060	BodyText3	[IMG] 
+2061	Heading2	3.4. State Transition Diagram
+2062	Normal	State Transition Diagram is developed to represent the behavior of the system under consideration. The constructs of STD are as follows:
+2063	BodyText3	State
+2064	Normal	A set of observable circum-stances that characterizes the behavior of a system at a given time
+2065	Normal	
+2066	BodyText3	State transition
+2067	Normal	The movement from one state to another
+2068	Normal	
+2069	BodyText3	Event
+2070	Normal	An occurrence that causes the system to exhibit some predictable form of behavior
+2071	Normal	
+2072	BodyText	Action
+2073	Normal	Process that occurs as a consequence of making a transition
+2074	Normal	
+2075	BodyText3	Guidelines for developing a state transition diagram
+2076	Normal	Make a list of the different states of a system (How does the system behave?)
+2077	Normal	Indicate how the system makes a transition from one state to another (How does the system change state?)
+2078	Normal	Indicate event
+2079	Normal	Indicate action
+2080	Normal	Draw a state transition diagram
+2081	Normal	
+2082	BodyText3	Example
+2083	BodyText3	[IMG] 
+2084	Normal	State Transition Diagram for Microwave
+2085	Heading2	3.5. Architectural design
+2086	Normal	The Focus of architecture design is the Mapping of Requirements into Software Architecture. DFD prepared in analysis model is analyzed to do it.
+2087	Normal	Two major structural patterns or two major alternatives are Transform (Flow) Analysis and Transaction (Flow) Analysis.
+2088	BodyText3	Beginning the Design Process
+2089	Normal	Review the fundamental system model i.e. DFD and Software Requirement Specification document.
+2090	Normal	Review and refine data flow diagrams for the software
+2091	Normal	Determine whether DFD exhibits transform or transaction characteristics
+2092	Normal	
+2093	BodyText3	Example
+2094	Normal	There is a string conversion system.
+2095	Normal	It has the ability to reverse strings, count number of characters, and append new strings with an old string.
+2096	Normal	A user would be using this system and would be providing the string to it. The string would be validated. If approved the system would be displaying different choices including reversal of string, character counting and appending of strings.
+2097	Normal	The user would select a choice and enter the appropriate selection. According to the selected choice the system would perform the required action.
+2098	Normal	If “Reverse String” is selected the valid string is attained and reversed.
+2099	Normal	If “Count Characters” is selected the valid string is attained and the number of characters are counted.
+2100	Normal	If “Append String” is selected the valid string is attained and the user also enters a new string. Both the strings are appended together and the result produced.
+2101	Normal	Whatever the choice selected the result is displayed.
+2102	Normal	See the diagrams on next page.
+2103	Normal	
+2104	Normal	
+2105	Normal	
+2106	Normal	
+2107	Normal	
+2108	Normal	
+2109	Normal	
+2110	Normal	
+2111	Normal	[IMG] Context Level DFD
+2112	Normal	
+2113	Normal	Level 1 DFD
+2114	Normal	
+2115	Normal	[IMG] Level 2 DFD
+2116	Normal	
+2117	Normal	
+2118	Normal	
+2119	Normal	
+2120	Normal	
+2121	Normal	
+2122	Normal	
+2123	Normal	Program Structure/Design Architecture
+2124	Normal	
+2125	Normal	
+2126	Normal	[IMG] Validate the Input
+2127	Normal	String Conversion Executive
+2128	Normal	Get User Selection
+2129	Normal	Reverse String
+2130	Normal	Controller
+2131	Normal	Reverse String
+2132	Normal	Processing Controller
+2133	Normal	Display Choices
+2134	Normal	Read Char.
+2135	Normal	Increment Count
+2136	Normal	Append String
+2137	Normal	Controller
+2138	Normal	Input String
+2139	Normal	Controller
+2140	Normal	Append Str
+2141	Normal	Get new Str
+2142	Normal	Display Output
+2143	Normal	Count String
+2144	Normal	Controller
+2145	Normal	Get Str
+2146	Normal	
+2147	Normal	
+2148	Normal	
+2149	Normal	
+2150	Normal	
+2151	Normal	
+2152	Normal	
+2153	Normal	
+2154	Normal	
+2155	Normal	
+2156	Normal	
+2157	Normal	
+2158	Normal	
+2159	Normal	
+2160	Normal	
+2161	Normal	
+2162	Normal	
+2163	Normal	
+2164	Normal	
+2165	Normal	
+2166	Normal	
+2167	Normal	
+2168	Normal	
+2169	Normal	
+2170	Heading2	3.6. Component Level Design
+2171	Header	Every component, which is appearing in program structure/design architecture, is logically analyzed and pseudocode or flow chart is prepared for each module. This flow chart is then given to programmer who translates it into a machine-readable code. The options available for component level design are:
+2172	Header	
+2173	Header	Flow chart
+2174	Header	Box Diagram
+2175	Header	Decision Table
+2176	Header	Psuedocode
+2177	Normal	
+2178	Normal	
+2179	Normal	
+2180	Normal	
+2181	Normal	
+2182	Normal	
+2183	Normal	
+2184	Normal	
+2185	Normal	
+2186	Normal	
+2187	Normal	
+2188	Normal	
+2189	Normal	
+2190	Normal	
+2191	Normal	
+2192	Normal	
+2193	Normal	
+2194	Normal	
+2195	Normal	
+2196	Normal	
+2197	Normal	
+2198	Normal	
+2199	Normal	
+2200	Normal	
+2201	Normal	
+2202	Normal	
+2203	Normal	
+2204	Normal	
+2205	Normal	
+2206	Normal	
+2207	Normal	
+2208	Normal	
+2209	Normal	
+2210	Normal	
+2211	Normal	
+2212	Normal	
+2213	Normal	
+2214	Normal	
+2215	Normal	
+2216	Normal	
+2217	Normal	
+2218	Normal	
+2219	Normal	
+2220	Normal	
+2221	Normal	
+2222	Normal	
+2223	Normal	
+2224	Normal	
+2225	Normal	
+2226	Heading1	
+2227	Heading1	
+2228	Heading1	
+2229	Heading1	[IMG] Chapter 4: User Interface Design
+2230	Normal	
+2231	Normal	
+2232	Normal	
+2233	Normal	
+2234	Normal	
+2235	Normal	
+2236	Normal	
+2237	Normal	
+2238	Normal	
+2239	Normal	
+2240	Normal	
+2241	Normal	
+2242	Normal	
+2243	Normal	
+2244	Normal	
+2245	Normal	
+2246	Normal	
+2247	Normal	
+2248	Normal	
+2249	Normal	
+2250	Normal	
+2251	Heading2	4.1. Introduction
+2252	Normal	
+2253	Normal	A user interface design consists of three main parts:
+2254	Normal	Page elements should be visualized on paper before building them in the computer. Just as you draw a site map to plan the site, use cartoons and storyboards to begin blocking out the site’s appearance and navigational scheme.
+2255	Normal	
+2256	Normal	Site maps
+2257	Normal	Storyboards
+2258	Normal	Navigational maps
+2259	Normal	Traceability Matrix
+2260	Heading2	4.2. Site Maps
+2261	Normal	A site map's main benefit is to give users an overview of the site's areas in a single glance by dedicating an entire page to a visualization of the information architecture. If designed well, this overview can include several levels of hierarchy, and yet not be so big that users lose their ability to grasp the map as a whole. Some of the site maps we studied stretched over six screens on a standard 800x600 monitor. This is much too much. We recommend keeping the site map short; it should be no more than two-and-a-half times the window size most common among your users.
+2262	Normal	The greatest failures in our study came from site maps that attempted to lure the user into a dynamically twisting and expanding view, rather than presenting a simple, static representation of the information architecture. The site map's goal is to give users a single overview of the information space. If users have to work to reveal different parts of the map, that benefit is lost.
+2263	Normal	Dynamic site maps are basically an alternative way of navigating through the information space using a set of non-standard interaction techniques. For example, one site used a hyperbolic tree, where users had to click and drag clusters of links around the screen to expand areas of interest. Nobody could do this well.
+2264	Normal	A site map should not be a navigational challenge of its own. It should be a map.
+2265	Normal	As we have found again and again, users hated non-standard user interfaces that forced them to learn a special way of doing things for the sake of a single website. Site maps should be simple, compact layouts of links, and they should show everything in a single view.
+2266	Normal	If your site is large and complex, it is a good idea to include and index or site map that provides an outline of our site's content. This concept is something that we are all familiar with in the print world and it is very useful on the Web. An index is usually an alphabetical listing of key words that link to the appropriate pages in the site or it can be more like a table of contents. A site map is a graphical representation of the site's content. It doesn't usually have as much detailed information as the index has.
+2267	Normal	As web sites get more complicated, an index or site map is going to become more and more valuable and essential to the navigation of a good site.
+2268	Normal	
+2269	Heading2	4.3. Story boards
+2270	Normal	A storyboard is a sequence of single images, each of which represents a distinct event or narrative. It is also a visual representation of the script illustrating the interaction between the user and the machine. It can also be imagined as a film in visual-outline form.
+2271	Normal	A storyboard can be used in two ways. It describes the task, which are a series of images showing the user, environment and the machine. It also describes the interface, which represent series of screen images indicating the user’s representation and the computer’s response and work out interaction details when asking, “what happens next?” It also shows interaction sequence at a glance and helps develop usage scenarios to help develop tools & tasks.
+2272	Normal	All this can be done to construct a visual & verbal sequence that illustrates the interaction. Consider …
+2273	Normal	
+2274	Normal	Environment -- where system is used
+2275	Normal	Visual cues -- what user can see
+2276	Normal	Audible cues -- what user can hear
+2277	Normal	Tactile cues -- what user can touch
+2278	Normal	User input -- how the user communicates to the machine
+2279	Normal	Machine output -- how the machine responds to the user
+2280	Normal	User’s emotions -- how user perceives and responds to the interaction
+2281	Normal	Technology -- what technology is involved in performing the task
+2282	Normal	Quality of experience -- what benefit is perceived
+2283	Normal	
+2284	BodyText3	HOW?
+2285	Normal	Use a grid that puts the graphic representation above and the verbal description below
+2286	Normal	Begin with loose thumbnail sketches and drawing for early design concepts. Refine with tighter drawings and screen designs for presentation and testing.
+2287	Normal	Describe the interaction details and emotional responses verbally when no visual representation is effective
+2288	Normal	Keep the medium loose and flexible in the conceptual design phase
+2289	Normal	
+2290	Normal	These are the detailed screens, which pictorially represent the complete view of the screens. There would be symbols representing the different elements of the screens and in the end an index that would detail the symbols. Sample is given on the next page.
+2291	Normal	
+2292	Normal	
+2293	Normal	
+2294	Normal	
+2295	Normal	
+2296	Normal	
+2297	Normal	
+2298	Normal	
+2299	Normal	
+2300	Normal	
+2301	Heading1	[IMG] S1: Microsoft Products
+2302	Normal	S2: Username
+2303	Normal	S3: Password
+2304	Normal	T1:
+2305	Normal	T2:
+2306	Normal	B1: Submit
+2307	Normal	S1: static button 1
+2308	Normal	S2: static button 2
+2309	Normal	S3: static button 3
+2310	Normal	T1: text box 1
+2311	Normal	T2: text box 2
+2312	NormalWeb	B1: button
+2313	Heading2	4.4. Navigational maps:
+2314	Normal	The next step is of navigational maps. In these maps, the storyboards are used as an input. The different display buttons or action buttons show the navigation from one screen to the other. In other words when one action button is pressed it would lead to other screens. This path and navigation would be shown.
+2315	Normal	
+2316	Normal	
+2317	Normal	
+2318	Normal	
+2319	Normal	
+2320	Normal	
+2321	Heading2	4.5 Trace-ability Matrix
+2322	Normal	
+2323	Normal	Following columns are involved in the trace-ability matrix.
+2324	Normal	Feature:Lists system features based on which use case are built.
+2325	Normal	Use Case ID:Write the ID of the use case for easy lookup.
+2326	Normal	UI ID:Write the user interface ID for this use case.
+2327	Normal	Priority:Give an appropriate rating to each use case according to its priority
+2328	Normal	Use Case Cross Ref: rite the related use cases separated with commas.
+2329	Header	DB Table Id: write the relevant DB table ID’s
+2330	Normal	Elaborated Use-case ID:Elaboration of the related Use Cases separated by commas.
+2331	Normal	Dependent Classes:List of Classes separated by commas which are involved in achieving the Feature.
+2332	Normal	
+2333	Heading1	
+2334	Heading1	
+2335	Heading1	
+2336	Heading1	
+2337	Heading1	
+2338	Heading1	
+2339	Heading1	
+2340	Heading1	[IMG] Chapter 5: Software Testing
+2341	Heading2	5.1 Introduction:
+2342	Normal	This deliverable is based on the IEEE standard of software testing i.e. IEEE SOFTWARE TEST DOCUMENTATION Std 829-1998. This standard describes a set of basic test documents that are associated with the dynamic aspects of software testing (i.e., the execution of procedures and code). The standard defines the purpose, outline, and content of each basic document. While the documents described in the standard focus on dynamic testing, several of them may be applicable to other testing activities (e.g., the test plan and test incident report may be used for design and code reviews). This standard may be applied to commercial, scientific, or military software that runs on any digital computer. Applicability is not restricted by the size, complexity, or criticality of the software. However, the standard does not specify any class of software to which it must be applied. The standard addresses the documentation of both initial development testing and the testing of subsequent software releases. For a particular software release, it may be applied to all phases of testing from module testing through user acceptance. However, since all of the basic test documents may not be useful in each test phase, the particular documents to be used in a phase are not specified. Each organization using the standard will need to specify the classes of software to which it applies and the specific documents required for a particular test phase.
+2343	Normal	The standard does not call for specific testing methodologies, approaches, techniques, facilities, or tools, and does not specify the documentation of their use. Additional test documentation may be required (e.g., code inspection checklists and reports). The standard also does not imply or impose specific methodologies for documentation control, configuration management, or quality assurance. Additional documentation (e.g., a quality assurance plan) may be needed depending on the particular methodologies used.
+2344	Normal	
+2345	Normal	Following are standard artifacts, which must be included in this deliverable:
+2346	Normal	Test Plan
+2347	Normal	Test Design Specification
+2348	Normal	Test Case Specification
+2349	Normal	Test Procedure Specification
+2350	Normal	Test Item Transmittal Report
+2351	Normal	Test Log
+2352	Normal	Test Incident Report
+2353	Normal	Test Summary Report
+2354	Heading2	5.2. Test plan
+2355	Heading3	7.2.1. Purpose
+2356	Normal	To prescribe the scope, approach, resources, and schedule of the testing activities. To identify the items being tested, the features to be tested, the testing tasks to be performed, the personnel responsible for each task, and the risks associated with this plan.
+2357	Normal	
+2358	Heading3	7.2.2. Outline
+2359	Normal	A test plan shall have the following structure:
+2360	Normal	
+2361	Normal	Test plan identifier
+2362	Normal	Introduction
+2363	Normal	Test items
+2364	Normal	Features to be tested
+2365	Normal	Features not to be tested
+2366	Normal	Approach
+2367	Normal	Item pass/fail criteria
+2368	Normal	Suspension criteria and resumption requirements
+2369	Normal	Test deliverables
+2370	Normal	Testing tasks
+2371	Normal	Environmental needs
+2372	Normal	Responsibilities
+2373	Normal	Staffing and training needs
+2374	Normal	Schedule
+2375	Normal	Risks and contingencies
+2376	Normal	Approvals
+2377	Normal	
+2378	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included immediately prior to Approvals. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test plan or available to users of the plan.
+2379	Normal	Details on the content of each section are contained in the following sub-clauses.
+2380	Normal	
+2381	Heading4	5.2.2.1. Test plan identifier
+2382	Normal	Specify the unique identifier assigned to this test plan.
+2383	Normal	
+2384	Heading4	5.2.2.2. Introduction
+2385	Normal	Summarize the software items and software features to be tested. The need for each item and its history may be included. References to the following documents, when they exist, are required in the highest-level test plan:
+2386	Normal	
+2387	Normal	Project authorization;
+2388	Normal	Project plan;
+2389	Normal	Quality assurance plan;
+2390	Normal	Configuration management plan;
+2391	Normal	Relevant policies;
+2392	Normal	Relevant standards.
+2393	Normal	
+2394	Normal	In multilevel test plans, each lower-level plan must reference the next higher-level plan.
+2395	Normal	
+2396	Heading4	5.2.2.3. Test items
+2397	Normal	Identify the test items including their version/revision level. Also specify characteristics of their transmittal media that impact hardware requirements or indicate the need for logical or physical transformations before testing can begin (e.g., programs must be transferred from tape to disk).
+2398	Normal	Supply references to the following test item documentation, if it exists:
+2399	Normal	
+2400	Normal	a) Requirements specification
+2401	Normal	b) Design specification
+2402	Normal	c) Users guide
+2403	Normal	d) Operations guide
+2404	Normal	e) Installation guide
+2405	Normal	Reference any incident reports relating to the test items. Items that are to be specifically excluded from testing may be identified.
+2406	Heading4	5.2.2.4. Features to be tested
+2407	Normal	Identify all software features and combinations of software features to be tested. Identify the test design specification associated with each feature and each combination of features.
+2408	Heading4	5.2.2.5. Features not to be tested
+2409	Normal	Identify all features and significant combinations of features that will not be tested and the reasons.
+2410	Heading4	5.2.2.6. Approach
+2411	Normal	Describe the overall approach to testing. For each major group of features or feature combinations, specify the approach that will ensure that these feature groups are adequately tested. Specify the major activities, techniques, and tools that are used to test the designated groups of features.
+2412	Normal	The approach should be described in sufficient detail to permit identification of the major testing tasks and estimation of the time required to do each one.
+2413	Normal	Specify the minimum degree of comprehensiveness desired. Identify the techniques that will be used to judge the comprehensiveness of the testing effort (e.g., determining which statements have been executed at least once). Specify any additional completion criteria (e.g., error frequency). The techniques to be used to trace requirements should be specified. Identify significant constraints on testing such as test item availability, testing resource availability, and deadlines.
+2414	Normal	
+2415	Heading4	5.2.2.7. Item pass/fail criteria
+2416	Normal	Specify the criteria to be used to determine whether each test item has passed or failed testing.
+2417	Heading4	5.2.2.8. Suspension criteria and resumption requirements
+2418	Normal	Specify the criteria used to suspend all or a portion of the testing activity on the test items associated with this plan. Specify the testing activities that must be repeated, when testing is resumed.
+2419	Heading4	5.2.2.9. Test deliverables
+2420	Normal	Identify the deliverable documents. The following documents should be included:
+2421	Normal	Test plan;
+2422	Normal	Test design specifications;
+2423	Normal	Test case specifications;
+2424	Normal	Test procedure specifications;
+2425	Normal	Test item transmittal reports;
+2426	Normal	Test logs;
+2427	Normal	Test incident reports;
+2428	Normal	Test summary reports.
+2429	Normal	Test input data and test output data should be identified as deliverables.
+2430	Normal	Test tools (e.g., module drivers and stubs) may also be included.
+2431	Heading4	
+2432	Heading4	5.2.2.10. Testing tasks
+2433	Normal	Identify the set of tasks necessary to prepare for and perform testing. Identify all inter task dependencies and any special skills required.
+2434	Heading4	5.2.2.11. Environmental needs
+2435	Normal	Specify both the necessary and desired properties of the test environment. This specification should contain the physical characteristics of the facilities including the hardware, the communications and system software, the mode of usage (e.g., stand-alone), and any other software or supplies needed to support the test. Also specify the level of security that must be provided for the test facilities, system software, and proprietary components such as software, data, and hardware. Identify special test tools needed.
+2436	Normal	Identify any other testing needs (e.g., publications or office space). Identify the source for all needs that are not currently available to the test group.
+2437	Heading4	5.2.2.12. Responsibilities
+2438	Normal	Identify the groups responsible for managing, designing, preparing, executing, witnessing, checking, and resolving. In addition, identify the groups responsible for providing the test items identified in 7.2.2.3 and the environmental needs identified in 5.2.2.11.
+2439	Normal	These groups may include the developers, testers, operations staff, user representatives, technical support staff, data administration staff, and quality support staff.
+2440	Normal	
+2441	Heading4	5.2.2.13 Staffing and training needs
+2442	Normal	Specify test-staffing needs by skill level. Identify training options for providing necessary skills.
+2443	Normal	
+2444	Heading4	5.2.2.14. Schedule
+2445	Normal	Include test milestones identified in the software project schedule as well as all item transmittal events.
+2446	Normal	Define any additional test milestones needed. Estimate the time required to do each testing task. Specify the schedule for each testing task and test milestone. For each testing resource (i.e., facilities, tools, and staff), specify its periods of use.
+2447	Normal	
+2448	Heading4	5.2.2.15. Risks and contingencies
+2449	Normal	Identify the high-risk assumptions of the test plan. Specify contingency plans for each (e.g., delayed delivery of test items might require increased night shift scheduling to meet the delivery date).
+2450	Heading4	5.2.2.16 Approvals
+2451	Normal	Specify the names and titles of all persons who must approve this plan. Provide space for the signatures and dates.
+2452	Heading2	5.3. Test design specification
+2453	Heading3	5.3.1. Purpose
+2454	Normal	To prescribe the scope, approach, resources, and schedule of the testing activities. To identify the items being tested, the features to be tested, the testing tasks to be performed, the personnel responsible for each task, and the risks associated with this plan.
+2455	Normal	
+2456	Heading3	5.3.2. Outline
+2457	Normal	A test plan shall have the following structure:
+2458	Normal	
+2459	Normal	Test plan identifier;
+2460	Normal	Introduction;
+2461	Normal	Test items;
+2462	Normal	Features to be tested;
+2463	Normal	Features not to be tested;
+2464	Normal	Approach;
+2465	Normal	Item pass/fail criteria;
+2466	Normal	Suspension criteria and resumption requirements;
+2467	Normal	Test deliverables;
+2468	Normal	Testing tasks;
+2469	Normal	Environmental needs;
+2470	Normal	Responsibilities;
+2471	Normal	Staffing and training needs;
+2472	Normal	Schedule;
+2473	Normal	Risks and contingencies;
+2474	Normal	Approvals.
+2475	Normal	
+2476	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included immediately prior to Approvals. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test plan or available to users of the plan.
+2477	Normal	Details on the content of each section are contained in the following sub-clauses.
+2478	Heading4	5.3.2.1 Test plan identifier
+2479	Normal	Specify the unique identifier assigned to this test plan.
+2480	Heading4	5.3.2.2. Introduction
+2481	Normal	Summarize the software items and software features to be tested. The need for each item and its history may be included. References to the following documents, when they exist, are required in the highest-level test plan:
+2482	Normal	Project authorization
+2483	Normal	Project plan
+2484	Normal	Quality assurance plan
+2485	Normal	Configuration management plan
+2486	Normal	Relevant policies
+2487	Normal	Relevant standards
+2488	Normal	In multilevel test plans, each lower-level plan must reference the next higher-level plan.
+2489	Heading4	5.3.2.3. Test items
+2490	Normal	Identify the test items including their version/revision level. Also specify characteristics of their transmittal media that impact hardware requirements or indicate the need for logical or physical transformations before testing can begin (e.g., programs must be transferred from tape to disk). Supply references to the following test item documentation, if it exists:
+2491	Normal	
+2492	Normal	Requirements specification
+2493	Normal	Design specification
+2494	Normal	Users guide
+2495	Normal	Operations guide
+2496	Normal	Installation guide
+2497	Normal	
+2498	Normal	Reference any incident reports relating to the test items. Items that are to be specifically excluded from testing may be identified.
+2499	Heading4	5.3.2.4. Features to be tested
+2500	Normal	Identify all software features and combinations of software features to be tested. Identify the test design specification associated with each feature and each combination of features.
+2501	Normal	
+2502	Heading4	5.3.2.5. Features not to be tested
+2503	Normal	Identify all features and significant combinations of features that will not be tested and the reasons.
+2504	Heading4	5.3.2.6. Approach
+2505	Normal	Describe the overall approach to testing. For each major group of features or feature combinations, specify the approach that will ensure that these feature groups are adequately tested. Specify the major activities, techniques, and tools that are used to test the designated groups of features.
+2506	Normal	The approach should be described in sufficient detail to permit identification of the major testing tasks and estimation of the time required to do each one. Specify the minimum degree of comprehensiveness desired. Identify the techniques that will be used to judge the comprehensiveness of the testing effort (e.g., determining which statements have been executed at least once).
+2507	Normal	Specify any additional completion criteria (e.g., error frequency). The techniques to be used to trace requirements should be specified. Identify significant constraints on testing such as test item availability, testing resource availability, and deadlines.
+2508	Normal	
+2509	Heading4	5.3.2.7. Item pass/fail criteria
+2510	Normal	Specify the criteria to be used to determine whether each test item has passed or failed testing.
+2511	Normal	
+2512	Heading4	5.3.2.8. Suspension criteria and resumption requirements
+2513	Normal	Specify the criteria used to suspend all or a portion of the testing activity on the test items associated with this plan. Specify the testing activities that must be repeated, when testing is resumed.
+2514	Normal	
+2515	Heading4	5.3.2.9. Test deliverables
+2516	Normal	Identify the deliverable documents. The following documents should be included:
+2517	Normal	Test plan
+2518	Normal	Test design specifications
+2519	Normal	Test case specifications
+2520	Normal	Test procedure specifications
+2521	Normal	Test item transmittal reports
+2522	Normal	Test logs
+2523	Normal	Test incident reports
+2524	Normal	Test summary reports
+2525	Normal	
+2526	Normal	Test input data and test output data should be identiÞed as deliverables. Test tools (e.g., module drivers and stubs) may also be included.
+2527	Heading4	5.3.2.10. Testing tasks
+2528	Normal	Identify the set of tasks necessary to prepare for and perform testing. Identify all inter task dependencies and any special skills required.
+2529	Heading4	5.3.2.11. Environmental needs
+2530	Normal	Specify both the necessary and desired properties of the test environment. This specification should contain the physical characteristics of the facilities including the hardware, the communications and system software, the mode of usage (e.g., stand-alone), and any other software or supplies needed to support the test. Also specify the level of security that must be provided for the test facilities, system software, and proprietary components such as software, data, and hardware. Identify special test tools needed.
+2531	Normal	Identify any other testing needs (e.g., publications or office space). Identify the source for all needs that are not currently available to the test group.
+2532	Normal	
+2533	Heading4	5.3.2.12. Responsibilities
+2534	Normal	Identify the groups responsible for managing, designing, preparing, executing, witnessing, checking, and resolving. In addition, identify the groups responsible for providing the test items identified in 7.2.2.3 and the environmental needs identified in 5.3.2.11.
+2535	Normal	These groups may include the developers, testers, operations staff, user representatives, technical support staff, data administration staff, and quality support staff.
+2536	Normal	
+2537	Heading4	5.3.2.13. Staffing and training needs
+2538	Normal	Specify test-staffing needs by skill level. Identify training options for providing necessary skills.
+2539	Heading4	5.3.2.14. Schedule
+2540	Normal	Include test milestones identified in the software project schedule as well as all item transmittal events. Define any additional test milestones needed. Estimate the time required to do each testing task. Specify the schedule for each testing task and test milestone. For each testing resource (i.e., facilities, tools, and staff), specify its periods of use.
+2541	Normal	
+2542	Heading4	5.3.2.15. Risks and contingencies
+2543	Normal	Identify the high-risk assumptions of the test plan. Specify contingency plans for each (e.g., delayed delivery of test items might require increased night shift scheduling to meet the delivery date)
+2544	Normal	
+2545	Heading4	5.3.2.16. Approvals
+2546	Normal	Specify the names and titles of all persons who must approve this plan. Provide space for the signatures and dates.
+2547	Heading2	5.4. Test Case Specification
+2548	Heading3	5.4.1. Purpose
+2549	Normal	To define a test case identified by a test design specification.
+2550	Heading3	5.4.2. Outline
+2551	Normal	A test case specification shall have the following structure:
+2552	Normal	Test case specification identifier
+2553	Normal	Test items
+2554	Normal	Input specifications
+2555	Normal	Output specifications
+2556	Normal	Environmental needs
+2557	Normal	Special procedural requirements
+2558	Normal	Inter case dependencies
+2559	Normal	
+2560	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included at the end. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test case specification or available to users of the case specification. Since a test case may be referenced by several test design specifications used by different groups over a long time period, enough specific information must be included in the test case specification to permit reuse.
+2561	Normal	Details on the content of each section are contained in the following sub-clauses.
+2562	Normal	
+2563	Heading4	5.4.2.1. Test case specification identifier
+2564	Normal	Specify the unique identifier assigned to this test case specification.
+2565	Normal	
+2566	Heading4	5.4.2.2 Test items
+2567	Normal	Identify and briefly describe the items and features to be exercised by this test case.
+2568	Normal	For each item, consider supplying references to the following test item documentation:
+2569	Normal	Requirements specification
+2570	Normal	Design specification
+2571	Normal	Users guide
+2572	Normal	Operations guide
+2573	Normal	Installation guide
+2574	Normal	
+2575	Heading4	5.4.2.3. Input specifications
+2576	Normal	Specify each input required to execute the test case. Some of the inputs will be specified by value (with tolerances where appropriate), while others, such as constant tables or transaction files, will be specified by name. Identify all appropriate databases, files, terminal messages, memory resident areas, and values passed by the operating system.
+2577	Normal	Specify all required relationships between inputs (e.g., timing).
+2578	Normal	
+2579	Heading4	5.4.2.4. Output specifications
+2580	Normal	Specify all of the outputs and features (e.g., response time) required of the test items. Provide the exact value (with tolerances where appropriate) for each required output or feature.
+2581	Heading4	5.4.2.5. Environmental needs
+2582	Heading5	5.4.2.5.1. Hardware
+2583	Normal	Specify the characteristics and configurations of the hardware required to execute this test case (e.g., 132 character´ 24 line CRT).
+2584	Heading5	5.4.2.5.2. Software
+2585	Normal	Specify the system and application software required to execute this test case. This may include system software such as operating systems, compilers, simulators, and test tools. In addition, the test item may interact with application software.
+2586	Heading5	
+2587	Heading5	5.4.2.5.3. Other
+2588	Normal	Specify any other requirements such as unique facility needs or specially trained personnel.
+2589	Heading4	5.4.2.6. Special procedural requirements
+2590	Normal	Describe any special constraints on the test procedures that execute this test case. These constraints may involve special set up, operator intervention, output determination procedures, and special wrap up.
+2591	Heading4	5.4.2.7. Inter case dependencies
+2592	Normal	List the identifiers of test cases that must be executed prior to this test case. Summarize the nature of the dependencies.
+2593	Heading2	5.5. Test procedure specification
+2594	Heading3	5.5.1. Purpose
+2595	Normal	To specify the steps for executing a set of test cases or, more generally, the steps used to analyze a software item in order to evaluate a set of features.
+2596	Heading3	5.5.2 Outline
+2597	Normal	A test procedure specification shall have the following structure:
+2598	Normal	Test procedure specification identifier
+2599	Normal	Purpose
+2600	Normal	Special requirements
+2601	Normal	Procedure steps
+2602	TOC4	
+2603	Normal	The sections shall be ordered in the specified sequence. Additional sections, if required, may be included at the end. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test procedure specification or available to users of the procedure specification.
+2604	Normal	Details on the content of each section are contained in the following sub clauses.
+2605	Normal	
+2606	Heading4	5.5.2.1. Test procedure specification identifier
+2607	Normal	Specify the unique identifier assigned to this test procedure specification. Supply a reference to the associated test design specification.
+2608	Normal	
+2609	Heading4	5.5.2.2. Purpose
+2610	Normal	Describe the purpose of this procedure. If this procedure executes any test cases, provide a reference for each of them. In addition, provide references to relevant sections of the test item documentation (e.g., references to usage procedures).
+2611	Normal	
+2612	Heading4	5.5.2.3. Special requirements
+2613	Normal	Identify any special requirements that are necessary for the execution of this procedure. These may include prerequisite procedures, special skills requirements, and special environmental requirements.
+2614	Normal	
+2615	Heading4	5.5.2.4. Procedure steps
+2616	Normal	Include the steps in 8.5.2.4.1. through 8.5.2.4.10 as applicable.
+2617	Heading5	5.5.2.4.1. Log
+2618	Normal	Describe any special methods or formats for logging the results of test execution, the incidents observed, and any other events pertinent to the test (see Clauses 9 and 10).
+2619	Heading5	5.5.2.4.2. Set up
+2620	Normal	Describe the sequence of actions necessary to prepare for execution of the procedure.
+2621	Heading5	5.5.2.4.3. Start
+2622	Normal	Describe the actions necessary to begin execution of the procedure.
+2623	Heading5	5.5.2.4.4. Proceed
+2624	Normal	Describe any actions necessary during execution of the procedure.
+2625	Heading5	5.5.2.4.5. Measure
+2626	Normal	Describe how the test measurements will be made (e.g., describe how remote terminal response time is to be measured using a network simulator).
+2627	Heading5	5.5.2.4.6. Shut down
+2628	Normal	Describe the actions necessary to suspend testing, when unscheduled events dictate.
+2629	Heading5	5.5.2.4.7. Restart
+2630	Normal	Identify any procedural restart points and describe the actions necessary to restart the procedure at each of these points.
+2631	Heading5	5.5.2.4.8. Stop
+2632	Normal	Describe the actions necessary to bring execution to an orderly halt.
+2633	Heading5	5.5.2.4.9. Wrap up
+2634	Normal	Describe the actions necessary to restore the environment.
+2635	Heading5	5.5.2.4..10. Contingencies
+2636	Normal	Describe the actions necessary to deal with anomalous events that may occur during execution.
+2637	Normal	
+2638	Heading2	5.6. Test item transmittal report
+2639	Heading3	5.6.1. Purpose
+2640	Normal	To identify the test items being transmitted for testing. It includes the person responsible for each item, its physical location, and its status. Any variations from the current item requirements and designs are noted in this report.
+2641	Heading3	5.6.2. Outline
+2642	Normal	A test item transmittal report shall have the following structure:
+2643	Normal	Transmittal report identifier
+2644	Normal	Transmitted items
+2645	Normal	Location
+2646	Normal	Status
+2647	Normal	Approvals
+2648	Normal	
+2649	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included just prior to Approvals. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test item transmittal report or available to users of the transmittal report.
+2650	Normal	Details on the content of each section are contained in the following sub clauses.
+2651	Heading4	5.6.2.1. Transmittal report identifier
+2652	Normal	Specify the unique identifier assigned to this test item transmittal report.
+2653	Heading4	5.6.2.2. Transmitted items
+2654	Normal	Identify the test items being transmitted, including their version/revision level. Supply references to the item documentation and the test plan relating to the transmitted items. Indicate the people responsible for the transmitted items.
+2655	Heading4	5.6.2.3. Location
+2656	Normal	Identify the location of the transmitted items. Identify the media that contain the items being transmitted. When appropriate, indicate how specific media are labeled or identified.
+2657	Heading4	5.6.2.4. Status
+2658	Normal	Describe the status of the test items being transmitted. Include deviations from the item documentation, from previous transmittals of these items, and from the test plan. List the incident reports that are expected to be resolved by the transmitted items. Indicate if there are pending modifications to item documentation that may affect the items listed in this transmittal report.
+2659	Normal	
+2660	Heading4	5.6.2.5. Approvals
+2661	Normal	Specify the names and titles of all persons who most approve this transmittal. Provide space for the signatures and dates.
+2662	Heading2	5.7. Test log
+2663	Heading3	5.7.1. Purpose
+2664	Normal	To provide a chronological record of relevant details about the execution of tests.
+2665	Heading3	5.7.2. Outline
+2666	Normal	A test log shall have the following structure:
+2667	Normal	Test log identifier;
+2668	Normal	Description;
+2669	Normal	Activity and event entries.
+2670	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included at the end. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test log or available to users of the log. Details on the content of each section are contained in the following sub clauses.
+2671	Heading4	5.7.2.1. Test log identifier
+2672	Normal	Specify the unique identifier assigned to this test log.
+2673	Heading4	5.7.2.2. Description
+2674	Normal	Information that applies to all entries in the log except as specifically noted in a log entry should be included here. The following information should be considered:
+2675	Normal	Identify the items being tested including their version/revision levels. For each of these items, supply a reference to its transmittal report, if it exists.
+2676	Normal	Identify the attributes of the environments in which the testing is conducted. Include facility identification, hardware being used (e.g., amount of memory being used, CPU model number, and number and model of tape drives, and/or mass storage devices), system software used, and resources available (e.g., the amount of memory available).
+2677	Normal	
+2678	Heading4	5.7.2.3. Activity and event entries
+2679	Normal	For each event, including the beginning and end of activities, record the occurrence date and time along with the identity of the author. The information in 9.2.3.1 through 9.2.3.5 should be considered:
+2680	Heading5	5.7.2.3.1. Execution description
+2681	Normal	Record the identifier of the test procedure being executed and supply a reference to its specification. Record all personnel present during the execution including testers, operators, and observers. Also indicate the function of each individual.
+2682	Heading5	5.7.2.3.2. Procedure results
+2683	Normal	For each execution, record the visually observable results (e.g., error messages generated, aborts, and requests for operator action). Also record the location of any output (e.g., reel number). Record the successful or unsuccessful execution of the test.
+2684	Heading5	5.7.2.3.3. Environmental information
+2685	Normal	Record any environmental conditions specific to this entry (e.g., hardware substitutions).
+2686	Heading5	5.7.2.3.4. Anomalous events
+2687	Normal	Record what happened before and after an unexpected event occurred (e.g., A summary display was requested and the correct screen displayed, but response seemed unusually long. A repetition produced the same prolonged response). Record circumstances surrounding the inability to begin execution of a test procedure or failure to complete a test procedure (e.g., a power failure or system software problem).
+2688	Heading5	5.7.2.3.5. Incident report identifiers
+2689	Normal	Record the identifier of each test incident report, whenever one is generated.
+2690	Heading2	5.8. Test incident report
+2691	Heading3	5.8.1. Purpose
+2692	Normal	To document any event that occurs during the testing process that requires investigation.
+2693	Heading3	5.8.2. Outline
+2694	Normal	A test incident report shall have the following structure:
+2695	Normal	Test incident report identifier
+2696	Normal	Summary
+2697	Normal	Incident description
+2698	Normal	Impact
+2699	Normal	
+2700	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included at the end. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test incident report or available to users of the incident report.
+2701	Normal	Details on the content of each section are contained in the following sub clauses.
+2702	Heading4	5.8.2.1. Test incident report identifier
+2703	Normal	Specify the unique identifier assigned to this test incident report.
+2704	Heading4	5.8.2.2. Summary
+2705	Normal	Summarize the incident. Identify the test items involved indicating their version/revision level. References to
+2706	Normal	the appropriate test procedure specification, test case specification, and test log should be supplied.
+2707	Heading4	5.8.2.3. Incident description
+2708	Normal	Provide a description of the incident. This description should include the following items:
+2709	Normal	Inputs
+2710	Normal	Expected results
+2711	Normal	Actual results
+2712	Normal	Anomalies
+2713	Normal	Date and time;
+2714	Normal	Procedure step;
+2715	Normal	Environment;
+2716	Normal	Attempts to repeat;
+2717	Normal	Testers;
+2718	Normal	Observers.
+2719	Normal	
+2720	Normal	Related activities and observations that may help to isolate and correct the cause of the incident should be included (e.g., describe any test case executions that might have a bearing on this particular incident and any variations from the published test procedure).
+2721	Normal	
+2722	Heading4	5.8.2.4.Impact
+2723	Normal	If known, indicate what impact this incident will have on test plans, test design specifications, test procedure specifications, or test case specifications.
+2724	Heading2	5.9. Test summary report
+2725	Heading3	5.9.1. Purpose
+2726	Normal	To summarize the results of the designated testing activities and to provide evaluations based on these results.
+2727	Normal	
+2728	Heading3	5.9.2. Outline
+2729	Normal	A test summary report shall have the following structure:
+2730	Normal	Test summary report identifier
+2731	Normal	Summary
+2732	Normal	Variances
+2733	Normal	Comprehensive assessment
+2734	Normal	Summary of results
+2735	Normal	Evaluation
+2736	Normal	Summary of activities
+2737	Normal	Approvals
+2738	Normal	
+2739	Normal	The sections shall be ordered in the specified sequence. Additional sections may be included just prior to Approvals. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content. The referenced material must be attached to the test summary report or available to users of the summary report.
+2740	Normal	Details on the content of each section are contained in the following sub clauses.
+2741	Header	
+2742	Heading4	5.9.2.1. Test summary report identifier
+2743	Normal	Specify the unique identifier assigned to this test summary report.
+2744	Heading4	5.9.2.2. Summary
+2745	Normal	Summarize the evaluation of the test items. Identify the items tested, indicating their version/revision level. Indicate the environment in which the testing activities took place.
+2746	Normal	For each test item, supply references to the following documents if they exist: test plan, test design specifications, test procedure specifications, test item transmittal reports, test logs, and test incident reports.
+2747	Normal	
+2748	Heading4	5.9.2.3. Variances
+2749	Normal	Report any variances of the test items from their design specifications. Indicate any variances from the test plan, test designs, or test procedures. Specify the reason for each variance.
+2750	Normal	
+2751	Heading4	5.9.2.4. Comprehensiveness assessment
+2752	Normal	Evaluate the comprehensiveness of the testing process against the comprehensiveness criteria specified in the test plan if the plan exists. Identify features or feature combinations that were not sufficiently tested and explain the reasons.
+2753	Normal	
+2754	Heading4	5.9.2.5. Summary of results
+2755	Normal	Summarize the results of testing. Identify all resolved incidents and summarize their resolutions. Identify all unresolved incidents.
+2756	Normal	
+2757	Heading4	5.9.2.6. Evaluation
+2758	Normal	Provide an overall evaluation of each test item including its limitations. This evaluation shall be based upon the test results and the item level pass/fail criteria. An estimate of failure risk may be included.
+2759	Normal	
+2760	Heading4	5.9.2.7. Summary of activities
+2761	Normal	Summarize the major testing activities and events. Summarize resource consumption data, e.g., total staffing level, total machine time, and total elapsed time used for each of the major testing activities.
+2762	Normal	
+2763	Heading4	5.9.2.8. Approvals
+2764	Normal	Specify the names and titles of all persons who must approve this report. Provide space for the signatures and dates.

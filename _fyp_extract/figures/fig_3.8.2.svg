@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="280" viewBox="0 0 1100 280">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="40" y="50" width="140" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="110" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">ASSIGNED</text>
+<rect x="215" y="50" width="140" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="285" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">EN ROUTE</text>
+<text x="285" y="86" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">PICKUP</text>
+<rect x="390" y="50" width="140" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="460" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">ARRIVED</text>
+<text x="460" y="86" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">PICKUP</text>
+<rect x="565" y="50" width="140" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="635" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">IN</text>
+<text x="635" y="86" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">TRANSIT</text>
+<rect x="740" y="50" width="140" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="810" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">DELIVERED</text>
+<rect x="915" y="50" width="140" height="52" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="985" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">COMPLETED</text>
+<circle cx="18" cy="76" r="7" fill="#000"/>
+<line x1="25" y1="76" x2="40" y2="76" stroke="#000" stroke-width="1.4"/>
+    <polygon points="40,76 32.695288477501535,79.26208362447656 32.695288477501535,72.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="180" y1="68" x2="215" y2="68" stroke="#000" stroke-width="1.4"/>
+    <polygon points="215,68 207.69528847750152,71.26208362447656 207.69528847750152,64.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="355" y1="68" x2="390" y2="68" stroke="#000" stroke-width="1.4"/>
+    <polygon points="390,68 382.69528847750155,71.26208362447656 382.69528847750155,64.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="530" y1="68" x2="565" y2="68" stroke="#000" stroke-width="1.4"/>
+    <polygon points="565,68 557.6952884775015,71.26208362447656 557.6952884775015,64.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="705" y1="68" x2="740" y2="68" stroke="#000" stroke-width="1.4"/>
+    <polygon points="740,68 732.6952884775015,71.26208362447656 732.6952884775015,64.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="880" y1="68" x2="915" y2="68" stroke="#000" stroke-width="1.4"/>
+    <polygon points="915,68 907.6952884775015,71.26208362447656 907.6952884775015,64.73791637552344" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="1055" y1="68" x2="1073" y2="68" stroke="#000" stroke-width="1.4"/>
+    <polygon points="1073,68 1066.608377417814,70.854323171417 1066.608377417814,65.145676828583" fill="#000" stroke="#000" stroke-width="1"/>
+<circle cx="1083" cy="68" r="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<circle cx="1083" cy="68" r="4" fill="#000"/>
+<rect x="430" y="180" width="140" height="44" rx="16" ry="16" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="500" y="207" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#000000">CANCELLED</text>
+<text x="500" y="250" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="middle" fill="#000000">Legal from every non-terminal trip status</text>
+<line x1="110" y1="102" x2="450" y2="180" stroke="#000" stroke-width="1.4"/>
+    <polygon points="450,180 442.1508296609034,181.54613226725473 443.6096538295806,175.18715512173867" fill="#000" stroke="#000" stroke-width="1"/>
+<line x1="800" y1="102" x2="540" y2="180" stroke="#000" stroke-width="1.4"/>
+    <polygon points="540,180 546.059291870173,174.7764971492248 547.9339975342408,181.02551602945107" fill="#000" stroke="#000" stroke-width="1"/>
+</svg>

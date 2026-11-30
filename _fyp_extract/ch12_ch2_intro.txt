@@ -1,0 +1,196 @@
+0905	Heading1	Chapter 2: SOFTWARE REQUIREMENT SPECIFICATION (For Object Oriented Approach)
+0906	Normal	[IMG] 
+0907	Normal	
+0908	Normal	
+0909	Normal	
+0910	Normal	
+0911	Normal	
+0912	Normal	
+0913	Normal	
+0914	Normal	
+0915	Normal	
+0916	Normal	
+0917	Normal	
+0918	Normal	
+0919	Normal	
+0920	Normal	
+0921	Normal	
+0922	Normal	
+0923	Normal	
+0924	Normal	
+0925	Normal	
+0926	Normal	
+0927	Normal	
+0928	Heading2	2.1 Introduction
+0929	Normal	A Software Requirements Specification (SRS) document for an object-oriented project like Captain Truck would cover the functional, non-functional, and interface requirements. This section provides a structured outline and details for the SRS, tailored for the Captain Truck object-oriented approach:
+0930	Normal	• Requirements elicitation.• Requirements analysis and negotiation.• Requirements specification.• System modeling.• Requirements validation.• Requirements management.
+0931	Normal	[IMG] 
+0932	Normal	Figure 2.1.1: System Specifications
+0933	Heading3	2.1.1 Systems Specifications
+0934	Normal	The following are the clauses that must be included while describing the system specifications.
+0935	Normal	Introduction
+0936	Normal	Captain Truck is a real-time logistics and dispatch platform that connects customers with verified truck drivers and supports administrative dispatch operations. The system allows customers to create dispatch requests, compare route alternatives using OpenStreetMap (OSM), review AI-assisted fare estimates, and propose fares within an administrator-configured range. Administrators review requests, confirm driver willingness, and assign drivers to trips. Drivers receive assigned trip details, update trip status, share GPS locations, and communicate through in-app chat. By combining route comparison, administrative control, real-time tracking, and transparent financial records, Captain Truck reduces manual coordination and improves dispatch transparency for all users.
+0937	Normal	Area Knowledge
+0938	Normal	Technology plays a crucial role in the logistics and transport sector. Current road freight operations in Pakistan often rely on informal brokers, phone calls, and messaging apps. These existing methods lack transparent pricing, formal assignment protocols, and reliable live tracking. There is a clear need for a single platform where customers can request trucks, compare routes, and propose fares, while administrators oversee assignments and drivers navigate with offline-capable maps. Captain Truck addresses this gap by offering an all-in-one solution that integrates OSM routing, on-device AI fare estimation, real-time GPS tracking, and dual payment reconciliation, thereby enhancing speed, clarity, and efficiency.
+0939	Normal	Organization Overview
+0940	Normal	Under the guidance of Mr. Touqeer Ul Ameen, students from the University of Gujrat’s Software Engineering Department are developing Captain Truck. The project follows an Incremental development model, focusing on solving real business problems using professional development practices, robust backend logic, and effective mobile and web interfaces.
+0941	Normal	Current Market Status
+0942	Normal	Existing systems for freight and logistics mainly provide basic communication or load-boarding services. They often lack human administrative mediation, automated fare estimation, and integrated offline map support for drivers. Moreover, they rarely handle dual payment methods (cash and online) with a clear, auditable commission ledger. Captain Truck introduces unique features such as on-device AI estimates, customer fare proposals within a controlled band, admin-mediated driver willingness checks, and a comprehensive commission ledger, making it a modern and efficient solution for full-truckload dispatch.
+0943	Normal	
+0944	Normal	Business Regions Overview
+0945	Normal	The main focus areas of Captain Truck are divided into three key regions:
+0946	ListParagraph	Customer Booking and Pricing: Enables customers to create dispatches, select routes, estimate costs, propose fares, make payments, and track trips.
+0947	ListParagraph	
+0948	ListParagraph	Driver Trip Fulfilment: Allows drivers to confirm willingness, navigate using offline maps, publish live GPS, update trip statuses, and confirm cash collection.
+0949	ListParagraph	
+0950	ListParagraph	
+0951	ListParagraph	Administrative Management: Supports administrators in managing users, approving truck types and rates, assigning drivers, monitoring live trips, and reconciling the commission ledger.
+0952	Normal	Existing System
+0953	Normal	Current practices in the logistics sector are dominated by a few established digital platforms, alongside traditional informal brokers. While platforms such as TruckLoad, LoadIn, and TruckSuvidha provide basic freight booking, they exhibit significant gaps when compared to the comprehensive feature set of Captain Truck.
+0954	Normal	TruckLoad supports competitive bidding, GPS tracking, and digital payments via Stripe, but it lacks AI cost prediction. LoadIn features automated truck matching and digital payment gateways but misses competitive bidding, cash-on-pickup reconciliation, and in-app chat. TruckSuvidha relies heavily on call centers for communication and offline cash collection, lacking modern features like smart pre-set chat and AI estimation.
+0955	Normal	Captain Truck distinguishes itself by offering a unique combination of features missing from these competitors: on-device AI cost prediction, OSM/OSRM route optimization, and an admin-mediated assignment process. Furthermore, it provides cash-on-pickup support alongside digital payments, and introduces a Smart Pre-set Chat system to facilitate rapid communication. The table below summarizes the feature-based comparison between Captain Truck and these existing systems.
+0956	Normal	
+0957	Normal	
+0958	Normal	
+0959	Normal	
+0960	Normal	
+0961	Normal	
+0962	Normal	
+0963	Normal	Organizational Chart
+0964	Normal	[IMG] 
+0965	Normal	Figure 2.1.2: Organization Chart
+0966	Normal	Scope of the System
+0967	Normal	The scope of Captain Truck covers the development of an advanced dispatch system that includes customer-facing, driver-focused, and administrative functionalities. The system focuses on key areas such as dispatch creation, route selection, AI fare estimation, driver assignment, live tracking, and commission reconciliation. The Administrator has a single panel to manage users, rates, assignments, and ledger adjustments.
+0968	Normal	The Captain Truck system is structured into development phases to gradually expand its capabilities, ensuring it meets logistical needs and provides a smooth experience.
+0969	Normal	Phase I:Phase I (Increment 1 & 2) will focus on building the core functionalities required for the dispatch lifecycle. This stage will include:• Authentication & User Management: JWT role-based auth, customer registration, and admin-created driver accounts.• Dispatch & Routing: Creating dispatch requests, integrating OSM routes, and locking base rates.• Pricing & Approval: On-device AI estimation, fare proposal within a band, and admin approve/reject workflows.• Assignment & Trip Lifecycle: Driver willingness checks, driver assignment, trip status updates, and live Socket.IO GPS tracking.• Payments & Ledger: Basic in-app chat, Cash-on-Pickup, Stripe Test Mode payments, and commission ledger generation.
+0970	Normal	Phase II:Phase II (Increment 3) will focus on improving system automation, mobile depth, and financial reconciliation. This phase will include:• Offline Capabilities: Offline map tile download/cache for drivers and queued timestamped GPS updates.• Advanced Chat & Media: Cloudinary signed media uploads, ML Kit Smart Reply, and 90-day chat TTL.• Ledger Dual Directions: Full reconciliation for cash remittances versus online operator payables, including discrepancy adjustments.• System Hardening: Security auditing, idempotency checks, and comprehensive usability testing.
+0971	Heading3	2.1.2. Summary of Requirements: (Initial Requirements)
+0972	Heading4	2.1.2.1. Customer Department Requirements
+0973	Normal	User Management & Registration
+0974	Normal	Only registered customers can access the platform to create dispatches. Customers must be able to register by providing full name, email, password, and optional phone details. Upon successful registration, the system automatically assigns the CUSTOMER role. Registered users should be able to securely log in, manage their sessions, and update their profile information.
+0975	Normal	Customers must be able to securely log out, which revokes their active refresh tokens. The system must enforce temporary lockout or rate limiting after repeated failed login attempts to ensure account security.
+0976	Normal	Dispatch Management
+0977	Normal	Registered customers can create detailed dispatch requests by entering the truck count, truck type, pickup and drop-off addresses, optional map pins, desired pickup date, and notes. The system must validate these inputs, ensuring past pickup times and identical pickup/drop locations are rejected. Customers must be able to view a list of their own requests and cancel them, provided they are in a defined pre-trip state.
+0978	Normal	Customers should receive live status updates and push notifications regarding their dispatch, including when an administrator approves or rejects the request (with a mandatory reason visible to the customer) or when a driver is assigned.
+0979	Normal	Route Selection & Fare Proposal
+0980	Normal	Customers must be able to generate and view up to three route alternatives using OpenStreetMap (OSM) and OSRM services, displaying distance and estimated duration. The customer can select their preferred route from the available options.
+0981	Normal	The system must provide an on-device AI-assisted fare estimate. Customers must be able to propose a fare within an administrator-configured adjustment band around the estimate. The submitted proposal remains pending until the administrator reviews and accepts it.
+0982	Normal	Payment & Tracking
+0983	Normal	Customers must be able to track their assigned trips in real-time using the live GPS feed. They should also be able to communicate with the assigned driver via an in-app chat system (supporting text, images, and voice notes).
+0984	Normal	Once the trip is completed, customers must have the option to pay via Cash-on-Pickup (with platform tracking) or online via Stripe Test Mode.
+0985	Heading4	2.1.2.2. Driver Department Requirements
+0986	Normal	Trip Acceptance & Execution
+0987	Normal	Drivers are created by administrators and cannot self-register. Drivers must be able to securely log in and view trip willingness inquiries sent by the admin. They must be able to respond to these inquiries to indicate their willingness to accept a dispatch.
+0988	Normal	Once assigned, drivers must be able to view detailed trip information, including pickup/drop locations, route geometry, and customer contact details. The system must allow drivers to download supported map tiles for offline use and cache route details before departure.
+0989	Normal	GPS & Status Updates
+0990	Normal	During the trip, drivers must be able to update the trip status through defined stages (Assigned, En Route to Pick up, Arrived at Pickup, In Transit, Arrived at Destination, Completed). The system will record timestamps for each transition.
+0991	Normal	The system must automatically capture and transmit the driver's live GPS location via Socket.IO. If connectivity is lost, the app must continue caching GPS data locally and queue timestamped updates to be sent once the connection is restored.
+0992	Normal	Chat & Cash Collection
+0993	Normal	Drivers must be able to communicate with the customer and the administrator via the in-app chat system.
+0994	Normal	For trips paid via Cash-on-Pickup, drivers must be able to confirm the collection of the agreed fare within the app. The driver is responsible for remitting the platform's commission to the administrator, which is tracked via the commission ledger.
+0995	Normal	
+0996	Heading4	2.1.2.3. Administration Department Requirements
+0997	Normal	User Verification & System Management
+0998	Normal	Administrators must be able to create and manage driver accounts. The system should provide comprehensive user management capabilities, allowing the admin to search, filter, enable, or disable accounts. The system must prevent the disabling of the last active admin or a driver with active trips.
+0999	Normal	Administrators must be able to manage the platform's catalog by creating and updating truck categories. They must also manage base-rate changes, ensuring that rate versions are recorded with effective dates so that historical dispatch records remain intact.
+1000	Normal	Dispatch Approval & Assignment
+1001	Normal	Administrators must review dispatch requests, including route details, AI estimates, and the customer's proposed fare. The admin must be able to approve the request or reject it with a mandatory reason.
+1002	Normal	For approved requests, the administrator must confirm driver willingness before formally assigning a driver and truck to the dispatch. The system does not use automatic matching; assignment is strictly admin-mediated. Once assigned, the approved fare is locked.
+1003	Normal	Rate Management & Commission Ledger
+1004	Normal	Administrators must have access to a comprehensive dashboard to monitor active trips using a live operations map. They must also have oversight of all payment records.
+1005	Normal	The system must calculate platform commission per trip. Administrators must be able to reconcile the commission ledger, managing both cash remittances from drivers and operator payables from online Stripe payments. The admin must be able to record discrepancy adjustments with a mandatory reason and audit trail.
+1006	Normal	
+1007	Heading3	2.1.3 Identifying External Entities
+1008	Normal	To identify external entities related to the Captain Truck project, we will follow the two-phase process:
+1009	Normal	Over Specify Entities from Abstract:The project abstract provided allows for the identification of the following possible external entities:
+1010	Normal	• Customer (Shipper): Users from different organizations or individuals who create dispatch requests, select routes, propose fares, and track their shipments.• Driver: Verified operators who receive assignments, navigate using offline maps, publish GPS data, and update trip statuses.• System Administrator: The person responsible for managing users, configuring truck types and rates, approving dispatch requests, and reconciling the commission ledger.• OSM Services (Nominatim / Photon / OSRM): External mapping services that provide geocoding, route alternatives, and map tiles.• Stripe (Test Mode): The external payment gateway handling secure online transactions and webhook verifications.• Cloudinary: The external cloud service used for secure media uploads (images and voice notes) in the chat system.• Firebase Cloud Messaging (FCM): The external service responsible for delivering push notifications to mobile devices.• Database Server (Neon PostgreSQL): The external cloud database where all user data, dispatch records, and financial ledgers are securely stored.• Redis: The in-memory external data store used for real-time GPS caching and locking mechanisms.• Maintenance and Support Team: The technical staff responsible for system updates, debugging, and ensuring reliable operation of the Oracle Always Free VM.
+1011	Normal	Perform-Refinement:After over-specifying the entities, we refine them based on their direct involvement in Captain Truck’s business logic. This refinement narrows the list to entities that directly interact with the system’s core functionalities:
+1012	Normal	• Customer (Shipper): Continues to be a major entity since they are responsible for creating dispatches, proposing fares, and making payments.• Driver: Remains a key entity as they interact with the dispatch lifecycle, share GPS data, and update delivery statuses.• System Administrator: Essential for overseeing operations, resolving discrepancies, and maintaining the platform's financial integrity through the commission ledger.• OSM Services: Kept as an active external entity because the system relies on it for routing and geocoding.• Stripe (Test Mode): Retained as a critical external service managing secure online payment verification.• Cloudinary: Essential for handling and storing chat media securely without overloading the main server.• Firebase Cloud Messaging (FCM): Kept to ensure real-time alerts and notifications reach the users' devices.• Database Management System (Neon PostgreSQL): Considered an internal component of the system architecture rather than a separate external entity.• Redis: Regarded as an internal caching and coordination component.• Maintenance and Support Team: Important but regarded as an internal operational unit responsible for updates and troubleshooting.
+1013	Heading3	2.1.4 Context Level Data Flow Diagram
+1014	Normal	[IMG] 
+1015	Normal	Figure 2.1.3: Context Level Data Flow Diagram
+1016	Heading3	2.1.5 Capture "shall" Statements
+1017	Normal	Category
+1018	Normal	Para #
+1019	Normal	Detailed Requirement Description
+1020	Normal	User Management
+1021	Normal	1.0
+1022	Normal	The system shall allow customers to self-register with email, phone, full name, and password, storing a hashed password and assigning the role CUSTOMER server-side.
+1023	Normal	
+1024	Normal	1.1
+1025	Normal	The system shall allow only an administrator to create driver accounts; public self-registration as a driver or admin shall be impossible.
+1026	Normal	
+1027	Normal	1.2
+1028	Normal	The system shall authenticate all users with email/password and issue a short-lived JWT access token plus a rotatable refresh token.
+1029	Normal	
+1030	Normal	1.3
+1031	Normal	The system shall allow authenticated users to refresh sessions and logout by revoking refresh tokens.
+1032	Normal	
+1033	Normal	1.4
+1034	Normal	The system shall apply temporary lockout or rate limiting after repeated failed logins and shall prevent login for disabled accounts.
+1035	Normal	Catalog and Rates
+1036	Normal	2.0
+1037	Normal	The system shall allow an administrator to create, update, and deactivate truck categories.
+1038	Normal	
+1039	Normal	2.1
+1040	Normal	The system shall version base-rate changes with an effective date and copy the applicable rate version into a dispatch request at create time (lockedBaseRateCents).
+1041	Normal	Dispatch Management
+1042	Normal	3.0
+1043	Normal	The system shall allow a customer to enter truck count, truck type, pickup/drop addresses, optional map pins, pickup date, and notes when creating a request.
+1044	Normal	
+1045	Normal	3.1
+1046	Normal	The system shall enforce a controlled lifecycle, permitting cancellation only in defined pre-trip states.
+1047	Normal	
+1048	Normal	3.2
+1049	Normal	The system shall create a trip record only after the dispatch request has been approved by an admin and assigned to a driver.
+1050	Normal	Routing (OSM)
+1051	Normal	4.0
+1052	Normal	The system shall use geocoding/autocomplete services such as Nominatim and Photon, and request route alternatives from OSRM.
+1053	Normal	
+1054	Normal	4.1
+1055	Normal	The system shall display up to three alternatives with distance, duration, and route geometry, allowing the customer to select their preferred route.
+1056	Normal	
+1057	Normal	4.2
+1058	Normal	The system shall display a clear retry/fallback message without crashing the API process if OSRM fails or returns only one route.
+1059	Normal	Pricing & AI
+1060	Normal	5.0
+1061	Normal	The system shall provide an estimated trip cost via a TensorFlow Lite-compatible on-device model, labelled as advisory.
+1062	Normal	
+1063	Normal	5.1
+1064	Normal	The system shall allow the customer to propose an amount within an administrator-configured adjustment band around the estimate and validate the range on the backend.
+1065	Normal	
+1066	Normal	5.2
+1067	Normal	The system shall not treat the submitted proposal as approved until the administrator accepts it.
+1068	Normal	Assignment
+1069	Normal	6.0
+1070	Normal	The system shall allow administrators to review route details, AI estimates, and customer proposed fares, and approve or reject with a mandatory reason.
+1071	Normal	
+1072	Normal	6.1
+1073	Normal	The system shall allow the admin to ask a candidate driver about their willingness and only assign the driver after a positive response.
+1074	Normal	
+1075	Normal	6.2
+1076	Normal	The system shall not perform automatic driver matching and shall lock the approved fare once assigned.
+1077	Normal	Trip Management
+1078	Normal	7.0
+1079	Normal	The system shall support defined statuses (Assigned, En Route, Arrived Pickup, In Transit, Arrived Destination, Completed) and validate allowed transitions.
+1080	Normal	
+1081	Normal	7.1
+1082	Normal	The system shall treat payment settlement and trip completion as related but separate states, requiring an explicit admin rule for exceptional completion.
+1083	Normal	GPS & Offline
+1084	Normal	8.0
+1085	Normal	The system shall accept driver GPS updates through Socket.IO and broadcast them to authorized customer and admin views in real-time.
+1086	Normal	
+1087	Normal	8.1
+1088	Normal	The driver app shall download supported map tiles for the route area before departure and cache route geometry using a licensed tile provider.
+1089	Normal	
+1090	Normal	8.2
+1091	Normal	The system shall authenticate Socket.IO with JWT, authorize room joins, and stop GPS writes when the trip is sealed.
+1092	Normal	Chat & Media
+1093	Normal	9.0
+1094	Normal	The system shall support trip-related customer-driver conversations with text via Socket.IO.
+1095	Normal	
+1096	Normal	9.1
+1097	Normal	The system shall provide optional ML Kit Smart Reply suggestions on mobile and apply a documented 90-day message-retention policy.
+1098	Normal	
+1099	Normal	9.2
+1100	Normal	The system shall allow clients to request short-lived signed upload configurations from the backend to upload supported media directly to Cloudinary.

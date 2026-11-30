@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "docx": "^9.16.2",
+    "mupdf": "^1.28.6",
+    "pdfjs-dist": "^4.8.69"
+  }
+}
