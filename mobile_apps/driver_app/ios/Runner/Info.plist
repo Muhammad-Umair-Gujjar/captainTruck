@@ -35,6 +35,11 @@
 	<string>Captain Truck Driver needs your location to share live GPS with customers during active trips.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Captain Truck Driver uses location while a trip is active so customers can track pickup and delivery.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+		<string>location</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

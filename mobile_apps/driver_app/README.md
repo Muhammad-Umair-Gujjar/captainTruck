@@ -38,7 +38,21 @@ Physical device: use your PC LAN IP instead of `10.0.2.2`.
 **D5:** live GPS share (Socket.IO `location:update`, REST fallback, ≥3s)  
 **D6:** on-trip map (pickup / drop / self markers)  
 **D7:** chat text (driver↔customer + driver↔ops)  
-**D8:** cash collect + commission ledger
+**D8:** cash collect + commission ledger  
+**D9:** FCM token register/unregister + Android/iOS polish
+
+## FCM (D9)
+
+Push uses **FCM only** (`firebase_messaging`) → Nest `POST/DELETE /notifications/tokens`.
+
+1. Create a Firebase project and add Android (`com.example.driver_app`) + iOS (`com.example.driverApp`) apps.
+2. Replace placeholders:
+   - `android/app/google-services.json`
+   - `ios/Runner/GoogleService-Info.plist`
+   - `lib/firebase_options.dart` (or run `flutterfire configure`)
+3. Put the same service-account JSON on the Nest host (`FCM_*` env) so the API can send.
+
+App still boots if Firebase init fails — push sync becomes a no-op until real config is present.
 
 ```bash
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
@@ -55,4 +69,5 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
 9. On an active trip, **Start GPS sharing** → grant location → coords update  
 10. **Open on-trip map** → pickup/drop/self markers; map follows GPS  
 11. **Chat with customer** / **Chat with ops** → send text + presets; home **Chats** inbox  
-12. Trip detail **Confirm cash collected** (cash pending) → home **My commissions** ledger
+12. Trip detail **Confirm cash collected** (cash pending) → home **My commissions** ledger  
+13. Home **Push notifications** card; with real Firebase, status becomes **Token registered**; sign-out unregisters

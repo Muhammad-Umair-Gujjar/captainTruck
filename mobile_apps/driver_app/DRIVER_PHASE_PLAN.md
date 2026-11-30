@@ -60,8 +60,8 @@
 | D6 | Complete (on-trip map) |
 | D7 | Complete (chat text) |
 | D8 | Complete (cash + commissions) |
-| D9 | Not started |
+| D9 | Complete (FCM + Android/iOS polish) |
 
 ## Next action
 
-Approve to start **D9** (FCM + Android/iOS polish).
+Driver phases **D0–D9** complete.

@@ -357,14 +357,6 @@ class TripDetailPage extends StatelessWidget {
                         child: const Text('Chat with ops'),
                       ),
                       const SizedBox(height: 12),
-                      Text(
-                        'FCM polish starts in D9.',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: AppTheme.inkMuted),
-                      ),
                     ],
                   ),
                 );
