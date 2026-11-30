@@ -60,13 +60,47 @@ class AuthRepository {
 
   Future<AuthSession?> restoreSession() async {
     final refresh = await tokenStorage.readRefreshToken();
-    if (refresh == null || refresh.isEmpty) return null;
-    try {
-      return await refreshSession(refresh);
-    } catch (_) {
-      await tokenStorage.clear();
+    final access = await tokenStorage.readAccessToken();
+    if ((refresh == null || refresh.isEmpty) &&
+        (access == null || access.isEmpty)) {
       return null;
     }
+
+    if (refresh != null && refresh.isNotEmpty) {
+      try {
+        return await refreshSession(refresh);
+      } on ApiException catch (e) {
+        if (_isInvalidAuth(e)) {
+          await tokenStorage.clear();
+          return null;
+        }
+        // Network / transient — keep tokens and try access token below.
+      } catch (_) {
+        // Keep tokens; try access token below.
+      }
+    }
+
+    if (access != null && access.isNotEmpty) {
+      try {
+        final user = await me();
+        return AuthSession(
+          user: user,
+          accessToken: access,
+          refreshToken: refresh ?? '',
+        );
+      } on ApiException catch (e) {
+        if (_isInvalidAuth(e)) {
+          await tokenStorage.clear();
+          return null;
+        }
+        // Offline / API down: keep tokens so next launch can restore.
+        return null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    return null;
   }
 
   Future<AuthSession> refreshSession([String? rawRefresh]) async {
@@ -95,8 +129,13 @@ class AuthRepository {
     try {
       await refreshSession();
       return true;
+    } on ApiException catch (e) {
+      if (_isInvalidAuth(e)) {
+        await tokenStorage.clear();
+      }
+      // Network errors keep tokens so the session survives until logout.
+      return false;
     } catch (_) {
-      await tokenStorage.clear();
       return false;
     }
   }
@@ -143,5 +182,30 @@ class AuthRepository {
         message: 'This app is for customers only (got ${user.role})',
       );
     }
+  }
+
+  /// Clear storage only for real auth rejection — not for NETWORK / connection refused.
+  bool _isInvalidAuth(ApiException e) {
+    if (e.statusCode == 401 || e.statusCode == 403) return true;
+    final code = e.code.toUpperCase();
+    // Nest AuthErrorCode values + common aliases
+    const codes = {
+      'NO_REFRESH',
+      'AUTH_006', // INVALID_REFRESH
+      'AUTH_007', // REFRESH_REUSE
+      'AUTH_008', // TOKEN_EXPIRED
+      'AUTH_009', // TOKEN_INVALID
+      'AUTH_010', // FORBIDDEN_ROLE
+      'INVALID_TOKEN',
+      'TOKEN_INVALID',
+      'INVALID_REFRESH',
+      'REFRESH_INVALID',
+      'REFRESH_REUSE',
+      'UNAUTHORIZED',
+      'FORBIDDEN',
+      'ROLE_FORBIDDEN',
+      'AUTH_INVALID',
+    };
+    return codes.contains(code);
   }
 }

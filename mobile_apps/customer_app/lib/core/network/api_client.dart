@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../auth/token_storage.dart';
 import '../config/app_config.dart';
@@ -30,6 +31,9 @@ class ApiClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
+          debugPrint(
+            '[API] → ${options.method} ${options.uri}',
+          );
           final token = await tokenStorage?.readAccessToken();
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
@@ -37,6 +41,12 @@ class ApiClient {
           handler.next(options);
         },
         onError: (error, handler) async {
+          debugPrint(
+            '[API] ✗ ${error.requestOptions.method} '
+            '${error.requestOptions.uri} '
+            'type=${error.type} status=${error.response?.statusCode} '
+            'msg=${error.message}',
+          );
           final status = error.response?.statusCode;
           final alreadyRetried =
               error.requestOptions.extra['authRetried'] == true;
@@ -63,6 +73,12 @@ class ApiClient {
             }
           }
           handler.next(error);
+        },
+        onResponse: (response, handler) {
+          debugPrint(
+            '[API] ← ${response.statusCode} ${response.requestOptions.uri}',
+          );
+          handler.next(response);
         },
       ),
     );

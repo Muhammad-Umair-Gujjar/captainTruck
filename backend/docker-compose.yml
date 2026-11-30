@@ -1,0 +1,29 @@
+# Local offline Postgres for FYP testing.
+# Neon stays the submit/deploy database — switch via .env (see README).
+#
+#   docker compose up -d
+#   docker compose down        # stop (keeps data)
+#   docker compose down -v     # stop + wipe local DB volume
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: captain-truck-pg
+    restart: unless-stopped
+    ports:
+      # Host 5433 avoids clashing with a native Windows Postgres on 5432
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: captain_truck
+    volumes:
+      - captain_truck_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d captain_truck"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  captain_truck_pg_data:

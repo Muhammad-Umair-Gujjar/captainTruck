@@ -64,6 +64,7 @@ function seqDiagram({ participants, messages, numbered = false, footer = false, 
   const gaps = Array(Math.max(n - 1, 0)).fill(minGap);
   const lab = (m) => (numbered ? `${m.n} ` : "") + m.label;
   messages.forEach((m) => {
+    if (m.frag) return;
     const a = idx[m.from];
     const b = idx[m.to];
     const need = measure(lab(m), font, numbered) + 44;
@@ -89,7 +90,26 @@ function seqDiagram({ participants, messages, numbered = false, footer = false, 
   const headerBottom = top + 90;
   // layout rows
   let y = headerBottom + 34;
+  const frames = [];
+  const openFrames = [];
   const ys = messages.map((m, i) => {
+    if (m.frag === "start") {
+      const f = { kind: m.kind, guard: m.guard, y0: y - 22, divs: [], depth: openFrames.length };
+      openFrames.push(f);
+      frames.push(f);
+      y += 30;
+      return null;
+    }
+    if (m.frag === "else") {
+      openFrames[openFrames.length - 1].divs.push({ y: y - 20, guard: m.guard });
+      y += 24;
+      return null;
+    }
+    if (m.frag === "end") {
+      openFrames.pop().y1 = y - 16;
+      y += 10;
+      return null;
+    }
     if (i > 0 && m.sep) y += sepH;
     const cur = y;
     y += m.from === m.to ? rowH + 14 : rowH;
@@ -101,26 +121,42 @@ function seqDiagram({ participants, messages, numbered = false, footer = false, 
   const bars = [];
   const arrows = [];
   const labels = [];
-  const stacks = participants.map(() => []);
   const actorSpan = participants.map(() => null);
+  const openBar = participants.map(() => null);
+  const barList = [];
+  let group = 0;
+  let j = -1;
 
   messages.forEach((m, i) => {
+    if (m.frag) return;
+    j += 1;
+    if (m.sep) group += 1;
     const a = idx[m.from];
     const b = idx[m.to];
     const yy = ys[i];
-    [a, b].forEach((k) => {
+    const self = a === b;
+    [...new Set([a, b])].forEach((k) => {
       if (participants[k].kind === "actor") {
         if (!actorSpan[k]) actorSpan[k] = [yy - 8, yy + 8];
         actorSpan[k][1] = yy + 8;
+        return;
+      }
+      const end = yy + (self ? 24 : 6);
+      const o = openBar[k];
+      if (o && o.last === j - 1 && o.group === group) {
+        o.y1 = Math.max(o.y1, end);
+        o.last = j;
+      } else {
+        if (o) barList.push(o);
+        openBar[k] = { k, y0: yy - 8, y1: end, last: j, group };
       }
     });
     const text = lab(m);
-    if (a === b) {
+    if (self) {
       const x = xs[a] + 6;
       arrows.push(PL([[x, yy], [x + 36, yy], [x + 36, yy + 16], [x, yy + 16]], { w: 1 }));
       arrows.push(head(x, yy + 16, -1, 0, 8));
-      labels.push(T(x + 44, yy + 5, text, { size: font, bold: numbered && false }));
-      bars.push(R(xs[a] - 6, yy - 6, 12, 28, { stroke: "#181818", sw: 1 }));
+      labels.push(T(x + 44, yy + 5, text, { size: font }));
       return;
     }
     const dir = xs[b] > xs[a] ? 1 : -1;
@@ -131,14 +167,22 @@ function seqDiagram({ participants, messages, numbered = false, footer = false, 
     arrows.push(head(tx, yy, dir, 0, 8));
     const lx = Math.min(sx, tx) + 12;
     labels.push(T(lx, yy - 6, text, { size: font }));
-    if (participants[b].kind !== "actor" && !ret) stacks[b].push(yy - 6);
-    if (participants[a].kind !== "actor" && ret) {
-      const st = stacks[a].pop();
-      bars.push(R(xs[a] - 6, st === undefined ? yy - 20 : st, 12, st === undefined ? 26 : yy + 6 - st, { stroke: "#181818", sw: 1 }));
-    }
   });
-  stacks.forEach((st, k) => {
-    st.forEach((y1) => bars.push(R(xs[k] - 6, y1, 12, yEnd - 20 - y1, { stroke: "#181818", sw: 1 })));
+  openBar.forEach((o) => o && barList.push(o));
+  barList.forEach((o) => bars.push(R(xs[o.k] - 6, o.y0, 12, o.y1 - o.y0, { stroke: "#181818", sw: 1 })));
+  const frameSvg = [];
+  frames.forEach((f) => {
+    const x0 = 6 + f.depth * 8;
+    const x1 = width - 6 - f.depth * 8;
+    frameSvg.push(R(x0, f.y0, x1 - x0, f.y1 - f.y0, { fill: "none", stroke: "#444", sw: 1.1 }));
+    const tw = measure(f.kind, font - 1, true) + 16;
+    frameSvg.push(`<polygon points="${x0},${f.y0} ${x0 + tw},${f.y0} ${x0 + tw},${f.y0 + 12} ${x0 + tw - 6},${f.y0 + 19} ${x0},${f.y0 + 19}" fill="#EEEEEE" stroke="#444" stroke-width="1"/>`);
+    frameSvg.push(T(x0 + 6, f.y0 + 14, f.kind, { size: font - 1, bold: true }));
+    frameSvg.push(R(x0 + tw + 4, f.y0 + 2, measure(`[${f.guard}]`, font - 1, true) + 8, 16, { stroke: "none" }), T(x0 + tw + 8, f.y0 + 14, `[${f.guard}]`, { size: font - 1, bold: true }));
+    f.divs.forEach((d) => {
+      frameSvg.push(L(x0, d.y, x1, d.y, { dash: "6 4", color: "#444" }));
+      frameSvg.push(R(x0 + 4, d.y + 2, measure(`[${d.guard}]`, font - 1, true) + 8, 16, { stroke: "none" }), T(x0 + 8, d.y + 14, `[${d.guard}]`, { size: font - 1, bold: true }));
+    });
   });
   actorSpan.forEach((sp, k) => {
     if (sp) bars.push(R(xs[k] - 6, sp[0], 12, sp[1] - sp[0], { stroke: "#181818", sw: 1 }));
@@ -169,7 +213,7 @@ function seqDiagram({ participants, messages, numbered = false, footer = false, 
     });
     height = fy + 92;
   }
-  return wrap(width, height, lifelines.join("") + bars.join("") + arrows.join("") + labels.join("") + heads.join(""));
+  return wrap(width, height, lifelines.join("") + bars.join("") + arrows.join("") + labels.join("") + heads.join("") + frameSvg.join(""));
 }
 
 /* ------------------------------------------------------------------ */
@@ -236,7 +280,7 @@ function assoc(p1, p2, m1, m2, kind) {
     out.push(L(p1[0] + dir * off, p1[1], p2[0], p2[1], { color: "#222" }));
     if (kind) out.push(diamond(p1[0], p1[1], -dir, 0, kind === "comp"));
     out.push(mult(m1, p1[0] + dir * (off + 4) - (dir < 0 ? 18 : 0), p1[1] - 5));
-    out.push(mult(m2, p2[0] - dir * 4 - (dir > 0 ? 18 : 0), p2[1] - 5));
+    out.push(mult(m2, p2[0] - dir * 4 - (dir > 0 ? 22 : 0), p2[1] + (kind ? 15 : -5)));
   }
   return out.join("");
 }
@@ -249,7 +293,7 @@ function buildClassDiagram(design) {
   const defs = {
     User: [
       ["+userId: string", "+fullName: string", "+email: string", "+phone: string", "+passwordHash: string", "+role: UserRole", "+status: UserStatus", "+fcmTokens: string[]"],
-      m(["+login(): Session", "+logout(): void", "+updateProfile(): void"]),
+      m(["+register(): User", "+login(): Session", "+logout(): void", "+updateProfile(): void"]),
     ],
     Customer: [[], m(["+createDispatch(): DispatchRequest", "+selectRoute(routeId): void", "+proposeFare(amount): void", "+cancelDispatch(): void", "+payTrip(method): Payment"])],
     Driver: [
@@ -265,7 +309,7 @@ function buildClassDiagram(design) {
     ],
     RouteOption: [["+routeId: string", "+distanceMeters: int", "+durationSeconds: int", "+aiCostCents: int", "+isRecommended: boolean", "+isSelected: boolean"], m(["+select(): void"])],
     Trip: [
-      ["+tripId: string", "+status: TripStatus", "+finalBillCents: int", "+lastLat: double", "+lastLng: double", "+startedAt: DateTime", "+completedAt: DateTime"],
+      ["+tripId: string", "+status: TripStatus", "+finalBillCents: int", "+lastLat: double", "+lastLng: double", "+lastLocationAt: DateTime", "+startedAt: DateTime", "+completedAt: DateTime"],
       m(["+advance(status): void", "+computeFinalBill(): int", "+updateLocation(lat, lng): void"]),
     ],
     Payment: [
@@ -277,7 +321,7 @@ function buildClassDiagram(design) {
       m(["+computeExpected(): int", "+confirm(): void", "+adjust(reason): void"]),
     ],
     ChatThread: [["+threadId: string", "+type: ChatThreadType"], m(["+addParticipant(user): void", "+isLocked(): boolean"])],
-    ChatMessage: [["+messageId: string", "+type: MessageType", "+body: string", "+mediaUrl: URL", "+reported: boolean", "+createdAt: DateTime"], m(["+send(): void", "+report(): void"])],
+    ChatMessage: [["+messageId: string", "+type: MessageType", "+body: string", "+mediaUrl: URL", "+reported: boolean", "+createdAt: DateTime"], m(["+uploadMedia(file): URL", "+send(): void", "+report(): void"])],
     AuditLog: [["+auditId: string", "+action: string", "+entityType: string", "+entityId: string", "+createdAt: DateTime"], m(["+write(action): void"])],
   };
   const dims = {};
@@ -345,7 +389,7 @@ function buildClassDiagram(design) {
   parts.push(assoc([B.TruckType.cx, B.TruckType.bottom], [B.BaseRate.cx, B.BaseRate.y], "1", "*"));
   parts.push(assoc([B.DispatchRequest.cx, B.DispatchRequest.bottom], [B.RouteOption.cx, B.RouteOption.y], "1", "1..*", "comp"));
   parts.push(assoc([attachLedger, B.Trip.bottom], [attachLedger, B.CommissionLedger.y], "1", "0..1"));
-  parts.push(assoc([attachRight, B.Trip.bottom], [attachRight, B.ChatThread.y], "1", "*"));
+  parts.push(assoc([attachRight, B.Trip.bottom], [attachRight, B.ChatThread.y], "1", "*", "agg"));
   parts.push(assoc([B.ChatThread.cx, B.ChatThread.bottom], [B.ChatThread.cx, B.ChatMessage.y], "1", "*", "comp"));
   return wrap(width, height, parts.join(""));
 }
@@ -388,7 +432,7 @@ function flowDiagram(spec, mode) {
   };
   items.forEach((it) => {
     k += 1;
-    walk(it, `3.${k}`);
+    walk(it, `2.${k}`);
   });
   const profile = {
     label: "Profile",
@@ -399,7 +443,7 @@ function flowDiagram(spec, mode) {
       { label: "Logout", call: "Logout()", verb: "Logs out", kids: [] },
     ],
   };
-  walk(profile, `3.${k + 1}`);
+  walk(profile, `2.${k + 1}`);
 
   const colW = 140;
   const stepY = 112;
@@ -587,15 +631,15 @@ function buildErd() {
   const W = 190;
   const lh = 14;
   const def = {
-    users: [["+id : VARCHAR «PK»"], ["+email : VARCHAR", "+phone : VARCHAR", "+passwordHash : VARCHAR", "+fullName : VARCHAR", "+role : ENUM", "+status : ENUM", "+createdAt : DATETIME"]],
+    users: [["+id : VARCHAR «PK»"], ["+email : VARCHAR", "+phone : VARCHAR", "+passwordHash : VARCHAR", "+fullName : VARCHAR", "+role : ENUM", "+status : ENUM", "+fcmTokens : TEXT[]", "+createdAt : DATETIME"]],
     refresh_tokens: [["+id : VARCHAR «PK»", "+userId : VARCHAR «FK»"], ["+tokenHash : VARCHAR", "+familyId : VARCHAR", "+expiresAt : DATETIME", "+revokedAt : DATETIME"]],
     driver_profiles: [["+id : VARCHAR «PK»", "+userId : VARCHAR «FK»"], ["+licenseNumber : VARCHAR", "+vehiclePlate : VARCHAR", "+isAvailable : BOOLEAN"]],
     audit_logs: [["+id : VARCHAR «PK»", "+actorId : VARCHAR «FK»"], ["+action : VARCHAR", "+entityType : VARCHAR", "+entityId : VARCHAR"]],
     truck_types: [["+id : VARCHAR «PK»"], ["+code : VARCHAR", "+name : VARCHAR", "+capacity : VARCHAR", "+isActive : BOOLEAN"]],
     base_rates: [["+id : VARCHAR «PK»", "+truckTypeId : VARCHAR «FK»"], ["+amountCents : INT", "+effectiveFrom : DATETIME"]],
-    dispatch_requests: [["+id : VARCHAR «PK»", "+customerId : VARCHAR «FK»", "+truckTypeId : VARCHAR «FK»"], ["+status : ENUM", "+truckCount : INT", "+pickupAddress : VARCHAR", "+dropoffAddress : VARCHAR", "+lockedBaseRateCents : INT", "+paymentMethod : ENUM"]],
+    dispatch_requests: [["+id : VARCHAR «PK»", "+customerId : VARCHAR «FK»", "+truckTypeId : VARCHAR «FK»"], ["+status : ENUM", "+truckCount : INT", "+pickupAddress : VARCHAR", "+dropoffAddress : VARCHAR", "+lockedBaseRateCents : INT", "+paymentMethod : ENUM", "+rejectionReason : VARCHAR"]],
     route_options: [["+id : VARCHAR «PK»", "+requestId : VARCHAR «FK»"], ["+polyline : TEXT", "+distanceMeters : INT", "+durationSeconds : INT", "+aiCostCents : INT", "+isSelected : BOOLEAN"]],
-    trips: [["+id : VARCHAR «PK»", "+requestId : VARCHAR «FK»", "+driverId : VARCHAR «FK»"], ["+status : ENUM", "+finalBillCents : INT", "+lastLat : DOUBLE", "+lastLng : DOUBLE", "+startedAt : DATETIME", "+completedAt : DATETIME"]],
+    trips: [["+id : VARCHAR «PK»", "+requestId : VARCHAR «FK»", "+driverId : VARCHAR «FK»"], ["+status : ENUM", "+finalBillCents : INT", "+lastLat : DOUBLE", "+lastLng : DOUBLE", "+lastLocationAt : DATETIME", "+startedAt : DATETIME", "+completedAt : DATETIME"]],
     commission_ledger: [["+id : VARCHAR «PK»", "+tripId : VARCHAR «FK»", "+driverId : VARCHAR «FK»"], ["+expectedCents : INT", "+collectedCents : INT", "+pendingCents : INT", "+commissionPercent : INT", "+adminConfirmedAt : DATETIME"]],
     payments: [["+id : VARCHAR «PK»", "+requestId : VARCHAR «FK»", "+tripId : VARCHAR «FK»"], ["+provider : ENUM", "+status : ENUM", "+amountCents : INT", "+currency : VARCHAR", "+stripeSessionId : VARCHAR", "+idempotencyKey : VARCHAR"]],
     chat_threads: [["+id : VARCHAR «PK»", "+tripId : VARCHAR «FK»"], ["+type : ENUM", "+createdAt : DATETIME"]],
@@ -656,4 +700,87 @@ function buildErd() {
   return wrap(width, height, p.join(""));
 }
 
-module.exports = { seqDiagram, buildClassDiagram, flowDiagram, buildErd };
+/* ------------------------------------------------------------------ */
+/* Object state machine (UML state chart)                              */
+/* ------------------------------------------------------------------ */
+/** states: [{id,label,x,y,w?,kind?:'start'|'end'}] (x,y = centre)
+ *  transitions: [{from,to,label,x?}] - x forces a vertical edge at that x */
+function stateMachine({ states, transitions }) {
+  const S = {};
+  const parts = [];
+  const bounds = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
+  const grow = (x0, y0, x1, y1) => {
+    bounds.minX = Math.min(bounds.minX, x0);
+    bounds.maxX = Math.max(bounds.maxX, x1);
+    bounds.minY = Math.min(bounds.minY, y0);
+    bounds.maxY = Math.max(bounds.maxY, y1);
+  };
+  states.forEach((s) => {
+    if (s.kind === "start" || s.kind === "end") {
+      const b = { ...s, w: 26, h: 26 };
+      S[s.id] = b;
+      parts.push(
+        s.kind === "start"
+          ? `<circle cx="${s.x}" cy="${s.y}" r="11" fill="#000"/>`
+          : `<circle cx="${s.x}" cy="${s.y}" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><circle cx="${s.x}" cy="${s.y}" r="7" fill="#000"/>`
+      );
+      grow(s.x - 13, s.y - 13, s.x + 13, s.y + 13);
+      return;
+    }
+    const lines = wrapLabel(s.label, s.wrap || 16);
+    const w = s.w || 132;
+    const h = Math.max(36, 14 + lines.length * 14);
+    S[s.id] = { ...s, w, h };
+    parts.push(R(s.x - w / 2, s.y - h / 2, w, h, { stroke: "#222", sw: 1.2, rx: 12 }));
+    lines.forEach((ln, i) => parts.push(T(s.x, s.y - ((lines.length - 1) * 15) / 2 + i * 15 + 5, ln, { size: 13, bold: true, anchor: "middle" })));
+    grow(s.x - w / 2, s.y - h / 2, s.x + w / 2, s.y + h / 2);
+  });
+  const edgeR = (s) => (s.kind ? 12 : 0);
+  transitions.forEach((t) => {
+    const a = S[t.from];
+    const b = S[t.to];
+    let pts;
+    let lx;
+    let ly;
+    let anchor = "middle";
+    if (t.x !== undefined || Math.abs(a.x - b.x) < 1) {
+      const x = t.x !== undefined ? t.x : a.x;
+      const down = b.y > a.y;
+      const y0 = down ? a.y + (a.kind ? 12 : a.h / 2) : a.y - (a.kind ? 12 : a.h / 2);
+      const y1 = down ? b.y - (b.kind ? 12 : b.h / 2) : b.y + (b.kind ? 12 : b.h / 2);
+      pts = [[x, y0], [x, y1 - (down ? 7 : -7)]];
+      parts.push(PL(pts, { color: "#222" }) + head(x, y1, 0, down ? 1 : -1, 7));
+      lx = x + 6;
+      ly = (y0 + y1) / 2 + 4;
+      anchor = "start";
+    } else if (Math.abs(a.y - b.y) < 1) {
+      const right = b.x > a.x;
+      const x0 = right ? a.x + (a.kind ? edgeR(a) : a.w / 2) : a.x - (a.kind ? edgeR(a) : a.w / 2);
+      const x1 = right ? b.x - (b.kind ? edgeR(b) : b.w / 2) : b.x + (b.kind ? edgeR(b) : b.w / 2);
+      parts.push(L(x0, a.y, x1 - (right ? 7 : -7), a.y, { color: "#222" }) + head(x1, a.y, right ? 1 : -1, 0, 7));
+      lx = (x0 + x1) / 2;
+      ly = a.y - 7;
+    } else {
+      // horizontal then vertical
+      const right = b.x > a.x;
+      const x0 = right ? a.x + a.w / 2 : a.x - a.w / 2;
+      const down = b.y > a.y;
+      const y1 = down ? b.y - (b.kind ? 12 : b.h / 2) : b.y + (b.kind ? 12 : b.h / 2);
+      parts.push(PL([[x0, a.y], [b.x, a.y], [b.x, y1 - (down ? 7 : -7)]], { color: "#222" }) + head(b.x, y1, 0, down ? 1 : -1, 7));
+      lx = (x0 + b.x) / 2;
+      ly = a.y - 7;
+    }
+    if (t.lx !== undefined) {
+      lx = t.lx;
+      ly = t.ly;
+      anchor = t.anchor || "start";
+    }
+    if (t.label) parts.push(T(lx, ly, t.label, { size: 12, anchor, italic: true }));
+  });
+  const pad = 22;
+  const w = Math.ceil(bounds.maxX - bounds.minX + pad * 2 + 60);
+  const h = Math.ceil(bounds.maxY - bounds.minY + pad * 2);
+  return wrap(w, h, `<g transform="translate(${pad - bounds.minX},${pad - bounds.minY})">${parts.join("")}</g>`);
+}
+
+module.exports = { seqDiagram, buildClassDiagram, flowDiagram, buildErd, stateMachine };

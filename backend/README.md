@@ -232,6 +232,20 @@ Full plan: [PHASE_PLAN.md](./PHASE_PLAN.md)
 
 Money is stored as **integer cents** (PKR), never floats.
 
+**Submit / shared cloud:** Neon (locked FYP choice).  
+**Local offline testing:** Docker Postgres — keep both; switch with scripts (data does **not** sync between them).
+
+```powershell
+# 1) Install Docker Desktop, then from backend/:
+docker compose up -d
+.\scripts\use-local-db.ps1     # saves .env -> .env.neon, points .env at 127.0.0.1:5433, migrate+seed
+npm run start:dev
+npx prisma studio              # browse local tables
+
+# Later, back to Neon for submit:
+.\scripts\use-neon-db.ps1
+```
+
 ```bash
 npm run prisma:generate
 npm run prisma:migrate        # uses directUrl
