@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../home/presentation/home_page.dart';
 import '../../notifications/data/push_sync_service.dart';
 import 'bloc/auth_bloc.dart';
 import 'login_page.dart';
+import 'welcome_page.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -17,6 +19,9 @@ class AuthGate extends StatefulWidget {
 
 class _AuthGateState extends State<AuthGate> {
   StreamSubscription? _fgSub;
+
+  /// Session-only: show Figma-style welcome once per cold start before login.
+  bool _showWelcome = true;
 
   @override
   void initState() {
@@ -51,12 +56,18 @@ class _AuthGateState extends State<AuthGate> {
         switch (state.status) {
           case AuthStatus.unknown:
             return const Scaffold(
+              backgroundColor: AppColors.canvas,
               body: Center(child: CircularProgressIndicator()),
             );
           case AuthStatus.authenticated:
             return const HomePage();
           case AuthStatus.unauthenticated:
           case AuthStatus.failure:
+            if (_showWelcome) {
+              return WelcomePage(
+                onFinished: () => setState(() => _showWelcome = false),
+              );
+            }
             return const LoginPage();
         }
       },

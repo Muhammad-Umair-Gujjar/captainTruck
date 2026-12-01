@@ -25,8 +25,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.textContaining('Customer sign in'), findsOneWidget);
-    expect(find.text('Sign in'), findsOneWidget);
+    // CU1 welcome → skip to login; AuthBloc still drives session.
+    expect(find.text('Skip'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in'), findsWidgets);
   });
 }
 

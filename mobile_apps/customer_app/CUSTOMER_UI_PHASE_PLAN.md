@@ -108,8 +108,9 @@ Hard-coded `Color(0x…)` in feature pages should move onto tokens during each p
 | Phase | Status |
 |------:|--------|
 | CU0 | Complete — tokens, ThemeData (Manrope), AppCard / AppButton / AppBadge, GlassVariant |
-| CU1–CU8 | Locked until prior phase approved |
+| CU1 | Complete — welcome, login, register, forgot-password UI; unimplemented taps → coming soon; AuthBloc unchanged |
+| CU2–CU8 | Locked until prior phase approved |
 
 ## Next action
 
-Smoke CU0 (app boots with new orange/canvas theme). Approve **CU1** for auth + onboarding visual match.
+Smoke CU1 (welcome → skip → login / register still works). Approve **CU2** for bottom nav shell + Home restyle.
