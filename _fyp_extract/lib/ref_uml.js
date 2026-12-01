@@ -783,4 +783,202 @@ function stateMachine({ states, transitions }) {
   return wrap(w, h, `<g transform="translate(${pad - bounds.minX},${pad - bounds.minY})">${parts.join("")}</g>`);
 }
 
-module.exports = { seqDiagram, buildClassDiagram, flowDiagram, buildErd, stateMachine };
+/* ------------------------------------------------------------------ */
+/* Collaboration (communication) diagram: object chain with numbered   */
+/* message stacks above (forward) and below (return) every link.       */
+/* ------------------------------------------------------------------ */
+/** objects: [{id,label}] in chain order, plus at most one {id,label,under:parentId}
+ *  messages: [[fromId,toId,label]], numbered from start+1 */
+function collabDiagram({ objects, messages, start = 0, font = 12 }) {
+  const lh = font + 6;
+  const BW = 150;
+  const BH = 56;
+  const main = objects.filter((o) => !o.under);
+  const below = objects.find((o) => o.under);
+  const idx = {};
+  main.forEach((o, i) => (idx[o.id] = i));
+  const links = {};
+  const linkOf = (f, t) => {
+    if (below && (f === below.id || t === below.id)) {
+      const k = "v";
+      links[k] = links[k] || { fwd: [], ret: [] };
+      return [links[k], t === below.id];
+    }
+    const a = Math.min(idx[f], idx[t]);
+    if (Math.abs(idx[f] - idx[t]) !== 1) throw new Error(`no link ${f}-${t}`);
+    links[a] = links[a] || { fwd: [], ret: [] };
+    return [links[a], idx[f] < idx[t]];
+  };
+  messages.forEach(([f, t, l], i) => {
+    const [lk, fwd] = linkOf(f, t);
+    (fwd ? lk.fwd : lk.ret).push(`${start + i + 1}. ${l}`);
+  });
+  const maxW = (arr) => Math.max(0, ...arr.map((s) => measure(s, font, false)));
+  const xs = [];
+  let x = 34 + BW / 2;
+  main.forEach((o, i) => {
+    xs.push(x);
+    const lk = links[i];
+    const gap = lk ? Math.max(120, maxW([...lk.fwd, ...lk.ret]) + 44) : 120;
+    x += BW + gap;
+  });
+  const hUp = Math.max(0, ...Object.entries(links).filter(([k]) => k !== "v").map(([, l]) => l.fwd.length)) * lh;
+  const hDn = Math.max(0, ...Object.entries(links).filter(([k]) => k !== "v").map(([, l]) => l.ret.length)) * lh;
+  const y = 28 + hUp + 34;
+  const parts = [];
+  const box = (cx, cy, label) => {
+    const lines = String(label).split("\n");
+    parts.push(R(cx - BW / 2 + 4, cy - BH / 2 + 4, BW, BH, { fill: "#9a9a9a", stroke: "none", rx: 3 }));
+    parts.push(R(cx - BW / 2, cy - BH / 2, BW, BH, { fill: "#fff", stroke: "#222", sw: 1.4, rx: 3 }));
+    lines.forEach((ln, i) => parts.push(T(cx, cy - ((lines.length - 1) * 15) / 2 + i * 15 + 5, ln, { size: font, bold: true, anchor: "middle" })));
+  };
+  main.forEach((o, i) => {
+    box(xs[i], y, o.label);
+    const lk = links[i];
+    if (!lk || i === main.length - 1) return;
+    const x0 = xs[i] + BW / 2;
+    const x1 = xs[i + 1] - BW / 2;
+    const mid = (x0 + x1) / 2;
+    parts.push(L(x0, y, x1, y, { w: 1.2 }));
+    if (lk.fwd.length) parts.push(L(mid - 38, y - 11, mid + 30, y - 11, { w: 1.2 }), head(mid + 38, y - 11, 1, 0, 8));
+    if (lk.ret.length) parts.push(L(mid - 30, y + 11, mid + 38, y + 11, { w: 1.2 }), head(mid - 38, y + 11, -1, 0, 8));
+    lk.fwd.forEach((s, j) => parts.push(T(mid, y - 28 - j * lh, s, { size: font, anchor: "middle" })));
+    lk.ret.forEach((s, j) => parts.push(T(mid, y + 38 + j * lh, s, { size: font, anchor: "middle" })));
+  });
+  let width = xs[xs.length - 1] + BW / 2 + 34;
+  let height = y + 38 + hDn + 10;
+  if (below && links.v) {
+    const px = xs[idx[below.under]];
+    const lk = links.v;
+    const zoneTop = y + 38 + hDn + 16;
+    const n = Math.max(lk.fwd.length, lk.ret.length);
+    const by = zoneTop + n * lh + 26 + BH / 2;
+    parts.push(L(px, y + BH / 2, px, by - BH / 2, { w: 1.2 }));
+    const ay = y + BH / 2 + 14;
+    if (lk.fwd.length) parts.push(L(px + 10, ay, px + 10, ay + 34, { w: 1.2 }), head(px + 10, ay + 42, 0, 1, 8));
+    if (lk.ret.length) parts.push(L(px - 10, ay + 8, px - 10, ay + 42, { w: 1.2 }), head(px - 10, ay, 0, -1, 8));
+    lk.fwd.forEach((s, j) => parts.push(T(px + 18, zoneTop + 12 + j * lh, s, { size: font })));
+    lk.ret.forEach((s, j) => parts.push(T(px - 18, zoneTop + 12 + j * lh, s, { size: font, anchor: "end" })));
+    box(px, by, below.label);
+    width = Math.max(width, px + 18 + maxW(lk.fwd) + 30);
+    height = by + BH / 2 + 24;
+  }
+  return wrap(Math.ceil(width), Math.ceil(height), parts.join(""));
+}
+
+/* ------------------------------------------------------------------ */
+/* ERD in classic crow's-foot table style (key column + attribute list) */
+/* ------------------------------------------------------------------ */
+function erdTable(x, y, w, name, rows) {
+  const HH = 26;
+  const RH = 21;
+  const KW = 48;
+  const h = HH + rows.length * RH + 6;
+  const p = [];
+  p.push(R(x, y, w, h, { stroke: "#333", sw: 1.4, rx: 3 }));
+  p.push(T(x + w / 2, y + 18, name, { size: 13, bold: true, anchor: "middle" }));
+  p.push(L(x, y + HH, x + w, y + HH, { color: "#333", w: 1.2 }));
+  p.push(L(x + KW, y + HH, x + KW, y + h, { color: "#333", w: 1.2 }));
+  rows.forEach(([k, a], i) => {
+    const ty = y + HH + 15 + i * RH;
+    if (k) p.push(T(x + KW / 2, ty, k, { size: 12, anchor: "middle" }));
+    p.push(T(x + KW + 6, ty, a, { size: 12 }));
+  });
+  return { x, y, w, h, cx: x + w / 2, right: x + w, bottom: y + h, svg: p.join("") };
+}
+function crowMark(ex, ey, ux, uy, type) {
+  // (ux,uy) unit vector pointing INTO the entity; prongs touch the entity edge
+  const px = -uy;
+  const py = ux;
+  const at = (d) => [ex - ux * d, ey - uy * d];
+  const bar = (d) => {
+    const [cx, cy] = at(d);
+    return L(cx + px * 7, cy + py * 7, cx - px * 7, cy - py * 7, { color: "#222", w: 1.2 });
+  };
+  const circle = (d) => {
+    const [cx, cy] = at(d);
+    return `<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="#222" stroke-width="1.2"/>`;
+  };
+  const foot = () => {
+    const [ax, ay] = at(14);
+    return [L(ax, ay, ex + px * 8, ey + py * 8, { color: "#222", w: 1.2 }), L(ax, ay, ex - px * 8, ey - py * 8, { color: "#222", w: 1.2 })].join("");
+  };
+  if (type === "one") return bar(9) + bar(15);
+  if (type === "zeroOne") return bar(9) + circle(20);
+  if (type === "zeroMany") return foot() + circle(20);
+  if (type === "oneMany") return foot() + bar(18);
+  return "";
+}
+function crowRel(points, startType, endType) {
+  const [a, b] = points;
+  const z = points[points.length - 1];
+  const y = points[points.length - 2];
+  return (
+    PL(points, { color: "#222", w: 1.2 }) +
+    crowMark(a[0], a[1], Math.sign(a[0] - b[0]), Math.sign(a[1] - b[1]), startType) +
+    crowMark(z[0], z[1], Math.sign(z[0] - y[0]), Math.sign(z[1] - y[1]), endType)
+  );
+}
+function buildCrowErd() {
+  const W = 180;
+  const cx = [20, 290, 560, 830, 1100];
+  const r0 = 44;
+  const pk = (s) => ["PK", s];
+  const fk = (s) => ["FK", s];
+  const at = (s) => ["", s];
+  const spec = {
+    refresh_tokens: [0, 0, [pk("id"), fk("userId"), at("tokenHash"), at("familyId"), at("expiresAt"), at("revokedAt")]],
+    driver_profiles: [1, 0, [pk("id"), fk("userId"), at("licenseNumber"), at("vehiclePlate"), at("docsUrls"), at("isAvailable"), at("adminNotes")]],
+    users: [2, 0, [pk("id"), at("email"), at("phone"), at("passwordHash"), at("fullName"), at("role"), at("status"), at("fcmTokens"), at("createdAt")]],
+    audit_logs: [3, 0, [pk("id"), fk("actorId"), at("action"), at("entityType"), at("entityId"), at("metadata"), at("createdAt")]],
+    messages: [4, 0, [pk("id"), fk("threadId"), fk("senderId"), at("type"), at("body"), at("mediaUrl"), at("reported"), at("createdAt")]],
+    truck_types: [0, 1, [pk("id"), at("code"), at("name"), at("capacity"), at("isActive")]],
+    dispatch_requests: [1, 1, [pk("id"), fk("customerId"), fk("truckTypeId"), at("status"), at("truckCount"), at("pickupAddress"), at("dropoffAddress"), at("pickupAt"), at("lockedBaseRateCents"), at("paymentMethod"), at("rejectionReason")]],
+    trips: [2, 1, [pk("id"), fk("requestId"), fk("driverId"), at("status"), at("finalBillCents"), at("lastLat"), at("lastLng"), at("lastLocationAt"), at("startedAt"), at("completedAt")]],
+    commission_ledger: [3, 1, [pk("id"), fk("tripId"), fk("driverId"), at("expectedCents"), at("collectedCents"), at("pendingCents"), at("commissionPercent"), at("adminConfirmedAt")]],
+    chat_threads: [4, 1, [pk("id"), fk("tripId"), at("type"), at("createdAt")]],
+    base_rates: [0, 2, [pk("id"), fk("truckTypeId"), at("amountCents"), at("effectiveFrom")]],
+    route_options: [1, 2, [pk("id"), fk("requestId"), at("polyline"), at("distanceMeters"), at("durationSeconds"), at("aiCostCents"), at("isRecommended"), at("isSelected")]],
+    payments: [2, 2, [pk("id"), fk("requestId"), fk("tripId"), at("provider"), at("status"), at("amountCents"), at("currency"), at("stripeSessionId"), at("idempotencyKey")]],
+    chat_participants: [4, 2, [pk("id"), fk("threadId"), fk("userId"), at("joinedAt")]],
+  };
+  const hOf = (rows) => 26 + rows.length * 21 + 6;
+  const rowH = [0, 1, 2].map((r) => Math.max(...Object.values(spec).filter((s) => s[1] === r).map((s) => hOf(s[2]))));
+  const r1 = r0 + rowH[0] + 90;
+  const r2 = r1 + rowH[1] + 66;
+  const ry = [r0, r1, r2];
+  const B = {};
+  const parts = [];
+  Object.entries(spec).forEach(([name, [c, r, rows]]) => {
+    B[name] = erdTable(cx[c], ry[r], W, name, rows);
+    parts.push(B[name].svg);
+  });
+  const u = B.users;
+  const ch = (r0 + rowH[0] + r1) / 2;
+  const low = (r1 + rowH[1] + r2) / 2;
+  const rels = [
+    [[[600, u.y], [600, 24], [B.refresh_tokens.cx, 24], [B.refresh_tokens.cx, r0]], "one", "zeroMany"],
+    [[[u.x, r0 + 60], [B.driver_profiles.right, r0 + 60]], "one", "zeroOne"],
+    [[[u.right, r0 + 60], [B.audit_logs.x, r0 + 60]], "zeroOne", "zeroMany"],
+    [[[720, u.y], [720, 24], [B.messages.cx, 24], [B.messages.cx, r0]], "one", "zeroMany"],
+    [[[680, u.y], [680, 12], [1320, 12], [1320, r2 + 60], [B.chat_participants.right, r2 + 60]], "one", "zeroMany"],
+    [[[600, u.bottom], [600, ch], [B.dispatch_requests.cx, ch], [B.dispatch_requests.cx, r1]], "one", "zeroMany"],
+    [[[660, u.bottom], [660, r1]], "one", "zeroMany"],
+    [[[u.right, u.bottom - 20], [920, u.bottom - 20], [920, r1]], "one", "zeroMany"],
+    [[[B.truck_types.cx, B.truck_types.bottom], [B.truck_types.cx, r2]], "one", "zeroMany"],
+    [[[B.truck_types.right, r1 + 60], [B.dispatch_requests.x, r1 + 60]], "one", "zeroMany"],
+    [[[B.dispatch_requests.cx, B.dispatch_requests.bottom], [B.dispatch_requests.cx, r2]], "one", "oneMany"],
+    [[[B.dispatch_requests.right, r1 + 60], [B.trips.x, r1 + 60]], "one", "zeroOne"],
+    [[[440, B.dispatch_requests.bottom], [440, low + 10], [600, low + 10], [600, r2]], "one", "zeroMany"],
+    [[[660, B.trips.bottom], [660, r2]], "one", "zeroMany"],
+    [[[B.trips.right, r1 + 80], [B.commission_ledger.x, r1 + 80]], "one", "zeroOne"],
+    [[[710, B.trips.bottom], [710, low - 10], [1150, low - 10], [1150, B.chat_threads.bottom]], "one", "zeroMany"],
+    [[[B.chat_threads.cx, r1], [B.chat_threads.cx, B.messages.bottom]], "one", "zeroMany"],
+    [[[1240, B.chat_threads.bottom], [1240, r2]], "one", "zeroMany"],
+  ];
+  rels.forEach(([pts, s, e]) => parts.push(crowRel(pts, s, e)));
+  const height = r2 + rowH[2] + 20;
+  return wrap(1345, Math.ceil(height), parts.join(""));
+}
+
+module.exports = { seqDiagram, buildClassDiagram, flowDiagram, buildErd, stateMachine, collabDiagram, buildCrowErd };

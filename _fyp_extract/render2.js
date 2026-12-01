@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { Resvg } = require("@resvg/resvg-js");
-const { seqDiagram, buildClassDiagram, flowDiagram, buildErd, stateMachine } = require("./lib/ref_uml");
+const { seqDiagram, buildClassDiagram, flowDiagram, buildErd, stateMachine, collabDiagram, buildCrowErd } = require("./lib/ref_uml");
 
 const OUT = path.join(__dirname, "figures2");
 fs.mkdirSync(OUT, { recursive: true });
@@ -54,6 +54,7 @@ const countMsgs = (list) => list.filter((m) => !m.frag).length;
 save("3.2.1", buildClassDiagram(false));
 save("3.7.1", buildClassDiagram(true));
 save("3.9.1", buildErd());
+save("3.9.2", buildCrowErd());
 
 /* ---------------- System sequence diagram ---------------- */
 const ssd1 = seq([
@@ -405,7 +406,250 @@ const admin = {
   ],
 };
 const clone = (o) => JSON.parse(JSON.stringify(o));
-[["3.5.1", customer], ["3.5.2", driver], ["3.5.3", admin]].forEach(([id, spec]) => save(id, flowDiagram(clone(spec), "collab"), 2));
+/* Collaboration diagrams: object chain with numbered messages (actor, client, API, database, external) */
+const cm = (text) =>
+  text
+    .trim()
+    .split("\n")
+    .map((l) => {
+      const m = l.trim().match(/^(\w+)>(\w+):\s*(.+)$/);
+      if (!m) throw new Error("bad collab line " + l);
+      return [m[1], m[2], m[3]];
+    });
+const api = { id: "S", label: "Captain Truck API\n(NestJS)" };
+const pg = { id: "D", label: "PostgreSQL\n(Neon)" };
+const ext = { id: "X", label: "External APIs\n(OSM / Stripe /\nCloudinary / FCM)", under: "S" };
+const collab = (id, actor, client, part1, part2) => {
+  const objs = [{ id: "U", label: actor }, { id: "A", label: client }, api, pg, ext];
+  const m1 = cm(part1);
+  const m2 = cm(part2);
+  save(`${id}a`, collabDiagram({ objects: objs, messages: m1 }), 2);
+  save(`${id}b`, collabDiagram({ objects: objs, messages: m2, start: m1.length }), 2);
+};
+collab(
+  "3.5.1",
+  "Customer",
+  "Customer App\n(Flutter)",
+  `
+  U>A: OpenRegistration()
+  A>S: Register(details)
+  S>D: CheckExistingUser()
+  D>S: NotFound()
+  S>D: SaveUser(bcryptHash)
+  D>S: Saved()
+  S>A: IssueTokens()
+  A>U: DisplayDashboard()
+  U>A: EnterDispatchDetails()
+  A>S: CreateDispatch()
+  S>X: GeocodeAddresses(Nominatim)
+  X>S: Coordinates()
+  S>X: FetchRoutes(OSRM)
+  X>S: RouteOptions()
+  S>D: LockBaseRateSaveRequest()
+  D>S: Saved()
+  S>A: ReturnRoutes()
+  A>U: DisplayRoutesAndAICost(TFLite)
+  U>A: SelectRoute()
+  A>S: SaveSelectedRoute()
+  S>D: UpdateSelectedRoute()
+  D>S: Updated()
+  S>A: RouteSelected()
+  A>U: DisplayFareScreen()
+  U>A: ProposeFare(amount)
+  A>S: SubmitFare()
+  S>D: SaveFarePendingAdmin()
+  D>S: Saved()
+  S>A: PendingAdmin()
+  A>U: DisplayRequestStatus()
+  `,
+  `
+  U>A: OpenLiveTracking()
+  A>S: JoinTripRoom(Socket.IO)
+  S>D: FetchTrip()
+  D>S: TripData()
+  S>A: BroadcastLocation()
+  A>U: DisplayTruckOnMap()
+  U>A: PayWithStripe()
+  A>S: CreateCheckout()
+  S>X: CreateStripeSession()
+  X>S: CheckoutURL()
+  X>S: SignedWebhook()
+  S>D: MarkPaidUpdateLedger()
+  D>S: Updated()
+  S>A: PaymentConfirmed()
+  A>U: DisplayReceipt()
+  U>A: PayWithCash()
+  A>S: ChooseCash()
+  S>D: SaveCashPending()
+  D>S: Saved()
+  S>A: CashPending()
+  A>U: DisplayPayDriverInCash()
+  U>A: SendMessage()
+  A>S: SendChatMessage()
+  S>X: UploadMedia(Cloudinary)
+  X>S: MediaURL()
+  S>D: SaveMessage()
+  D>S: Saved()
+  S>X: PushNotification(FCM)
+  X>S: Delivered()
+  S>A: MessageSent()
+  A>U: DisplayMessage()
+  U>A: CancelRequest()
+  A>S: CancelDispatch()
+  S>D: UpdateStatusCancelled()
+  D>S: Updated()
+  S>A: Cancelled()
+  A>U: DisplayCancelled()
+  `
+);
+collab(
+  "3.5.2",
+  "Driver",
+  "Driver App\n(Flutter)",
+  `
+  U>A: OpenApp()
+  A>S: Login(credentials)
+  S>D: SelectUserByEmail()
+  D>S: UserRecord()
+  S>D: StoreRefreshToken()
+  D>S: Stored()
+  S>A: IssueTokens()
+  A>U: DisplayDashboard()
+  U>A: OpenWillingnessRequest()
+  A>S: FetchRequestDetails()
+  S>D: SelectRequest()
+  D>S: RequestDetails()
+  S>A: TripSummary()
+  A>U: DisplayTripSummary()
+  U>A: AcceptOrDecline()
+  A>S: RespondWillingness()
+  S>D: SaveResponseAuditLog()
+  D>S: Saved()
+  S>X: NotifyAdmin(FCM)
+  X>S: Delivered()
+  S>A: ResponseRecorded()
+  A>U: DisplayConfirmation()
+  U>A: SelectNextStatus()
+  A>S: UpdateTripStatus()
+  S>D: SaveStatusLocationAudit()
+  D>S: Saved()
+  S>X: NotifyCustomer(FCM)
+  X>S: Delivered()
+  S>A: StatusUpdated()
+  A>U: DisplayUpdatedStatus()
+  `,
+  `
+  U>A: StartSharingLocation()
+  A>S: SendGPS(Socket.IO)
+  S>D: SaveLastLocation()
+  D>S: Saved()
+  S>A: Acknowledge()
+  A>U: DisplayTrackingActive()
+  U>A: DownloadOfflineMap(area)
+  A>U: DisplayMapSaved()
+  U>A: ConfirmCashCollected()
+  A>S: ConfirmCash()
+  S>D: SaveCashCollectedLedger()
+  D>S: Saved()
+  S>A: CashConfirmed()
+  A>U: DisplayLedger()
+  U>A: SendMessage()
+  A>S: SendChatMessage()
+  S>X: UploadMedia(Cloudinary)
+  X>S: MediaURL()
+  S>D: SaveMessage()
+  D>S: Saved()
+  S>A: MessageSent()
+  A>U: DisplayMessage()
+  `
+);
+collab(
+  "3.5.3",
+  "Administrator",
+  "Admin Panel\n(React)",
+  `
+  U>A: OpenAdminPanel()
+  A>S: Login(credentials)
+  S>D: SelectUserCheckRole()
+  D>S: UserRecord()
+  S>A: IssueTokens()
+  A>U: DisplayDashboard()
+  U>A: OpenPendingRequests()
+  A>S: ListPendingAdmin()
+  S>D: SelectPendingRequests()
+  D>S: RequestList()
+  S>A: Requests()
+  A>U: DisplayRequests()
+  U>A: RejectRequest(reason)
+  A>S: RejectDispatch()
+  S>D: SaveRejectedReasonAudit()
+  D>S: Saved()
+  S>X: NotifyCustomer(FCM)
+  X>S: Delivered()
+  S>A: Rejected()
+  A>U: DisplayRejection()
+  U>A: InquireWillingness(driver)
+  A>S: SendWillingnessInquiry()
+  S>D: SaveInquiryAudit()
+  D>S: Saved()
+  S>X: NotifyDriver(FCM)
+  X>S: Delivered()
+  S>A: InquirySent()
+  A>U: DisplayAwaitingResponse()
+  U>A: ConfirmAssignment()
+  A>S: AssignDriver()
+  S>D: CreateTripLedgerAudit()
+  D>S: TripCreated()
+  S>X: NotifyCustomerDriver(FCM)
+  X>S: Delivered()
+  S>A: Assigned()
+  A>U: DisplayTripAssigned()
+  `,
+  `
+  U>A: AddTruckType()
+  A>S: CreateTruckType()
+  S>D: InsertTruckType()
+  D>S: Stored()
+  S>A: Created()
+  A>U: DisplayTruckTypes()
+  U>A: UpdateBaseRate()
+  A>S: SetBaseRate()
+  S>D: InsertBaseRateAudit()
+  D>S: Stored()
+  S>A: Updated()
+  A>U: DisplayRates()
+  U>A: CreateDriverAccount()
+  A>S: CreateDriver()
+  S>D: InsertUserDriverProfile()
+  D>S: Stored()
+  S>A: Created()
+  A>U: DisplayUsers()
+  U>A: EnableDisableUser()
+  A>S: UpdateUserStatus()
+  S>D: UpdateStatusAudit()
+  D>S: Updated()
+  S>A: Confirmation()
+  A>U: DisplayUpdatedUser()
+  U>A: MonitorTrips()
+  A>S: ListActiveTrips()
+  S>D: SelectTrips()
+  D>S: TripList()
+  S>A: LiveLocations(Socket.IO)
+  A>U: DisplayTripsOnMap()
+  U>A: ConfirmCommission()
+  A>S: ConfirmCommission()
+  S>D: UpdateLedgerAudit()
+  D>S: Updated()
+  S>A: Confirmation()
+  A>U: DisplayLedger()
+  U>A: AdjustEntry(reason)
+  A>S: AdjustLedger()
+  S>D: UpdateLedgerAudit()
+  D>S: Updated()
+  S>A: Confirmation()
+  A>U: DisplayLedger()
+  `
+);
 [["3.8.1", customer], ["3.8.2", driver], ["3.8.3", admin]].forEach(([id, spec]) => save(id, flowDiagram(clone(spec), "state"), 2));
 
 /* ---------------- Object state machines ---------------- */

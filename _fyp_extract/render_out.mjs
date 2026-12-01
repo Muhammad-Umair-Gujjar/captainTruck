@@ -5,7 +5,7 @@ const from = parseInt(process.argv[2], 10);
 const to = parseInt(process.argv[3], 10);
 const scale = parseFloat(process.argv[4] || "1.3");
 const doc = mupdf.Document.openDocument(
-  fs.readFileSync("D:/FYP/Chapter3_Captain_Truck_Design_Document_Updated.pdf"),
+  fs.readFileSync(process.argv[5] || "D:/FYP/Chapter3_Captain_Truck_Design_Document_Updated.pdf"),
   "application/pdf"
 );
 fs.mkdirSync("D:/vally/captain_truck/_fyp_extract/out2", { recursive: true });
