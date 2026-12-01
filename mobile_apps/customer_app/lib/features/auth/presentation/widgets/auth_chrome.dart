@@ -4,6 +4,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/coming_soon.dart';
+
+export '../../../../core/widgets/coming_soon.dart' show showComingSoon;
 
 /// Navy atmosphere behind auth / onboarding screens (Figma customer chrome).
 class AuthBackdrop extends StatelessWidget {
@@ -113,22 +116,6 @@ class AuthFormShell extends StatelessWidget {
       ],
     );
   }
-}
-
-/// UI-only affordances from Figma that are not wired yet.
-void showComingSoon(BuildContext context, [String feature = 'This feature']) {
-  final messenger = ScaffoldMessenger.of(context);
-  messenger.hideCurrentSnackBar();
-  messenger.showSnackBar(
-    SnackBar(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: AppColors.navy,
-      content: Text(
-        '$feature — coming soon',
-        style: const TextStyle(color: AppColors.white),
-      ),
-    ),
-  );
 }
 
 /// Figma "Continue with Google" — toast only (no OAuth yet).

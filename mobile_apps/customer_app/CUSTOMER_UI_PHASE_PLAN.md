@@ -109,8 +109,10 @@ Hard-coded `Color(0x…)` in feature pages should move onto tokens during each p
 |------:|--------|
 | CU0 | Complete — tokens, ThemeData (Manrope), AppCard / AppButton / AppBadge, GlassVariant |
 | CU1 | Complete — welcome, login, register, forgot-password UI; unimplemented taps → coming soon; AuthBloc unchanged |
-| CU2–CU8 | Locked until prior phase approved |
+| CU2 | Complete — CustomerShell bottom nav + Figma Home; Bookings/Chat/Profile tabs; BLoCs unchanged |
+| CU3 | Complete — Create dispatch + select routes map/sheet UI + trip estimate chrome; BLoCs unchanged |
+| CU4–CU8 | Locked until prior phase approved |
 
 ## Next action
 
-Smoke CU1 (welcome → skip → login / register still works). Approve **CU2** for bottom nav shell + Home restyle.
+Smoke CU3 (Find a truck → pin/search → Continue to routes → Use selected route). Approve **CU4** for bookings list + detail restyle.

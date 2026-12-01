@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../home/presentation/home_page.dart';
+import '../../home/presentation/customer_shell.dart';
 import '../../notifications/data/push_sync_service.dart';
 import 'bloc/auth_bloc.dart';
 import 'login_page.dart';
@@ -60,7 +60,7 @@ class _AuthGateState extends State<AuthGate> {
               body: Center(child: CircularProgressIndicator()),
             );
           case AuthStatus.authenticated:
-            return const HomePage();
+            return const CustomerShell();
           case AuthStatus.unauthenticated:
           case AuthStatus.failure:
             if (_showWelcome) {

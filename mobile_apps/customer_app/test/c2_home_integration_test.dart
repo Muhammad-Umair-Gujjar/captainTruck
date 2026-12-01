@@ -4,6 +4,7 @@ import 'package:customer_app/app.dart';
 import 'package:customer_app/core/auth/token_storage.dart';
 import 'package:customer_app/core/network/api_client.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -28,15 +29,27 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Hi, Test Customer'), findsOneWidget);
+    expect(find.textContaining('Hello, Test'), findsOneWidget);
+    expect(find.text('Find a truck'), findsOneWidget);
     expect(find.text('Edit profile'), findsOneWidget);
+    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Bookings'), findsOneWidget);
+
+    expect(find.text('Active booking'), findsOneWidget);
+
+    // ListView builds lazily — scroll until truck types are composed.
+    await tester.scrollUntilVisible(
+      find.text('Small Truck'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Small Truck'), findsOneWidget);
     expect(find.textContaining('PKR'), findsWidgets);
 
-    await tester.tap(find.text('Edit profile'));
+    await tester.tap(find.text('Profile').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('My profile'), findsOneWidget);
     expect(find.text('Save profile'), findsOneWidget);
   });
 }
@@ -99,6 +112,30 @@ class _SessionAdapter implements HttpClientAdapter {
           'status': 'ACTIVE',
           'phone': '+923001234567',
         },
+      });
+    }
+
+    if (options.method == 'GET' && path.contains('/dispatches')) {
+      return _ok({
+        'success': true,
+        'data': {
+          'items': <dynamic>[],
+          'page': 1,
+          'limit': 20,
+          'total': 0,
+          'totalPages': 1,
+        },
+      });
+    }
+
+    if (options.method == 'GET' && path.contains('/chat/threads')) {
+      return _ok({'success': true, 'data': <dynamic>[]});
+    }
+
+    if (options.method == 'GET' && path.contains('/notifications/status')) {
+      return _ok({
+        'success': true,
+        'data': {'fcmConfigured': false},
       });
     }
 

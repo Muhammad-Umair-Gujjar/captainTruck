@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/glass_panel.dart';
 import '../data/dispatch_models.dart';
@@ -20,60 +21,49 @@ const _filters = <(String label, String? value)>[
 ];
 
 class MyRequestsPage extends StatelessWidget {
-  const MyRequestsPage({super.key});
+  const MyRequestsPage({super.key, this.embedded = false});
+
+  /// When true (bottom-nav tab), use Figma “My bookings” chrome without a stack push.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My requests')),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFFFF7ED),
-                  Color(0xFFE0E7FF),
-                  Color(0xFFCCFBF1),
-                ],
-              ),
-            ),
-          ),
-          SafeArea(
-            child: BlocBuilder<MyRequestsBloc, MyRequestsState>(
-              builder: (context, state) {
-                return Column(
-                  children: [
-                    SizedBox(
-                      height: 48,
-                      child: ListView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        children: [
-                          for (final (label, value) in _filters)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: FilterChip(
-                                label: Text(label),
-                                selected: state.statusFilter == value,
-                                onSelected: (_) => context
-                                    .read<MyRequestsBloc>()
-                                    .add(MyRequestsFilterChanged(value)),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    Expanded(child: _body(context, state)),
-                  ],
-                );
-              },
-            ),
-          ),
-        ],
+      backgroundColor: AppColors.canvas,
+      appBar: AppBar(
+        title: Text(embedded ? 'My bookings' : 'My requests'),
+        automaticallyImplyLeading: !embedded,
+      ),
+      body: SafeArea(
+        child: BlocBuilder<MyRequestsBloc, MyRequestsState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                SizedBox(
+                  height: 48,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    children: [
+                      for (final (label, value) in _filters)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: FilterChip(
+                            label: Text(label),
+                            selected: state.statusFilter == value,
+                            onSelected: (_) => context
+                                .read<MyRequestsBloc>()
+                                .add(MyRequestsFilterChanged(value)),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Expanded(child: _body(context, state)),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

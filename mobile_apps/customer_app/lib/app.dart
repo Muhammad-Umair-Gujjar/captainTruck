@@ -112,6 +112,7 @@ class CaptainTruckCustomerApp extends StatelessWidget {
             create: (context) => HealthBloc(context.read<HealthRepository>()),
           ),
           BlocProvider(
+            lazy: false,
             create: (context) =>
                 TruckTypesBloc(context.read<TruckTypesRepository>())
                   ..add(const TruckTypesStarted()),
