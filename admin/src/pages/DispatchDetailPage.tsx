@@ -1,6 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { StatusBadge } from '@/components/StatusBadge';
+import {
+  Alert,
+  Button,
+  Card,
+  Field,
+  PageHeader,
+  SelectField,
+  TextAreaField,
+} from '@/components/ui';
 import { useAuthed } from '@/hooks/useAuthed';
 import { ApiError } from '@/lib/api';
 import {
@@ -107,15 +116,22 @@ export function DispatchDetailPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-ink-muted">Loading dispatch…</p>;
+    return (
+      <p className="text-sm text-muted">Loading dispatch…</p>
+    );
   }
   if (error || !dispatch) {
     return (
-      <div>
-        <Link to="/dispatches" className="text-sm text-accent-strong hover:underline">
+      <div className="mx-auto max-w-4xl">
+        <Link
+          to="/dispatches"
+          className="text-sm font-semibold text-orange-deep hover:underline"
+        >
           ← Dispatches
         </Link>
-        <p className="mt-4 text-sm text-danger">{error ?? 'Not found'}</p>
+        <Alert tone="danger" className="mt-4">
+          {error ?? 'Not found'}
+        </Alert>
       </div>
     );
   }
@@ -127,54 +143,65 @@ export function DispatchDetailPage() {
   );
 
   return (
-    <div className="max-w-4xl">
-      <Link to="/dispatches" className="text-sm text-accent-strong hover:underline">
+    <div className="mx-auto max-w-4xl">
+      <Link
+        to="/dispatches"
+        className="text-sm font-semibold text-orange-deep hover:underline"
+      >
         ← Dispatches
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h2 className="text-2xl font-semibold tracking-tight">Dispatch</h2>
-        <StatusBadge status={dispatch.status} />
-      </div>
-      <p className="mt-1 font-mono text-xs text-ink-muted">{dispatch.id}</p>
+
+      <PageHeader
+        className="mt-3"
+        title="Dispatch"
+        description={dispatch.id}
+        actions={<StatusBadge status={dispatch.status} />}
+      />
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <section className="rounded-xl border border-line bg-panel p-5">
-          <h3 className="text-sm font-semibold">Customer</h3>
-          <p className="mt-2 font-medium">{dispatch.customer?.fullName ?? '—'}</p>
-          <p className="text-sm text-ink-muted">{dispatch.customer?.email}</p>
-          <p className="text-sm text-ink-muted">{dispatch.customer?.phone ?? ''}</p>
-        </section>
-        <section className="rounded-xl border border-line bg-panel p-5">
-          <h3 className="text-sm font-semibold">Truck</h3>
-          <p className="mt-2 font-medium">
+        <Card>
+          <h3 className="text-sm font-semibold text-ink">Customer</h3>
+          <p className="mt-2 font-semibold">
+            {dispatch.customer?.fullName ?? '—'}
+          </p>
+          <p className="text-sm text-muted">{dispatch.customer?.email}</p>
+          <p className="text-sm text-muted">{dispatch.customer?.phone ?? ''}</p>
+        </Card>
+        <Card>
+          <h3 className="text-sm font-semibold text-ink">Truck</h3>
+          <p className="mt-2 font-semibold">
             {dispatch.truckType?.name ?? dispatch.truckType?.code ?? '—'}
           </p>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-muted">
             Count {dispatch.truckCount}
             {dispatch.truckCount > 1
               ? ' — one lead driver (FYP policy)'
               : ''}
           </p>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-muted">
             Payment {dispatch.paymentMethod.replace(/_/g, ' ').toLowerCase()}
           </p>
-        </section>
+        </Card>
       </div>
 
-      <section className="mt-4 rounded-xl border border-line bg-panel p-5">
-        <h3 className="text-sm font-semibold">Route</h3>
+      <Card className="mt-4">
+        <h3 className="text-sm font-semibold text-ink">Route</h3>
         <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-ink-muted">Pickup</dt>
-            <dd>{dispatch.pickupAddress}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Pickup
+            </dt>
+            <dd className="mt-1">{dispatch.pickupAddress}</dd>
           </div>
           <div>
-            <dt className="text-ink-muted">Dropoff</dt>
-            <dd>{dispatch.dropoffAddress}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Dropoff
+            </dt>
+            <dd className="mt-1">{dispatch.dropoffAddress}</dd>
           </div>
         </dl>
         {selected ? (
-          <p className="mt-3 text-sm text-ink-muted">
+          <p className="mt-3 text-sm text-muted">
             Selected: {formatKm(selected.distanceMeters)}
             {selected.durationSeconds != null
               ? ` · ${formatMinutes(selected.durationSeconds)}`
@@ -182,87 +209,93 @@ export function DispatchDetailPage() {
             {' · '}AI cost {formatPkrCents(selected.aiCostCents)}
           </p>
         ) : (
-          <p className="mt-3 text-sm text-ink-muted">No selected route.</p>
+          <p className="mt-3 text-sm text-muted">No selected route.</p>
         )}
         {dispatch.notes ? (
           <p className="mt-3 text-sm">
-            <span className="text-ink-muted">Notes: </span>
+            <span className="text-muted">Notes: </span>
             {dispatch.notes}
           </p>
         ) : null}
-      </section>
+      </Card>
 
       {bill ? (
-        <section className="mt-4 rounded-xl border border-line bg-panel p-5">
-          <h3 className="text-sm font-semibold">Bill (server)</h3>
+        <Card className="mt-4">
+          <h3 className="text-sm font-semibold text-ink">Bill (server)</h3>
           {bill.flaggedOutlier ? (
-            <p className="mt-2 text-sm text-warn">
+            <Alert tone="warning" className="mt-3">
               AI cost flagged as outlier vs distance — review before assign.
-            </p>
+            </Alert>
           ) : null}
           <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             <div>
-              <dt className="text-ink-muted">Locked base</dt>
-              <dd className="font-mono">{formatPkrCents(bill.lockedBaseRateCents)}</dd>
+              <dt className="text-xs text-muted">Locked base</dt>
+              <dd className="font-mono font-semibold">
+                {formatPkrCents(bill.lockedBaseRateCents)}
+              </dd>
             </div>
             <div>
-              <dt className="text-ink-muted">AI trip</dt>
-              <dd className="font-mono">{formatPkrCents(bill.aiTripCostCents)}</dd>
+              <dt className="text-xs text-muted">AI trip</dt>
+              <dd className="font-mono font-semibold">
+                {formatPkrCents(bill.aiTripCostCents)}
+              </dd>
             </div>
             <div>
-              <dt className="text-ink-muted">Per truck</dt>
-              <dd className="font-mono">{formatPkrCents(bill.perTruckCents)}</dd>
+              <dt className="text-xs text-muted">Per truck</dt>
+              <dd className="font-mono font-semibold">
+                {formatPkrCents(bill.perTruckCents)}
+              </dd>
             </div>
             <div>
-              <dt className="text-ink-muted">Total</dt>
-              <dd className="font-semibold">{formatPkrCents(bill.totalBillCents)}</dd>
+              <dt className="text-xs text-muted">Total</dt>
+              <dd className="font-semibold text-orange-deep">
+                {formatPkrCents(bill.totalBillCents)}
+              </dd>
             </div>
           </dl>
-        </section>
+        </Card>
       ) : null}
 
       {dispatch.trip ? (
-        <section className="mt-4 rounded-xl border border-line bg-panel p-5">
-          <h3 className="text-sm font-semibold">Assignment</h3>
+        <Card className="mt-4">
+          <h3 className="text-sm font-semibold text-ink">Assignment</h3>
           <p className="mt-2 text-sm">
             {dispatch.trip.driver?.fullName ?? dispatch.trip.driverId} ·{' '}
             <Link
               to={`/trips/${dispatch.trip.id}`}
-              className="font-mono text-xs text-accent-strong hover:underline"
+              className="font-mono text-xs font-semibold text-orange-deep hover:underline"
             >
               {dispatch.trip.id}
             </Link>
           </p>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-muted">
             Trip status {dispatch.trip.status.replace(/_/g, ' ').toLowerCase()}
             {dispatch.trip.driver?.driverProfile?.vehiclePlate
               ? ` · ${dispatch.trip.driver.driverProfile.vehiclePlate}`
               : ''}
           </p>
-        </section>
+        </Card>
       ) : null}
 
       {dispatch.rejectionReason ? (
-        <p className="mt-4 text-sm text-danger">
+        <Alert tone="danger" className="mt-4">
           Rejection reason: {dispatch.rejectionReason}
-        </p>
+        </Alert>
       ) : null}
 
       {canDecide ? (
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {dispatch.status === 'PENDING_ADMIN' ? (
-            <form
-              onSubmit={onApprove}
-              className="rounded-xl border border-line bg-panel p-5 flex flex-col gap-3"
-            >
-              <h3 className="text-sm font-semibold">Approve & assign</h3>
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Lead driver</span>
-                <select
+            <Card>
+              <form onSubmit={onApprove} className="flex flex-col gap-3">
+                <h3 className="text-sm font-semibold text-ink">
+                  Approve & assign
+                </h3>
+                <SelectField
+                  label="Lead driver"
                   required
                   value={driverId}
                   onChange={(e) => setDriverId(e.target.value)}
-                  className="rounded-md border border-line bg-white px-3 py-2"
                 >
                   <option value="">Select driver…</option>
                   {availableDrivers.map((d) => (
@@ -274,68 +307,66 @@ export function DispatchDetailPage() {
                       {d.driverProfile?.isAvailable === false ? ' (busy)' : ''}
                     </option>
                   ))}
-                </select>
-              </label>
-              {availableDrivers.length === 0 ? (
-                <p className="text-xs text-ink-muted">
-                  No available active drivers. Create one in Users (A4).
-                </p>
-              ) : null}
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Note (optional)</span>
-                <input
+                </SelectField>
+                {availableDrivers.length === 0 ? (
+                  <p className="text-xs text-muted">
+                    No available active drivers. Create one in Users.
+                  </p>
+                ) : null}
+                <Field
+                  label="Note (optional)"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   maxLength={500}
-                  className="rounded-md border border-line bg-white px-3 py-2"
                 />
-              </label>
-              <button
-                type="submit"
-                disabled={busy !== null || !driverId}
-                className="mt-1 rounded-md bg-ink px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-              >
-                {busy === 'approve' ? 'Assigning…' : 'Approve & assign'}
-              </button>
-            </form>
+                <Button
+                  type="submit"
+                  disabled={busy !== null || !driverId}
+                  loading={busy === 'approve'}
+                  loadingLabel="Assigning…"
+                >
+                  Approve & assign
+                </Button>
+              </form>
+            </Card>
           ) : (
-            <div className="rounded-xl border border-line bg-panel p-5 text-sm text-ink-muted">
-              Already assigned. Reject below to unassign.
-            </div>
+            <Card>
+              <p className="text-sm text-muted">
+                Already assigned. Reject below to unassign.
+              </p>
+            </Card>
           )}
 
-          <form
-            onSubmit={onReject}
-            className="rounded-xl border border-line bg-panel p-5 flex flex-col gap-3"
-          >
-            <h3 className="text-sm font-semibold">Reject</h3>
-            <label className="flex flex-col gap-1.5 text-sm">
-              <span className="font-medium">Reason (min 3 characters)</span>
-              <textarea
+          <Card>
+            <form onSubmit={onReject} className="flex flex-col gap-3">
+              <h3 className="text-sm font-semibold text-ink">Reject</h3>
+              <TextAreaField
+                label="Reason (min 3 characters)"
                 required
                 minLength={3}
                 maxLength={500}
                 rows={4}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="rounded-md border border-line bg-white px-3 py-2"
               />
-            </label>
-            <button
-              type="submit"
-              disabled={busy !== null || reason.trim().length < 3}
-              className="mt-1 rounded-md border border-danger px-4 py-2 text-sm font-medium text-danger disabled:opacity-50"
-            >
-              {busy === 'reject' ? 'Rejecting…' : 'Reject dispatch'}
-            </button>
-          </form>
+              <Button
+                type="submit"
+                variant="danger"
+                disabled={busy !== null || reason.trim().length < 3}
+                loading={busy === 'reject'}
+                loadingLabel="Rejecting…"
+              >
+                Reject dispatch
+              </Button>
+            </form>
+          </Card>
         </div>
       ) : null}
 
       {actionError ? (
-        <p className="mt-4 text-sm text-danger" role="alert">
+        <Alert tone="danger" className="mt-4">
           {actionError}
-        </p>
+        </Alert>
       ) : null}
     </div>
   );

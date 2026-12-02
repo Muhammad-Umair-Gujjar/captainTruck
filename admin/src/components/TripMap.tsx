@@ -24,8 +24,8 @@ const truckIcon = L.divIcon({
   className: '',
   html: `<div style="
     width:18px;height:18px;border-radius:9999px;
-    background:#d97706;border:2px solid #fff;
-    box-shadow:0 1px 4px rgba(15,23,42,.35);
+    background:#f36f2b;border:2px solid #fff;
+    box-shadow:0 1px 4px rgba(11,31,53,.35);
   "></div>`,
   iconSize: [18, 18],
   iconAnchor: [9, 9],
@@ -85,7 +85,7 @@ export function TripMap({ pickup, dropoff, live, className }: Props) {
     <div
       className={
         className ??
-        'h-[420px] w-full overflow-hidden rounded-xl border border-line'
+        'h-[420px] w-full overflow-hidden rounded-2xl border border-line'
       }
     >
       <MapContainer
@@ -104,7 +104,7 @@ export function TripMap({ pickup, dropoff, live, className }: Props) {
         {routeLine.length === 2 ? (
           <Polyline
             positions={routeLine}
-            pathOptions={{ color: '#64748b', weight: 3, dashArray: '6 8' }}
+            pathOptions={{ color: '#0b1f35', weight: 3, dashArray: '6 8', opacity: 0.65 }}
           />
         ) : null}
         {live ? (

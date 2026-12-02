@@ -102,8 +102,13 @@ Centralize in `src/index.css` `@theme` (and optionally `src/styles/tokens.css`).
 |------:|--------|
 | AU0 | Complete — brand tokens in `@theme`, `components/ui/*` primitives, StatusBadge soft tones |
 | AU1 | Complete — Login navy atmosphere + brand lockup + orange CTA; AuthContext unchanged |
-| AU2–AU8 | Locked until prior phase approved |
+| AU2 | Complete — Navy sidebar, orange active nav, CT brand, mobile drawer + Sign out; routes unchanged |
+| AU3 | Complete — Dashboard KPIs, compact API health strip, shortcut cards; fetch logic unchanged |
+| AU4 | Complete — Dispatches list/detail with Tabs/DataTable/EmptyState + Field/Button forms |
+| AU5 | Complete — Trips list/detail + live chip + map Card; TripMap brand colors; useTripLive unchanged |
+| AU6 | Complete — Users filters/search/table + detail enable/disable + create driver form |
+| AU7–AU8 | Locked until prior phase approved |
 
 ## Next action
 
-Smoke AU1 (open `/login` — navy backdrop, orange Sign in). Approve **AU2** for app shell.
+Smoke AU6 (Users → filter/search → detail → Create driver). Approve **AU7** for truck types.

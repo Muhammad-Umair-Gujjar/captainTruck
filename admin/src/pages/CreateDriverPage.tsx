@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Alert, Button, Card, Field, PageHeader } from '@/components/ui';
 import { useAuthed } from '@/hooks/useAuthed';
 import { ApiError } from '@/lib/api';
 import { createDriver } from '@/lib/users-api';
@@ -42,93 +43,72 @@ export function CreateDriverPage() {
   }
 
   return (
-    <div className="max-w-lg">
-      <Link to="/users" className="text-sm text-accent-strong hover:underline">
+    <div className="mx-auto max-w-lg">
+      <Link
+        to="/users"
+        className="text-sm font-semibold text-orange-deep hover:underline"
+      >
         ← Users
       </Link>
-      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-        Phase A4
-      </p>
-      <h2 className="mt-1 text-2xl font-semibold tracking-tight">
-        Create driver
-      </h2>
-      <p className="mt-2 text-sm text-ink-muted">
-        Drivers cannot self-register — admin creates the account.
-      </p>
 
-      <form
-        onSubmit={onSubmit}
-        className="mt-6 flex flex-col gap-3 rounded-xl border border-line bg-panel p-5"
-      >
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium">Full name</span>
-          <input
+      <PageHeader
+        className="mt-3"
+        eyebrow="Accounts"
+        title="Create driver"
+        description="Drivers cannot self-register — admin creates the account."
+      />
+
+      <Card className="mt-6">
+        <form onSubmit={onSubmit} className="flex flex-col gap-3">
+          <Field
+            label="Full name"
             required
             minLength={2}
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="rounded-md border border-line bg-white px-3 py-2"
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium">Email</span>
-          <input
+          <Field
+            label="Email"
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-md border border-line bg-white px-3 py-2"
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium">Password (min 8)</span>
-          <input
+          <Field
+            label="Password (min 8)"
             type="password"
             required
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="rounded-md border border-line bg-white px-3 py-2"
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium">Phone (optional)</span>
-          <input
+          <Field
+            label="Phone (optional)"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+92300…"
-            className="rounded-md border border-line bg-white px-3 py-2"
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium">License # (optional)</span>
-          <input
+          <Field
+            label="License # (optional)"
             value={licenseNumber}
             onChange={(e) => setLicenseNumber(e.target.value)}
-            className="rounded-md border border-line bg-white px-3 py-2"
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium">Vehicle plate (optional)</span>
-          <input
+          <Field
+            label="Vehicle plate (optional)"
             value={vehiclePlate}
             onChange={(e) => setVehiclePlate(e.target.value)}
-            className="rounded-md border border-line bg-white px-3 py-2"
           />
-        </label>
-        {error ? (
-          <p className="text-sm text-danger" role="alert">
-            {error}
-          </p>
-        ) : null}
-        <button
-          type="submit"
-          disabled={pending}
-          className="mt-2 rounded-md bg-ink px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50"
-        >
-          {pending ? 'Creating…' : 'Create driver'}
-        </button>
-      </form>
+          {error ? <Alert tone="danger">{error}</Alert> : null}
+          <Button
+            type="submit"
+            className="mt-2"
+            loading={pending}
+            loadingLabel="Creating…"
+          >
+            Create driver
+          </Button>
+        </form>
+      </Card>
     </div>
   );
 }

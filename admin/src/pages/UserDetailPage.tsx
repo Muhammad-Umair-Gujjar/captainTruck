@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { StatusBadge } from '@/components/StatusBadge';
+import { Alert, Button, Card, PageHeader } from '@/components/ui';
 import { useAuthed } from '@/hooks/useAuthed';
 import { ApiError } from '@/lib/api';
 import { getUser, updateUserStatus } from '@/lib/users-api';
@@ -58,102 +59,121 @@ export function UserDetailPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-ink-muted">Loading user…</p>;
+    return <p className="text-sm text-muted">Loading user…</p>;
   }
   if (error || !user) {
     return (
-      <div>
-        <Link to="/users" className="text-sm text-accent-strong hover:underline">
+      <div className="mx-auto max-w-2xl">
+        <Link
+          to="/users"
+          className="text-sm font-semibold text-orange-deep hover:underline"
+        >
           ← Users
         </Link>
-        <p className="mt-4 text-sm text-danger">{error ?? 'Not found'}</p>
+        <Alert tone="danger" className="mt-4">
+          {error ?? 'Not found'}
+        </Alert>
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl">
-      <Link to="/users" className="text-sm text-accent-strong hover:underline">
+    <div className="mx-auto max-w-2xl">
+      <Link
+        to="/users"
+        className="text-sm font-semibold text-orange-deep hover:underline"
+      >
         ← Users
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h2 className="text-2xl font-semibold tracking-tight">{user.fullName}</h2>
-        <StatusBadge status={user.status} />
-        <span className="rounded-full border border-line px-2 py-0.5 text-xs capitalize text-ink-muted">
-          {user.role.toLowerCase()}
-        </span>
-      </div>
-      <p className="mt-1 font-mono text-xs text-ink-muted">{user.id}</p>
 
-      <section className="mt-6 rounded-xl border border-line bg-panel p-5 text-sm">
+      <PageHeader
+        className="mt-3"
+        title={user.fullName}
+        description={user.id}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge status={user.status} />
+            <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-xs font-semibold capitalize text-muted">
+              {user.role.toLowerCase()}
+            </span>
+          </div>
+        }
+      />
+
+      <Card className="mt-6 text-sm">
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
-            <dt className="text-ink-muted">Email</dt>
-            <dd className="font-mono">{user.email}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Email
+            </dt>
+            <dd className="mt-1 font-mono">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-ink-muted">Phone</dt>
-            <dd>{user.phone ?? '—'}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Phone
+            </dt>
+            <dd className="mt-1">{user.phone ?? '—'}</dd>
           </div>
           <div>
-            <dt className="text-ink-muted">Created</dt>
-            <dd>{new Date(user.createdAt).toLocaleString()}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Created
+            </dt>
+            <dd className="mt-1">{new Date(user.createdAt).toLocaleString()}</dd>
           </div>
         </dl>
-      </section>
+      </Card>
 
       {user.driverProfile ? (
-        <section className="mt-4 rounded-xl border border-line bg-panel p-5 text-sm">
-          <h3 className="font-semibold">Driver profile</h3>
+        <Card className="mt-4 text-sm">
+          <h3 className="font-semibold text-ink">Driver profile</h3>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
-              <dt className="text-ink-muted">Plate</dt>
-              <dd>{user.driverProfile.vehiclePlate ?? '—'}</dd>
+              <dt className="text-xs text-muted">Plate</dt>
+              <dd className="font-semibold">
+                {user.driverProfile.vehiclePlate ?? '—'}
+              </dd>
             </div>
             <div>
-              <dt className="text-ink-muted">License</dt>
-              <dd>{user.driverProfile.licenseNumber ?? '—'}</dd>
+              <dt className="text-xs text-muted">License</dt>
+              <dd className="font-semibold">
+                {user.driverProfile.licenseNumber ?? '—'}
+              </dd>
             </div>
             <div>
-              <dt className="text-ink-muted">Availability</dt>
-              <dd>
-                {user.driverProfile.isAvailable ? 'Available' : 'Busy / unavailable'}
+              <dt className="text-xs text-muted">Availability</dt>
+              <dd className="font-semibold">
+                {user.driverProfile.isAvailable
+                  ? 'Available'
+                  : 'Busy / unavailable'}
               </dd>
             </div>
             {user.driverProfile.adminNotes ? (
               <div className="sm:col-span-2">
-                <dt className="text-ink-muted">Admin notes</dt>
+                <dt className="text-xs text-muted">Admin notes</dt>
                 <dd>{user.driverProfile.adminNotes}</dd>
               </div>
             ) : null}
           </dl>
-        </section>
+        </Card>
       ) : null}
 
       <div className="mt-6">
-        <button
+        <Button
           type="button"
+          variant={user.status === 'ACTIVE' ? 'danger' : 'primary'}
           disabled={busy}
+          loading={busy}
+          loadingLabel="Updating…"
           onClick={() => void toggleStatus()}
-          className={[
-            'rounded-md px-4 py-2 text-sm font-medium disabled:opacity-50',
-            user.status === 'ACTIVE'
-              ? 'border border-danger text-danger'
-              : 'bg-ink text-white',
-          ].join(' ')}
         >
-          {busy
-            ? 'Updating…'
-            : user.status === 'ACTIVE'
-              ? 'Disable account'
-              : 'Enable account'}
-        </button>
+          {user.status === 'ACTIVE' ? 'Disable account' : 'Enable account'}
+        </Button>
         {actionError ? (
-          <p className="mt-3 text-sm text-danger" role="alert">
+          <Alert tone="danger" className="mt-3">
             {actionError}
-          </p>
+          </Alert>
         ) : null}
-        <p className="mt-2 text-xs text-ink-muted">
+        <p className="mt-2 text-xs text-muted">
           Last active admin cannot be disabled (USER_005). Drivers with active
           trips cannot be disabled (USER_006).
         </p>

@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { StatusBadge } from '@/components/StatusBadge';
 import { TripMap } from '@/components/TripMap';
+import { Alert, Card, PageHeader } from '@/components/ui';
 import { useAuthed } from '@/hooks/useAuthed';
 import { useTripLive } from '@/hooks/useTripLive';
 import { ApiError } from '@/lib/api';
+import { cn } from '@/lib/cn';
 import { formatPkrCents } from '@/lib/money';
 import { getTrip } from '@/lib/trips-api';
 import type { Trip } from '@/lib/types';
@@ -43,15 +45,20 @@ export function TripDetailPage() {
   const displayStatus = live.status ?? trip?.status ?? '';
 
   if (loading) {
-    return <p className="text-sm text-ink-muted">Loading trip…</p>;
+    return <p className="text-sm text-muted">Loading trip…</p>;
   }
   if (error || !trip) {
     return (
-      <div>
-        <Link to="/trips" className="text-sm text-accent-strong hover:underline">
+      <div className="mx-auto max-w-5xl">
+        <Link
+          to="/trips"
+          className="text-sm font-semibold text-orange-deep hover:underline"
+        >
           ← Trips
         </Link>
-        <p className="mt-4 text-sm text-danger">{error ?? 'Not found'}</p>
+        <Alert tone="danger" className="mt-4">
+          {error ?? 'Not found'}
+        </Alert>
       </div>
     );
   }
@@ -67,82 +74,101 @@ export function TripDetailPage() {
       : null;
 
   return (
-    <div className="max-w-5xl">
-      <Link to="/trips" className="text-sm text-accent-strong hover:underline">
+    <div className="mx-auto max-w-5xl">
+      <Link
+        to="/trips"
+        className="text-sm font-semibold text-orange-deep hover:underline"
+      >
         ← Trips
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h2 className="text-2xl font-semibold tracking-tight">Trip</h2>
-        {displayStatus ? <StatusBadge status={displayStatus} /> : null}
-        <span
-          className={[
-            'text-xs font-mono px-2 py-0.5 rounded-full border',
-            live.connected
-              ? 'border-emerald-200 bg-emerald-50 text-ok'
-              : 'border-line bg-slate-50 text-ink-muted',
-          ].join(' ')}
-        >
-          {live.connected ? 'live' : 'offline'}
-        </span>
-      </div>
-      <p className="mt-1 font-mono text-xs text-ink-muted">{trip.id}</p>
+
+      <PageHeader
+        className="mt-3"
+        title="Trip"
+        description={trip.id}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {displayStatus ? <StatusBadge status={displayStatus} /> : null}
+            <span
+              className={cn(
+                'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold',
+                live.connected
+                  ? 'border-green/25 bg-green-soft text-green'
+                  : 'border-line bg-canvas text-muted',
+              )}
+            >
+              {live.connected ? 'Live' : 'Offline'}
+            </span>
+          </div>
+        }
+      />
+
       {live.error ? (
-        <p className="mt-2 text-sm text-danger">{live.error}</p>
+        <Alert tone="danger" className="mt-4">
+          {live.error}
+        </Alert>
       ) : null}
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <section className="rounded-xl border border-line bg-panel p-5">
-          <h3 className="text-sm font-semibold">Driver</h3>
-          <p className="mt-2 font-medium">
+        <Card>
+          <h3 className="text-sm font-semibold text-ink">Driver</h3>
+          <p className="mt-2 font-semibold">
             {trip.driver?.fullName ?? trip.driverId}
           </p>
-          <p className="text-sm text-ink-muted">{trip.driver?.phone ?? ''}</p>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-muted">{trip.driver?.phone ?? ''}</p>
+          <p className="font-mono text-sm text-muted">
             {trip.driver?.driverProfile?.vehiclePlate ?? ''}
           </p>
-        </section>
-        <section className="rounded-xl border border-line bg-panel p-5">
-          <h3 className="text-sm font-semibold">Customer</h3>
-          <p className="mt-2 font-medium">
-            {req?.customer?.fullName ?? '—'}
-          </p>
-          <p className="text-sm text-ink-muted">{req?.customer?.phone ?? ''}</p>
+        </Card>
+        <Card>
+          <h3 className="text-sm font-semibold text-ink">Customer</h3>
+          <p className="mt-2 font-semibold">{req?.customer?.fullName ?? '—'}</p>
+          <p className="text-sm text-muted">{req?.customer?.phone ?? ''}</p>
           <Link
             to={`/dispatches/${trip.requestId}`}
-            className="mt-2 inline-block text-sm text-accent-strong hover:underline"
+            className="mt-3 inline-block text-sm font-semibold text-orange-deep hover:underline"
           >
             Open dispatch
           </Link>
-        </section>
+        </Card>
       </div>
 
-      <section className="mt-4 rounded-xl border border-line bg-panel p-5">
-        <h3 className="text-sm font-semibold">Route</h3>
+      <Card className="mt-4">
+        <h3 className="text-sm font-semibold text-ink">Route</h3>
         <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-ink-muted">Pickup</dt>
-            <dd>{req?.pickupAddress ?? '—'}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Pickup
+            </dt>
+            <dd className="mt-1">{req?.pickupAddress ?? '—'}</dd>
           </div>
           <div>
-            <dt className="text-ink-muted">Dropoff</dt>
-            <dd>{req?.dropoffAddress ?? '—'}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Dropoff
+            </dt>
+            <dd className="mt-1">{req?.dropoffAddress ?? '—'}</dd>
           </div>
         </dl>
         {trip.finalBillCents != null ? (
           <p className="mt-3 text-sm">
             Final bill{' '}
-            <span className="font-semibold">
+            <span className="font-semibold text-orange-deep">
               {formatPkrCents(trip.finalBillCents)}
             </span>
           </p>
         ) : null}
-      </section>
+      </Card>
 
-      <section className="mt-4">
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold">Live map (OSM)</h3>
+      <Card className="mt-4" padded={false}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-4">
+          <div>
+            <h3 className="text-sm font-semibold text-ink">Live map (OSM)</h3>
+            <p className="mt-0.5 text-xs text-muted">
+              Socket.IO GPS overlay · same realtime wiring
+            </p>
+          </div>
           {live.location ? (
-            <p className="text-xs font-mono text-ink-muted">
+            <p className="font-mono text-xs text-muted">
               {live.location.lat.toFixed(5)}, {live.location.lng.toFixed(5)}
               {live.location.stale ? ' · stale' : ''}
               {live.location.sealed ? ' · sealed' : ''}
@@ -150,15 +176,16 @@ export function TripDetailPage() {
               {new Date(live.location.updatedAt).toLocaleTimeString()}
             </p>
           ) : (
-            <p className="text-xs text-ink-muted">Waiting for GPS…</p>
+            <p className="text-xs text-muted">Waiting for GPS…</p>
           )}
         </div>
         <TripMap
           pickup={pickup}
           dropoff={dropoff}
           live={live.location}
+          className="h-[420px] w-full overflow-hidden rounded-b-2xl"
         />
-      </section>
+      </Card>
     </div>
   );
 }

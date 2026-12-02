@@ -1,17 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '@/components/StatusBadge';
+import {
+  Alert,
+  DataTable,
+  DataTableHead,
+  DataTableRow,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  Tabs,
+} from '@/components/ui';
 import { useAuthed } from '@/hooks/useAuthed';
 import { ApiError } from '@/lib/api';
 import { listAdminTrips } from '@/lib/trips-api';
 import type { PageMeta, Trip } from '@/lib/types';
 
-const TABS = [
-  { id: 'active', label: 'Active' },
-  { id: 'all', label: 'All' },
-] as const;
-
-type Tab = (typeof TABS)[number]['id'];
+type Tab = 'active' | 'all';
 
 export function TripsPage() {
   const { withToken } = useAuthed();
@@ -53,133 +58,110 @@ export function TripsPage() {
   }, [page, tab, withToken]);
 
   return (
-    <div className="max-w-5xl">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-        Phase A3
-      </p>
-      <h2 className="mt-1 text-2xl font-semibold tracking-tight">Trips</h2>
-      <p className="mt-2 text-sm text-ink-muted">
-        Active assignments and live GPS on OpenStreetMap.
-      </p>
+    <div className="mx-auto max-w-5xl">
+      <PageHeader
+        eyebrow="Live ops"
+        title="Trips"
+        description="Active assignments and live GPS on OpenStreetMap."
+      />
 
-      <div className="mt-6 flex gap-1 border-b border-line">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => {
-              setTab(t.id);
-              setPage(1);
-            }}
-            className={[
-              'px-3 py-2 text-sm font-medium border-b-2 -mb-px',
-              tab === t.id
-                ? 'border-accent text-accent-strong'
-                : 'border-transparent text-ink-muted hover:text-ink',
-            ].join(' ')}
-          >
-            {t.label}
-            {t.id === 'active' && meta && tab === 'active'
-              ? ` (${meta.total})`
-              : ''}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        className="mt-6"
+        value={tab}
+        onChange={(id) => {
+          setTab(id as Tab);
+          setPage(1);
+        }}
+        items={[
+          {
+            id: 'active',
+            label: 'Active',
+            count: tab === 'active' && meta ? meta.total : undefined,
+          },
+          { id: 'all', label: 'All' },
+        ]}
+      />
 
       {error ? (
-        <p className="mt-6 text-sm text-danger" role="alert">
+        <Alert tone="danger" className="mt-4">
           {error}
-        </p>
+        </Alert>
       ) : null}
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-line bg-panel">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-ink-muted">
+      <DataTable className="mt-4">
+        <DataTableHead>
+          <tr>
+            <th className="px-4 py-3 font-semibold">Driver</th>
+            <th className="px-4 py-3 font-semibold">Customer / route</th>
+            <th className="px-4 py-3 font-semibold">Status</th>
+            <th className="px-4 py-3 font-semibold">Started</th>
+          </tr>
+        </DataTableHead>
+        <tbody>
+          {loading ? (
             <tr>
-              <th className="px-4 py-3 font-medium">Driver</th>
-              <th className="px-4 py-3 font-medium">Customer / route</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium">Started</th>
+              <td colSpan={4} className="px-4 py-10 text-center text-muted">
+                Loading…
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr>
-                <td colSpan={4} className="px-4 py-8 text-ink-muted">
-                  Loading…
+          ) : items.length === 0 ? (
+            <tr>
+              <td colSpan={4}>
+                <EmptyState
+                  title={tab === 'active' ? 'No active trips' : 'No trips yet'}
+                  description={
+                    tab === 'active'
+                      ? 'Assigned trips in progress will appear here for live tracking.'
+                      : 'Approve a dispatch and assign a driver to create a trip.'
+                  }
+                />
+              </td>
+            </tr>
+          ) : (
+            items.map((t) => (
+              <DataTableRow key={t.id}>
+                <td className="px-4 py-3">
+                  <Link
+                    to={`/trips/${t.id}`}
+                    className="font-semibold text-ink hover:text-orange-deep"
+                  >
+                    {t.driver?.fullName ?? t.driverId}
+                  </Link>
+                  <p className="font-mono text-xs text-muted">
+                    {t.driver?.driverProfile?.vehiclePlate ?? ''}
+                  </p>
                 </td>
-              </tr>
-            ) : items.length === 0 ? (
-              <tr>
-                <td colSpan={4} className="px-4 py-8 text-ink-muted">
-                  {tab === 'active' ? 'No active trips.' : 'No trips yet.'}
+                <td className="max-w-xs px-4 py-3">
+                  <p className="truncate">
+                    {t.request?.customer?.fullName ?? '—'}
+                  </p>
+                  <p className="truncate text-xs text-muted">
+                    {t.request?.pickupAddress ?? ''}
+                    {t.request?.dropoffAddress
+                      ? ` → ${t.request.dropoffAddress}`
+                      : ''}
+                  </p>
                 </td>
-              </tr>
-            ) : (
-              items.map((t) => (
-                <tr
-                  key={t.id}
-                  className="border-t border-line hover:bg-slate-50/80"
-                >
-                  <td className="px-4 py-3">
-                    <Link
-                      to={`/trips/${t.id}`}
-                      className="font-medium text-ink hover:text-accent-strong"
-                    >
-                      {t.driver?.fullName ?? t.driverId}
-                    </Link>
-                    <p className="text-xs text-ink-muted font-mono">
-                      {t.driver?.driverProfile?.vehiclePlate ?? ''}
-                    </p>
-                  </td>
-                  <td className="px-4 py-3 max-w-xs">
-                    <p className="truncate">
-                      {t.request?.customer?.fullName ?? '—'}
-                    </p>
-                    <p className="truncate text-ink-muted text-xs">
-                      {t.request?.pickupAddress ?? ''}
-                      {t.request?.dropoffAddress
-                        ? ` → ${t.request.dropoffAddress}`
-                        : ''}
-                    </p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <StatusBadge status={t.status} />
-                  </td>
-                  <td className="px-4 py-3 text-xs text-ink-muted whitespace-nowrap">
-                    {t.startedAt
-                      ? new Date(t.startedAt).toLocaleString()
-                      : new Date(t.createdAt).toLocaleString()}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+                <td className="px-4 py-3">
+                  <StatusBadge status={t.status} />
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-xs text-muted">
+                  {t.startedAt
+                    ? new Date(t.startedAt).toLocaleString()
+                    : new Date(t.createdAt).toLocaleString()}
+                </td>
+              </DataTableRow>
+            ))
+          )}
+        </tbody>
+      </DataTable>
 
-      {meta && meta.totalPages > 1 ? (
-        <div className="mt-4 flex items-center gap-3 text-sm">
-          <button
-            type="button"
-            disabled={page <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-md border border-line px-3 py-1.5 disabled:opacity-40"
-          >
-            Previous
-          </button>
-          <span className="text-ink-muted">
-            Page {meta.page} of {meta.totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={page >= meta.totalPages}
-            onClick={() => setPage((p) => p + 1)}
-            className="rounded-md border border-line px-3 py-1.5 disabled:opacity-40"
-          >
-            Next
-          </button>
-        </div>
+      {meta ? (
+        <Pagination
+          page={meta.page}
+          totalPages={meta.totalPages}
+          onPageChange={setPage}
+        />
       ) : null}
     </div>
   );
