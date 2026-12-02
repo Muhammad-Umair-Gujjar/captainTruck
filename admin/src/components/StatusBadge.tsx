@@ -1,29 +1,40 @@
+import { cn } from '@/lib/cn';
 import { formatStatus } from '@/lib/money';
 
 const TONES: Record<string, string> = {
-  PENDING_ADMIN: 'bg-amber-50 text-accent-strong border-amber-200',
-  APPROVED_ASSIGNED: 'bg-emerald-50 text-ok border-emerald-200',
-  IN_PROGRESS: 'bg-sky-50 text-sky-800 border-sky-200',
-  COMPLETED: 'bg-slate-100 text-ink border-line',
-  REJECTED: 'bg-red-50 text-danger border-red-200',
-  CANCELLED: 'bg-slate-100 text-ink-muted border-line',
-  DRAFT: 'bg-slate-50 text-ink-muted border-line',
-  AWAITING_ROUTE_SELECTION: 'bg-amber-50/60 text-ink-muted border-amber-100',
-  ASSIGNED: 'bg-amber-50 text-accent-strong border-amber-200',
-  EN_ROUTE_PICKUP: 'bg-sky-50 text-sky-800 border-sky-200',
-  ARRIVED_PICKUP: 'bg-sky-50 text-sky-800 border-sky-200',
-  IN_TRANSIT: 'bg-sky-50 text-sky-900 border-sky-200',
-  DELIVERED: 'bg-emerald-50 text-ok border-emerald-200',
-  ACTIVE: 'bg-emerald-50 text-ok border-emerald-200',
-  DISABLED: 'bg-red-50 text-danger border-red-200',
-  PENDING: 'bg-amber-50 text-accent-strong border-amber-200',
+  PENDING_ADMIN: 'bg-amber-soft text-amber border-amber/25',
+  APPROVED_ASSIGNED: 'bg-green-soft text-green border-green/25',
+  IN_PROGRESS: 'bg-blue-soft text-blue border-blue/25',
+  COMPLETED: 'bg-canvas text-ink border-line',
+  REJECTED: 'bg-orange-soft text-danger border-danger/25',
+  CANCELLED: 'bg-canvas text-muted border-line',
+  DRAFT: 'bg-canvas text-muted border-line',
+  AWAITING_ROUTE_SELECTION: 'bg-amber-soft/70 text-amber border-amber/20',
+  ASSIGNED: 'bg-amber-soft text-amber border-amber/25',
+  EN_ROUTE_PICKUP: 'bg-blue-soft text-blue border-blue/25',
+  ARRIVED_PICKUP: 'bg-blue-soft text-blue border-blue/25',
+  IN_TRANSIT: 'bg-blue-soft text-blue border-blue/25',
+  DELIVERED: 'bg-green-soft text-green border-green/25',
+  ACTIVE: 'bg-green-soft text-green border-green/25',
+  DISABLED: 'bg-orange-soft text-danger border-danger/25',
+  PENDING: 'bg-amber-soft text-amber border-amber/25',
 };
 
-export function StatusBadge({ status }: { status: string }) {
-  const tone = TONES[status] ?? 'bg-slate-50 text-ink border-line';
+export function StatusBadge({
+  status,
+  className,
+}: {
+  status: string;
+  className?: string;
+}) {
+  const tone = TONES[status] ?? 'bg-canvas text-ink border-line';
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${tone}`}
+      className={cn(
+        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize',
+        tone,
+        className,
+      )}
     >
       {formatStatus(status)}
     </span>

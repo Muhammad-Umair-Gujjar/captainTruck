@@ -92,4 +92,4 @@ Production: set Vercel env to `https://api.yourdomain.com`. Backend `CORS_ORIGIN
 
 ## Next action
 
-Admin phases **A0–A7** complete. Deploy admin to Vercel using `admin/README.md`, then run `admin/SMOKE.md`. Flutter Customer/Driver apps remain in separate repos.
+Admin feature phases **A0–A7** complete. For visual redesign, see **`ADMIN_UI_PHASE_PLAN.md`** (AU0–AU8, UI-only).
