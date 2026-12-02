@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radii.dart';
+import '../../../core/theme/app_shadows.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/app_button.dart';
 import '../data/chat_models.dart';
 import 'bloc/chat_thread_bloc.dart';
 
 class ChatThreadPage extends StatefulWidget {
-  const ChatThreadPage({super.key});
+  const ChatThreadPage({super.key, this.title});
+
+  /// Optional display name (e.g. driver) for the app bar.
+  final String? title;
 
   @override
   State<ChatThreadPage> createState() => _ChatThreadPageState();
@@ -40,8 +47,22 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Chat with driver')),
+      backgroundColor: AppColors.canvas,
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.title ?? 'Chat with driver'),
+            Text(
+              'Trip messages',
+              style: textTheme.bodySmall?.copyWith(color: AppColors.muted),
+            ),
+          ],
+        ),
+      ),
       body: BlocConsumer<ChatThreadBloc, ChatThreadState>(
         listener: (context, state) {
           if (state.message != null) {
@@ -58,18 +79,31 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
           if (state.status == ChatThreadStatus.failure &&
               state.thread == null) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(state.message ?? 'Failed to open chat'),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: () => context
-                        .read<ChatThreadBloc>()
-                        .add(const ChatThreadStarted()),
-                    child: const Text('Retry'),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      state.message ?? 'Failed to open chat',
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.muted,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    SizedBox(
+                      width: 160,
+                      child: AppButton(
+                        label: 'Retry',
+                        expanded: false,
+                        onPressed: () => context
+                            .read<ChatThreadBloc>()
+                            .add(const ChatThreadStarted()),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             );
           }
@@ -80,36 +114,70 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
           return Column(
             children: [
               if (state.readOnly)
-                Material(
-                  color: AppTheme.accentSoft,
-                  child: const Padding(
-                    padding: EdgeInsets.all(10),
-                    child: Text(
-                      'Chat is read-only (trip completed/cancelled).',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13),
+                Container(
+                  width: double.infinity,
+                  color: AppColors.amberSoft,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: Text(
+                    'Chat is read-only — this trip is completed or cancelled.',
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: AppColors.amber,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
               Expanded(
                 child: chronological.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'Say hello to your driver',
-                          style: TextStyle(color: AppTheme.inkMuted),
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.xl),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.forum_outlined,
+                                size: 44,
+                                color: AppColors.muted.withValues(alpha: 0.45),
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                              Text(
+                                'Say hello to your driver',
+                                style: textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.xxs),
+                              Text(
+                                'Use a quick reply or type a message below.',
+                                textAlign: TextAlign.center,
+                                style: textTheme.bodySmall?.copyWith(
+                                  color: AppColors.muted,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       )
                     : ListView.builder(
                         controller: _scroll,
                         reverse: true,
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                        itemCount:
-                            chronological.length + (state.loadingMore ? 1 : 0),
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.md,
+                          AppSpacing.md,
+                          AppSpacing.md,
+                          AppSpacing.sm,
+                        ),
+                        itemCount: chronological.length +
+                            (state.loadingMore ? 1 : 0),
                         itemBuilder: (context, index) {
                           if (state.loadingMore &&
                               index == chronological.length) {
                             return const Padding(
-                              padding: EdgeInsets.all(12),
+                              padding: EdgeInsets.all(AppSpacing.sm),
                               child: Center(
                                 child: SizedBox(
                                   width: 20,
@@ -121,7 +189,7 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                               ),
                             );
                           }
-                          // reverse:true → index 0 is newest (end of chronological)
+                          // reverse:true → index 0 is newest
                           final msg = chronological[
                               chronological.length - 1 - index];
                           final mine = msg.senderId == myId;
@@ -129,66 +197,14 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                         },
                       ),
               ),
-              if (!state.readOnly) ...[
-                SizedBox(
-                  height: 44,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    children: [
-                      for (final p in kChatPresets)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ActionChip(
-                            label: Text(p),
-                            onPressed: state.sending
-                                ? null
-                                : () => context
-                                    .read<ChatThreadBloc>()
-                                    .add(ChatThreadSendPreset(p)),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _input,
-                            minLines: 1,
-                            maxLines: 4,
-                            textInputAction: TextInputAction.send,
-                            decoration: const InputDecoration(
-                              hintText: 'Message…',
-                              border: OutlineInputBorder(),
-                              isDense: true,
-                            ),
-                            onSubmitted: (_) => _send(context),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton.filled(
-                          onPressed: state.sending ? null : () => _send(context),
-                          icon: state.sending
-                              ? const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Icon(Icons.send),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+              if (!state.readOnly) _Composer(
+                input: _input,
+                sending: state.sending,
+                onSend: () => _send(context),
+                onPreset: (p) => context
+                    .read<ChatThreadBloc>()
+                    .add(ChatThreadSendPreset(p)),
+              ),
             ],
           );
         },
@@ -204,6 +220,152 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
   }
 }
 
+class _Composer extends StatelessWidget {
+  const _Composer({
+    required this.input,
+    required this.sending,
+    required this.onSend,
+    required this.onPreset,
+  });
+
+  final TextEditingController input;
+  final bool sending;
+  final VoidCallback onSend;
+  final ValueChanged<String> onPreset;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        border: const Border(top: BorderSide(color: AppColors.line)),
+        boxShadow: AppShadows.card,
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 48,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.xs,
+                ),
+                children: [
+                  for (final p in kChatPresets)
+                    Padding(
+                      padding: const EdgeInsets.only(right: AppSpacing.xs),
+                      child: ActionChip(
+                        label: Text(p),
+                        labelStyle: textTheme.labelMedium?.copyWith(
+                          color: AppColors.orangeDeep,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        backgroundColor: AppColors.orangeSoft,
+                        side: BorderSide.none,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: AppRadii.pillAll,
+                        ),
+                        onPressed: sending ? null : () => onPreset(p),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                0,
+                AppSpacing.md,
+                AppSpacing.md,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: input,
+                      minLines: 1,
+                      maxLines: 4,
+                      textInputAction: TextInputAction.send,
+                      style: textTheme.bodyMedium,
+                      decoration: InputDecoration(
+                        hintText: 'Message…',
+                        hintStyle: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.muted,
+                        ),
+                        filled: true,
+                        fillColor: AppColors.canvas,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.sm,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: AppRadii.lgAll,
+                          borderSide: const BorderSide(color: AppColors.line),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: AppRadii.lgAll,
+                          borderSide: const BorderSide(color: AppColors.line),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: AppRadii.lgAll,
+                          borderSide: const BorderSide(
+                            color: AppColors.orange,
+                            width: 1.5,
+                          ),
+                        ),
+                        isDense: true,
+                      ),
+                      onSubmitted: (_) => onSend(),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Material(
+                    color: sending ? AppColors.line : AppColors.orange,
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: sending ? null : onSend,
+                      child: SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: Center(
+                          child: sending
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.2,
+                                    color: AppColors.orange,
+                                  ),
+                                )
+                              : const Icon(
+                                  Icons.send_rounded,
+                                  color: AppColors.white,
+                                  size: 22,
+                                ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _Bubble extends StatelessWidget {
   const _Bubble({required this.message, required this.mine});
 
@@ -212,8 +374,9 @@ class _Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = mine ? AppTheme.accent : Colors.white.withValues(alpha: 0.85);
-    final fg = mine ? Colors.white : AppTheme.ink;
+    final textTheme = Theme.of(context).textTheme;
+    final bg = mine ? AppColors.orange : AppColors.white;
+    final fg = mine ? AppColors.white : AppColors.ink;
     final label = message.body?.isNotEmpty == true
         ? message.body!
         : (message.type == 'IMAGE'
@@ -225,35 +388,53 @@ class _Bubble extends StatelessWidget {
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        margin: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width * 0.78,
         ),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.only(
+            topLeft: const Radius.circular(AppRadii.md),
+            topRight: const Radius.circular(AppRadii.md),
+            bottomLeft: Radius.circular(mine ? AppRadii.md : 4),
+            bottomRight: Radius.circular(mine ? 4 : AppRadii.md),
+          ),
+          border: mine ? null : Border.all(color: AppColors.line),
+          boxShadow: mine ? null : AppShadows.card,
         ),
         child: Column(
           crossAxisAlignment:
               mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
             if (!mine && message.senderName != null)
-              Text(
-                message.senderName!,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: fg.withValues(alpha: 0.8),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Text(
+                  message.senderName!,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.muted,
+                  ),
                 ),
               ),
-            Text(label, style: TextStyle(color: fg)),
+            Text(
+              label,
+              style: textTheme.bodyMedium?.copyWith(
+                color: fg,
+                height: 1.35,
+              ),
+            ),
             const SizedBox(height: 2),
             Text(
               _time(message.createdAt),
-              style: TextStyle(
+              style: textTheme.labelSmall?.copyWith(
                 fontSize: 10,
-                color: fg.withValues(alpha: 0.7),
+                color: fg.withValues(alpha: mine ? 0.75 : 0.55),
               ),
             ),
           ],
