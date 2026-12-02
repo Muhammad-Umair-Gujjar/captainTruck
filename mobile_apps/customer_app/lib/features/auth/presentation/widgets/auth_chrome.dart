@@ -22,7 +22,7 @@ class AuthBackdrop extends StatelessWidget {
           colors: [
             AppColors.navy,
             AppColors.navy2,
-            Color(0xFF1A334F),
+            AppColors.navyMid,
           ],
         ),
       ),

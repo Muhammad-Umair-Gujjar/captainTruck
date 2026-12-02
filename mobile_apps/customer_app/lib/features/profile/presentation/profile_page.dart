@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/app_badge.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/coming_soon.dart';
-import '../../../core/widgets/glass_panel.dart';
 import '../../auth/presentation/bloc/auth_bloc.dart';
 import '../../bootstrap/presentation/bootstrap_page.dart';
 import '../../health/presentation/bloc/health_bloc.dart';
@@ -48,10 +48,21 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       backgroundColor: AppColors.canvas,
       appBar: AppBar(
-        title: Text(widget.embedded ? 'Profile' : 'My profile'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.embedded ? 'Profile' : 'My profile'),
+            Text(
+              'Account and preferences',
+              style: textTheme.bodySmall?.copyWith(color: AppColors.muted),
+            ),
+          ],
+        ),
         automaticallyImplyLeading: !widget.embedded,
       ),
       body: SafeArea(
@@ -77,69 +88,57 @@ class _ProfilePageState extends State<ProfilePage> {
             }
             if (state.status == ProfileStatus.failure && state.user == null) {
               return Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(state.message ?? 'Failed to load profile'),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () => context
-                          .read<ProfileBloc>()
-                          .add(const ProfileStarted()),
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              );
-            }
-
-            final user = state.user;
-
-            return ListView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              children: [
-                AppCard(
-                  child: Row(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      CircleAvatar(
-                        radius: 28,
-                        backgroundColor: AppColors.navy,
-                        child: Text(
-                          (user?.fullName.isNotEmpty == true
-                                  ? user!.fullName[0]
-                                  : '?')
-                              .toUpperCase(),
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 22,
-                          ),
+                      Text(
+                        state.message ?? 'Failed to load profile',
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.muted,
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              user?.fullName ?? 'Customer',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.copyWith(fontWeight: FontWeight.w800),
-                            ),
-                            Text(
-                              user?.email ?? '',
-                              style: const TextStyle(color: AppColors.muted),
-                            ),
-                          ],
+                      const SizedBox(height: AppSpacing.md),
+                      SizedBox(
+                        width: 160,
+                        child: AppButton(
+                          label: 'Retry',
+                          expanded: false,
+                          onPressed: () => context
+                              .read<ProfileBloc>()
+                              .add(const ProfileStarted()),
                         ),
                       ),
                     ],
                   ),
                 ),
+              );
+            }
+
+            final user = state.user;
+            final initial = (user?.fullName.isNotEmpty == true
+                    ? user!.fullName[0]
+                    : '?')
+                .toUpperCase();
+
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.xs,
+                AppSpacing.md,
+                AppSpacing.xl,
+              ),
+              children: [
+                _ProfileHero(
+                  initial: initial,
+                  fullName: user?.fullName ?? 'Customer',
+                  email: user?.email ?? '',
+                  phone: user?.phone,
+                ),
                 const SizedBox(height: AppSpacing.md),
-                GlassPanel(
+                AppCard(
                   child: Form(
                     key: _formKey,
                     child: Column(
@@ -147,14 +146,21 @@ class _ProfilePageState extends State<ProfilePage> {
                       children: [
                         Text(
                           'Update details',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
+                          style: textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          'Keep your contact info current for drivers and support.',
+                          style: textTheme.bodySmall?.copyWith(
+                            color: AppColors.muted,
+                          ),
                         ),
                         const SizedBox(height: AppSpacing.md),
                         TextFormField(
                           controller: _fullName,
+                          textCapitalization: TextCapitalization.words,
                           decoration: const InputDecoration(
                             labelText: 'Full name',
                           ),
@@ -211,16 +217,12 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                Material(
-                  color: AppColors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    side: const BorderSide(color: AppColors.line),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: [
+                AppCard(
+                  padding: EdgeInsets.zero,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Column(
+                      children: [
                       _SettingsTile(
                         icon: Icons.place_outlined,
                         title: 'Saved locations',
@@ -228,7 +230,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () =>
                             showComingSoon(context, 'Saved locations'),
                       ),
-                      const Divider(height: 1),
+                      const Divider(height: 1, indent: 56),
                       _SettingsTile(
                         icon: Icons.tune_rounded,
                         title: 'Booking preferences',
@@ -236,15 +238,17 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () =>
                             showComingSoon(context, 'Booking preferences'),
                       ),
-                      const Divider(height: 1),
+                      const Divider(height: 1, indent: 56),
                       _SettingsTile(
                         icon: Icons.notifications_none_rounded,
                         title: 'Notifications',
                         subtitle: 'Trip and offer alerts',
                         onTap: () => showComingSoon(
-                            context, 'Notification settings'),
+                          context,
+                          'Notification settings',
+                        ),
                       ),
-                      const Divider(height: 1),
+                      const Divider(height: 1, indent: 56),
                       _SettingsTile(
                         icon: Icons.lock_outline_rounded,
                         title: 'Account & privacy',
@@ -252,7 +256,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () =>
                             showComingSoon(context, 'Account & privacy'),
                       ),
-                      const Divider(height: 1),
+                      const Divider(height: 1, indent: 56),
                       _SettingsTile(
                         icon: Icons.help_outline_rounded,
                         title: 'Help & support',
@@ -260,7 +264,8 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () =>
                             showComingSoon(context, 'Help & support'),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -269,6 +274,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 AppButton(
                   label: 'API health check',
                   variant: AppButtonVariant.secondary,
+                  icon: Icons.monitor_heart_outlined,
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -284,22 +290,117 @@ class _ProfilePageState extends State<ProfilePage> {
                 AppButton(
                   label: 'Sign out',
                   variant: AppButtonVariant.secondary,
+                  icon: Icons.logout_rounded,
                   onPressed: () => context
                       .read<AuthBloc>()
                       .add(const AuthLogoutRequested()),
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.lg),
                 Text(
                   'Captain Truck · Customer',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppTheme.inkMuted,
-                      ),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppColors.muted,
+                  ),
                 ),
               ],
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _ProfileHero extends StatelessWidget {
+  const _ProfileHero({
+    required this.initial,
+    required this.fullName,
+    required this.email,
+    this.phone,
+  });
+
+  final String initial;
+  final String fullName;
+  final String email;
+  final String? phone;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final phoneLabel = (phone ?? '').trim();
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.xlAll,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.navy,
+            AppColors.navy2,
+            AppColors.navyMid,
+          ],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 32,
+                backgroundColor: AppColors.orange,
+                child: Text(
+                  initial,
+                  style: textTheme.headlineSmall?.copyWith(
+                    color: AppColors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      fullName,
+                      style: textTheme.titleLarge?.copyWith(
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      email,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.white.withValues(alpha: 0.75),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              const AppBadge(
+                label: 'Customer',
+                tone: AppBadgeTone.orange,
+              ),
+              if (phoneLabel.isNotEmpty)
+                AppBadge(
+                  label: phoneLabel,
+                  tone: AppBadgeTone.navy,
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -320,11 +421,34 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return ListTile(
-      leading: Icon(icon, color: AppColors.orange),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right_rounded),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xxs,
+      ),
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: AppColors.orangeSoft,
+          borderRadius: AppRadii.smAll,
+        ),
+        child: Icon(icon, color: AppColors.orangeDeep, size: 22),
+      ),
+      title: Text(
+        title,
+        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+      ),
+      subtitle: Text(
+        subtitle,
+        style: textTheme.bodySmall?.copyWith(color: AppColors.muted),
+      ),
+      trailing: const Icon(
+        Icons.chevron_right_rounded,
+        color: AppColors.muted,
+      ),
       onTap: onTap,
     );
   }
@@ -336,42 +460,53 @@ class _PushStatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final push = context.read<PushSyncService>();
+    final textTheme = Theme.of(context).textTheme;
+
     return StreamBuilder<PushSyncStatus>(
       stream: push.statusStream,
       initialData: push.status,
       builder: (context, snapshot) {
         final status = snapshot.data ?? push.status;
-        final label = switch (status) {
-          PushSyncStatus.idle => 'Idle',
-          PushSyncStatus.syncing => 'Syncing…',
-          PushSyncStatus.registered => 'Token registered',
-          PushSyncStatus.unavailable => 'Unavailable',
-          PushSyncStatus.failed => 'Failed',
+        final (label, tone) = switch (status) {
+          PushSyncStatus.idle => ('Idle', AppBadgeTone.muted),
+          PushSyncStatus.syncing => ('Syncing…', AppBadgeTone.amber),
+          PushSyncStatus.registered => ('Token registered', AppBadgeTone.green),
+          PushSyncStatus.unavailable => ('Unavailable', AppBadgeTone.muted),
+          PushSyncStatus.failed => ('Failed', AppBadgeTone.orange),
         };
         final server = push.serverConfigured == null
             ? 'unknown'
             : (push.serverConfigured! ? 'yes' : 'no');
+
         return AppCard(
           shadow: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Push notifications',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Push notifications',
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
+                  ),
+                  AppBadge(label: label, tone: tone),
+                ],
               ),
               const SizedBox(height: AppSpacing.xs),
-              Text('Status: $label'),
-              Text('Server FCM configured: $server'),
+              Text(
+                'Server FCM configured: $server',
+                style: textTheme.bodySmall?.copyWith(color: AppColors.muted),
+              ),
               if (push.lastError != null) ...[
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   push.lastError!,
-                  style: const TextStyle(
-                    color: AppTheme.inkMuted,
-                    fontSize: 12,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppColors.red,
                   ),
                 ),
               ],

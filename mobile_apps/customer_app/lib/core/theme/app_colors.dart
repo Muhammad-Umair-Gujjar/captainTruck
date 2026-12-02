@@ -9,6 +9,7 @@ class AppColors {
   static const Color orangeSoft = Color(0xFFFFF0E7);
   static const Color navy = Color(0xFF0B1F35);
   static const Color navy2 = Color(0xFF142B45);
+  static const Color navyMid = Color(0xFF1A334F);
   static const Color ink = Color(0xFF152536);
   static const Color muted = Color(0xFF718096);
   static const Color canvas = Color(0xFFF5F6F8);

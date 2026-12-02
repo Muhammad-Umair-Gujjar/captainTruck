@@ -115,8 +115,8 @@ Hard-coded `Color(0x…)` in feature pages should move onto tokens during each p
 | CU5 | Complete — Payment method picker + Stripe/cash + success chrome; PaymentBloc unchanged |
 | CU6 | Complete — Live track full-map + glass status sheet; LiveTrackBloc / Socket.IO unchanged |
 | CU7 | Complete — Chat list + thread UI (bubbles, quick replies, composer); ChatThreadBloc unchanged |
-| CU8 | Locked until prior phase approved |
+| CU8 | Complete — Profile hero + settings cards; glass audit (solid form); token cleanup (auth/bootstrap) |
 
 ## Next action
 
-Smoke CU7 (Chat tab → thread → send / quick reply). Approve **CU8** for profile polish.
+Smoke CU8 (Profile tab → hero, edit, settings → coming soon, sign out). Customer UI phases **CU0–CU8** done.
