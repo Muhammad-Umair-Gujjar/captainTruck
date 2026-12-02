@@ -6,6 +6,7 @@ type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
   loading?: boolean;
+  loadingLabel?: string;
   children: ReactNode;
 };
 
@@ -23,6 +24,7 @@ const variants: Record<Variant, string> = {
 export function Button({
   variant = 'primary',
   loading = false,
+  loadingLabel = 'Working…',
   className,
   disabled,
   children,
@@ -40,7 +42,7 @@ export function Button({
       )}
       {...rest}
     >
-      {loading ? 'Working…' : children}
+      {loading ? loadingLabel : children}
     </button>
   );
 }

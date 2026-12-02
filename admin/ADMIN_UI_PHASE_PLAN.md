@@ -101,8 +101,9 @@ Centralize in `src/index.css` `@theme` (and optionally `src/styles/tokens.css`).
 | Phase | Status |
 |------:|--------|
 | AU0 | Complete — brand tokens in `@theme`, `components/ui/*` primitives, StatusBadge soft tones |
-| AU1–AU8 | Locked until prior phase approved |
+| AU1 | Complete — Login navy atmosphere + brand lockup + orange CTA; AuthContext unchanged |
+| AU2–AU8 | Locked until prior phase approved |
 
 ## Next action
 
-Smoke AU0 (`npm run dev` — login/dashboard still works; accent reads orange). Approve **AU1** for login visual.
+Smoke AU1 (open `/login` — navy backdrop, orange Sign in). Approve **AU2** for app shell.
