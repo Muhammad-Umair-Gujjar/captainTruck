@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/money/pkr.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/glass_panel.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/app_badge.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_card.dart';
 import '../data/dispatch_models.dart';
 import '../data/dispatches_repository.dart';
 import 'bloc/dispatch_detail_bloc.dart';
@@ -31,7 +34,18 @@ class MyRequestsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.canvas,
       appBar: AppBar(
-        title: Text(embedded ? 'My bookings' : 'My requests'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(embedded ? 'My bookings' : 'My requests'),
+            Text(
+              'Track current and previous trips',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.muted,
+                  ),
+            ),
+          ],
+        ),
         automaticallyImplyLeading: !embedded,
       ),
       body: SafeArea(
@@ -43,14 +57,30 @@ class MyRequestsPage extends StatelessWidget {
                   height: 48,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                    ),
                     children: [
                       for (final (label, value) in _filters)
                         Padding(
-                          padding: const EdgeInsets.only(right: 8),
+                          padding: const EdgeInsets.only(right: AppSpacing.xs),
                           child: FilterChip(
                             label: Text(label),
                             selected: state.statusFilter == value,
+                            showCheckmark: false,
+                            selectedColor: AppColors.orange,
+                            labelStyle: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: state.statusFilter == value
+                                  ? AppColors.white
+                                  : AppColors.ink,
+                            ),
+                            backgroundColor: AppColors.white,
+                            side: BorderSide(
+                              color: state.statusFilter == value
+                                  ? AppColors.orange
+                                  : AppColors.line,
+                            ),
                             onSelected: (_) => context
                                 .read<MyRequestsBloc>()
                                 .add(MyRequestsFilterChanged(value)),
@@ -75,18 +105,21 @@ class MyRequestsPage extends StatelessWidget {
     }
     if (state.status == MyRequestsStatus.failure && state.items.isEmpty) {
       return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(state.message ?? 'Failed to load requests'),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () => context
-                  .read<MyRequestsBloc>()
-                  .add(const MyRequestsStarted()),
-              child: const Text('Retry'),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(state.message ?? 'Failed to load bookings'),
+              const SizedBox(height: AppSpacing.md),
+              AppButton(
+                label: 'Retry',
+                onPressed: () => context
+                    .read<MyRequestsBloc>()
+                    .add(const MyRequestsStarted()),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -103,7 +136,9 @@ class MyRequestsPage extends StatelessWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               children: const [
                 SizedBox(height: 120),
-                Center(child: Text('No requests yet. Book a truck to start.')),
+                Center(
+                  child: Text('No bookings yet. Find a truck to start.'),
+                ),
               ],
             )
           : NotificationListener<ScrollNotification>(
@@ -119,9 +154,14 @@ class MyRequestsPage extends StatelessWidget {
               },
               child: ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.xs,
+                  AppSpacing.md,
+                  AppSpacing.xl,
+                ),
                 itemCount: state.items.length + (state.loadingMore ? 1 : 0),
-                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
                 itemBuilder: (context, index) {
                   if (index >= state.items.length) {
                     return const Padding(
@@ -130,7 +170,7 @@ class MyRequestsPage extends StatelessWidget {
                     );
                   }
                   final item = state.items[index];
-                  return _RequestTile(
+                  return _BookingCard(
                     item: item,
                     onTap: () async {
                       await Navigator.of(context).push(
@@ -159,83 +199,141 @@ class MyRequestsPage extends StatelessWidget {
   }
 }
 
-class _RequestTile extends StatelessWidget {
-  const _RequestTile({required this.item, required this.onTap});
+class _BookingCard extends StatelessWidget {
+  const _BookingCard({required this.item, required this.onTap});
 
   final DispatchRequest item;
   final VoidCallback onTap;
 
+  AppBadgeTone get _tone {
+    switch (item.status) {
+      case 'IN_PROGRESS':
+      case 'APPROVED_ASSIGNED':
+        return AppBadgeTone.blue;
+      case 'PENDING_ADMIN':
+      case 'AWAITING_ROUTE_SELECTION':
+        return AppBadgeTone.amber;
+      case 'REJECTED':
+      case 'CANCELLED':
+        return AppBadgeTone.muted;
+      default:
+        return AppBadgeTone.orange;
+    }
+  }
+
+  String get _shortId {
+    final id = item.id;
+    return id.length > 8 ? id.substring(0, 8).toUpperCase() : id.toUpperCase();
+  }
+
+  String? get _amount {
+    final bill = item.billBreakdown?.totalBillCents ?? item.payableAmountCents;
+    if (bill == null || bill <= 0) return null;
+    return formatPkrCents(bill);
+  }
+
+  String get _statusHint {
+    if (item.isPendingAdmin) return 'Waiting for admin assignment';
+    if (item.needsRouteSelection) return 'Choose a route to continue';
+    if (item.canTrackLive) return 'Driver is on the trip — tap to track';
+    return formatDispatchStatus(item.status);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: GlassPanel(
-          borderRadius: 22,
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final created = item.createdAt;
+    final when = created == null
+        ? null
+        : '${created.day} ${_month(created.month)}';
+
+    return AppCard(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.truckTypeName ?? 'Truck ×${item.truckCount}',
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  _StatusBadge(status: item.status),
-                ],
-              ),
-              const SizedBox(height: 6),
               Text(
-                '${item.pickupAddress} → ${item.dropoffAddress}',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppTheme.inkMuted, fontSize: 13),
+                _shortId,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.muted,
+                ),
               ),
-              if (item.isPendingAdmin) ...[
-                const SizedBox(height: 6),
-                const Text(
-                  'Waiting for admin assignment',
-                  style: TextStyle(
-                    color: AppTheme.accent,
+              const Spacer(),
+              if (_amount != null)
+                Text(
+                  _amount!,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.ink,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            '${item.pickupAddress} → ${item.dropoffAddress}',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            [
+              ?when,
+              item.truckTypeName ?? 'Truck ×${item.truckCount}',
+            ].join(' · '),
+            style: const TextStyle(color: AppColors.muted, fontSize: 13),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              AppBadge(
+                label: formatDispatchStatus(item.status),
+                tone: _tone,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  _statusHint,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.muted,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-              ],
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.muted,
+              ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
-}
 
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.status});
-
-  final String status;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppTheme.accentSoft,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        formatDispatchStatus(status),
-        style: const TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: AppTheme.accent,
-        ),
-      ),
-    );
+  String _month(int m) {
+    const names = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return names[m - 1];
   }
 }

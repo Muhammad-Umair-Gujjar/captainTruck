@@ -111,8 +111,10 @@ Hard-coded `Color(0x…)` in feature pages should move onto tokens during each p
 | CU1 | Complete — welcome, login, register, forgot-password UI; unimplemented taps → coming soon; AuthBloc unchanged |
 | CU2 | Complete — CustomerShell bottom nav + Figma Home; Bookings/Chat/Profile tabs; BLoCs unchanged |
 | CU3 | Complete — Create dispatch + select routes map/sheet UI + trip estimate chrome; BLoCs unchanged |
-| CU4–CU8 | Locked until prior phase approved |
+| CU4 | Complete — My bookings list + booking detail Figma chrome; BLoCs unchanged |
+| CU5 | Complete — Payment method picker + Stripe/cash + success chrome; PaymentBloc unchanged |
+| CU6–CU8 | Locked until prior phase approved |
 
 ## Next action
 
-Smoke CU3 (Find a truck → pin/search → Continue to routes → Use selected route). Approve **CU4** for bookings list + detail restyle.
+Smoke CU5 (Pay from booking → Stripe sheet / cash confirm). Approve **CU6** for live track UI.
